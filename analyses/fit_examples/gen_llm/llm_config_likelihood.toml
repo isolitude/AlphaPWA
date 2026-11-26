@@ -1,0 +1,155 @@
+# 六个 case 的 per-case likelihood：LLM 生成 + 数值对拍（batch agent 版本）
+#
+# 生成工具在 `agent/likelihood/`（随包发布）；本文件只属于这个分析目录：
+# 它列出本分析的 case，路径相对 workdir（= analyses/fit_examples）。
+#
+# 跑之前（cwd = 仓库根，使用当前已配置好 JAX 与依赖的 Python 环境）：
+#     PYTHONPATH=. python -m agent.likelihood.gen.build_materials \
+#         --cases-root analyses/fit_examples/cases --out-dir analyses/fit_examples/gen_llm/fragments
+#     PYTHONPATH=. python -m agent.cli --workdir analyses/fit_examples --config gen_llm/llm_config_likelihood.toml
+# agent 在 shell 里用 `python -m agent.likelihood.verify.verify_impl ...` 自验。
+#
+# 1. **不抽通用函数**：每个 case 一份文件，LLM 把族/道/传播子显式写死
+#    （`agent/likelihood/docs/design.md` §2）。
+# 2. **确定性材料先摊平**：`agent.likelihood.gen.make_brief` 把 spec / case.toml /
+#    resonances_config.toml / fit_start 的事实变成可照抄的清单。
+# 3. **判据是数值，不是 review**：agent 自己跑 `agent.likelihood.verify.verify_impl`
+#    （`L` + 整条 `grad` 对基准，1e-12；契约与 2 设备分片对拍），完整输出写进
+#    `logs/verify.txt`。
+# 4. 每个 case 的 prompt 由**同一份模板**渲染；`check_prompts` 逐字节复核。
+#
+# 为什么不用 foreach：引擎的 `foreach` 只在 `kind="llm"` 上生效，所以这里是
+# 一条 python stage + 每个 case 一条显式 agent stage。
+
+[ref]
+#: 参考实现（最重要的一份材料）
+reference_impl = {"type" = "file", "path" = "../../agent/likelihood/gen/templates/reference/likelihood_reference.py"}
+design = {"type" = "file", "path" = "../../agent/likelihood/docs/design.md"}
+
+# ---------------------------------------------------------------- 材料
+# 一份模板 × 每个 case 的简报 -> 每个 case 一份完整 prompt，由
+# `agent.likelihood.gen.build_materials` 写到 gen_llm/fragments/（必须在 engine
+# 的静态检查之前存在：validator 要求 prompt 文件已存在）。
+#
+# 这个 stage **不写文件**，只逐字节复核盘上的 prompt 与模板是否一致 ——
+# 防止"改了模板却忘了重跑"导致 agent 用旧 prompt 跑完。
+[stages.check_prompts]
+kind = "python"
+handler = {"type" = "file", "path" = "../../agent/likelihood/gen/handlers/check_prompts_handler.py", "function" = "check_prompts_handler"}
+output_type = "json"
+output.all = {"type" = "direct"}
+
+# ---------------------------------------------------------------- 生成
+# 非交互 agent：读 prompt（内含简报）→ 写 cases/<case>/likelihood.py →
+# 自己跑 agent.likelihood.verify.verify_impl 直到 PASS → 把完整输出写进 logs/verify.txt。
+#
+# tools: read/write/shell/task（不给 ask_user：非交互）。
+# max_turns=40：验证器失败时要读数字、改代码、重跑，一轮不够。
+# cache=false：LLM 生成结果不该被静默复用。
+#
+# ⚠️ 各条 stage 之间唯一的差别是 case 名与 prompt 文件。**模板只有一份**。
+
+[stages.generate_psi_kkpipi]
+kind = "agent"
+system_prompt = {"type" = "file", "path" = "../../agent/likelihood/gen/prompts/likelihood_system.txt"}
+prompt = {"type" = "file", "path" = "gen_llm/fragments/prompt_psi_kkpipi.md"}
+tools = ["read", "write", "shell", "task"]
+max_turns = 40
+cwd = "."
+workspace_root = "."
+cache = false
+finish_on_message = false
+on_max_turns = "error"
+require_approval = false
+output_type = "python"
+output.all = {"type" = "file", "path" = "cases/psi_kkpipi/likelihood.py"}
+output.test_result = {"type" = "file", "path" = "cases/psi_kkpipi/logs/verify.txt"}
+output.transcript = {"type" = "file", "path" = "gen_llm/llm_logs/generate_psi_kkpipi_transcript.json"}
+
+[stages.generate_psi_pipipi0]
+kind = "agent"
+system_prompt = {"type" = "file", "path" = "../../agent/likelihood/gen/prompts/likelihood_system.txt"}
+prompt = {"type" = "file", "path" = "gen_llm/fragments/prompt_psi_pipipi0.md"}
+tools = ["read", "write", "shell", "task"]
+max_turns = 40
+cwd = "."
+workspace_root = "."
+cache = false
+finish_on_message = false
+on_max_turns = "error"
+require_approval = false
+output_type = "python"
+output.all = {"type" = "file", "path" = "cases/psi_pipipi0/likelihood.py"}
+output.test_result = {"type" = "file", "path" = "cases/psi_pipipi0/logs/verify.txt"}
+output.transcript = {"type" = "file", "path" = "gen_llm/llm_logs/generate_psi_pipipi0_transcript.json"}
+
+[stages.generate_psi_kkpi0]
+kind = "agent"
+system_prompt = {"type" = "file", "path" = "../../agent/likelihood/gen/prompts/likelihood_system.txt"}
+prompt = {"type" = "file", "path" = "gen_llm/fragments/prompt_psi_kkpi0.md"}
+tools = ["read", "write", "shell", "task"]
+max_turns = 40
+cwd = "."
+workspace_root = "."
+cache = false
+finish_on_message = false
+on_max_turns = "error"
+require_approval = false
+output_type = "python"
+output.all = {"type" = "file", "path" = "cases/psi_kkpi0/likelihood.py"}
+output.test_result = {"type" = "file", "path" = "cases/psi_kkpi0/logs/verify.txt"}
+output.transcript = {"type" = "file", "path" = "gen_llm/llm_logs/generate_psi_kkpi0_transcript.json"}
+
+[stages.generate_psi_omega_kk]
+kind = "agent"
+system_prompt = {"type" = "file", "path" = "../../agent/likelihood/gen/prompts/likelihood_system.txt"}
+prompt = {"type" = "file", "path" = "gen_llm/fragments/prompt_psi_omega_kk.md"}
+tools = ["read", "write", "shell", "task"]
+max_turns = 40
+cwd = "."
+workspace_root = "."
+cache = false
+finish_on_message = false
+on_max_turns = "error"
+require_approval = false
+output_type = "python"
+output.all = {"type" = "file", "path" = "cases/psi_omega_kk/likelihood.py"}
+output.test_result = {"type" = "file", "path" = "cases/psi_omega_kk/logs/verify.txt"}
+output.transcript = {"type" = "file", "path" = "gen_llm/llm_logs/generate_psi_omega_kk_transcript.json"}
+
+[stages.generate_psi_phi4pi]
+kind = "agent"
+system_prompt = {"type" = "file", "path" = "../../agent/likelihood/gen/prompts/likelihood_system.txt"}
+prompt = {"type" = "file", "path" = "gen_llm/fragments/prompt_psi_phi4pi.md"}
+tools = ["read", "write", "shell", "task"]
+max_turns = 40
+cwd = "."
+workspace_root = "."
+cache = false
+finish_on_message = false
+on_max_turns = "error"
+require_approval = false
+output_type = "python"
+output.all = {"type" = "file", "path" = "cases/psi_phi4pi/likelihood.py"}
+output.test_result = {"type" = "file", "path" = "cases/psi_phi4pi/logs/verify.txt"}
+output.transcript = {"type" = "file", "path" = "gen_llm/llm_logs/generate_psi_phi4pi_transcript.json"}
+
+# ---------------------------------------------------------------- 7 族耦合与双传播子模型
+# 第六个 case 是 φf_J 7 族模型（φ×f 双传播子、两个 flatté 线形）：两个
+# flatté 的参数个数与 BW 不同（3 个 vs 2 个），且 7 个族共用 2 份张量。
+[stages.generate_psi_phif_4k]
+kind = "agent"
+system_prompt = {"type" = "file", "path" = "../../agent/likelihood/gen/prompts/likelihood_system.txt"}
+prompt = {"type" = "file", "path" = "gen_llm/fragments/prompt_psi_phif_4k.md"}
+tools = ["read", "write", "shell", "task"]
+max_turns = 50
+cwd = "."
+workspace_root = "."
+cache = false
+finish_on_message = false
+on_max_turns = "error"
+require_approval = false
+output_type = "python"
+output.all = {"type" = "file", "path" = "cases/psi_phif_4k/likelihood.py"}
+output.test_result = {"type" = "file", "path" = "cases/psi_phif_4k/logs/verify.txt"}
+output.transcript = {"type" = "file", "path" = "gen_llm/llm_logs/generate_psi_phif_4k_transcript.json"}

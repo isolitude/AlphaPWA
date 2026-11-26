@@ -1,0 +1,19 @@
+# The dsh-remote bundle patch: one row for the SSH2 `ctx.remote` provider on the
+# Host plane, one row for the model-facing `remote_*` tools that consume it.
+#
+# Both halves are rows of this bundle rather than of a preset: a bundle cannot
+# insert into a preset's `config.plugins`, and mounting the provider globally
+# keeps `ctx.remote` available to any preset a session selects, while the tools
+# stay registrable by whichever preset is active. Disable either row from the
+# profile patch to keep the provider without its tools, or vice versa.
+#
+# The tools resolve `<session cwd>/.dsh/config.yml` on every call. There is no
+# `remote:` block, no credentials, and no host key in this file: those belong to
+# the project being worked on, not to the deployment.
+
+- insert:
+    - id: remote-ssh2
+      name: 'dsh-remote/provider'
+
+    - id: tool-remote
+      name: 'dsh-remote/tools'

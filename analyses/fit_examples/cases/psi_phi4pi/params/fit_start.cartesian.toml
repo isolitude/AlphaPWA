@@ -1,0 +1,584 @@
+# 由 agent.likelihood.build.case 生成（不要手改；改 case.toml 后重跑 build）
+# 归一化坐标下的拟合起点：x[i] = [[free]][i].value
+# 张量按 [scale] 逐道缩放：T_i -> scale[i] * T_i
+basis = "cartesian"
+n_free = 82
+
+[scale]
+ex6_ss = [0.38118165634211804, 0.38118165634211804, 0.065903671896633986, 0.065903671896633986, 0.075060090768376983, 0.074143038582131102, 0.013185823739989394, 0.012993543625725905, 0.00045506223590226289, 0.00044760527066432869, 0.013758251435977467, 0.013496942650376761, 0.00036338185099602378, 0.00035405483880131191]
+ex6_rr = [0.13399111553923118, 0.13349977889846451, 0.023622258738431212, 0.023512766275711004, 0.00080834526254362196, 0.00080570346468715308, 0.02450039026732306, 0.024476142779642985, 0.00065159044565705885, 0.00064934374472197705, 0.11685865474942092, 0.11439832729784537, 0.020412033900250613, 0.020070609683815192]
+ex6_f2s = [0.088168568779418643, 0.088168568779418643, 0.089610390103705487, 0.089610390103705487, 0.015606986831083722, 0.015606986831083722, 0.015873600319375108, 0.015873600319375108, 0.00054137471072656816, 0.00054137471072656816, 0.00054781022606196811, 0.00054781022606196811, 0.0163315610881389, 0.0163315610881389, 0.016551151463054151, 0.016551151463054151, 0.00043874209458303649, 0.00043874209458303649, 0.00044560862814106364, 0.00044560862814106364]
+
+[[free]]
+i = 0
+arg_index = 0
+path = "resonances.ex6_ss.propagators.R.mass"
+value = 1.019461
+error = 0.050973049999999999
+
+[[free]]
+i = 1
+arg_index = 1
+path = "resonances.ex6_ss.propagators.R.width"
+value = 0.0041999999999999997
+error = 0.00021000000000000001
+
+[[free]]
+i = 2
+arg_index = 2
+path = "couplings.ex6_ss.u_phif0_ss_01.const"
+value = 0.26233809566258537
+error = 0.0026234210995255249
+
+[[free]]
+i = 3
+arg_index = 3
+path = "couplings.ex6_ss.u_phif0_ss_01.theta"
+value = 0.0014512816698834825
+error = 0.0026234210995255249
+
+[[free]]
+i = 4
+arg_index = 4
+path = "couplings.ex6_ss.u_phif0_ss_01_b.const"
+value = 0.17940363568710135
+error = 0.0026234210995255249
+
+[[free]]
+i = 5
+arg_index = 5
+path = "couplings.ex6_ss.u_phif0_ss_01_b.theta"
+value = 0.19140981729422071
+error = 0.0026234210995255249
+
+[[free]]
+i = 6
+arg_index = 6
+path = "couplings.ex6_ss.u_phif0_ss_21.const"
+value = 0.97834640344346546
+error = 0.015173661363944045
+
+[[free]]
+i = 7
+arg_index = 7
+path = "couplings.ex6_ss.u_phif0_ss_21.theta"
+value = 1.1598440872572995
+error = 0.015173661363944045
+
+[[free]]
+i = 8
+arg_index = 8
+path = "couplings.ex6_ss.u_phif0_ss_21_b.const"
+value = -1.1103753625062311
+error = 0.015173661363944045
+
+[[free]]
+i = 9
+arg_index = 9
+path = "couplings.ex6_ss.u_phif0_ss_21_b.theta"
+value = 1.0341501565128919
+error = 0.015173661363944045
+
+[[free]]
+i = 10
+arg_index = 10
+path = "couplings.ex6_ss.u_phif2_ss_01.const"
+value = -0.96731028326430113
+error = 0.013322659082385531
+
+[[free]]
+i = 11
+arg_index = 11
+path = "couplings.ex6_ss.u_phif2_ss_01.theta"
+value = -0.91610221380904588
+error = 0.013322659082385531
+
+[[free]]
+i = 12
+arg_index = 12
+path = "couplings.ex6_ss.u_phif2_ss_01_b.const"
+value = 0.70177214714442127
+error = 0.013487442909319957
+
+[[free]]
+i = 13
+arg_index = 13
+path = "couplings.ex6_ss.u_phif2_ss_01_b.theta"
+value = -1.1517929570083161
+error = 0.013487442909319957
+
+[[free]]
+i = 14
+arg_index = 14
+path = "couplings.ex6_ss.u_phif2_ss_21.const"
+value = 5.3460140677749326
+error = 0.075839023766656563
+
+[[free]]
+i = 15
+arg_index = 15
+path = "couplings.ex6_ss.u_phif2_ss_21.theta"
+value = 5.3791922112848427
+error = 0.075839023766656563
+
+[[free]]
+i = 16
+arg_index = 16
+path = "couplings.ex6_ss.u_phif2_ss_21_b.const"
+value = -7.147163352519688
+error = 0.076961299304071362
+
+[[free]]
+i = 17
+arg_index = 17
+path = "couplings.ex6_ss.u_phif2_ss_21_b.theta"
+value = -2.8545528403075826
+error = 0.076961299304071362
+
+[[free]]
+i = 18
+arg_index = 18
+path = "couplings.ex6_ss.u_phif2_ss_22.const"
+value = -33.352742093552457
+error = 2.1975016186901906
+
+[[free]]
+i = 19
+arg_index = 19
+path = "couplings.ex6_ss.u_phif2_ss_22.theta"
+value = 217.20434672515432
+error = 2.1975016186901906
+
+[[free]]
+i = 20
+arg_index = 20
+path = "couplings.ex6_ss.u_phif2_ss_22_b.const"
+value = 101.41026488375178
+error = 2.234111315346702
+
+[[free]]
+i = 21
+arg_index = 21
+path = "couplings.ex6_ss.u_phif2_ss_22_b.theta"
+value = -199.0690630655829
+error = 2.234111315346702
+
+[[free]]
+i = 22
+arg_index = 22
+path = "couplings.ex6_ss.u_phif2_ss_23.const"
+value = -4.5711639637474528
+error = 0.072683654943609052
+
+[[free]]
+i = 23
+arg_index = 23
+path = "couplings.ex6_ss.u_phif2_ss_23.theta"
+value = -5.6509819479585079
+error = 0.072683654943609052
+
+[[free]]
+i = 24
+arg_index = 24
+path = "couplings.ex6_ss.u_phif2_ss_23_b.const"
+value = 1.6294758213802063
+error = 0.074090853455029346
+
+[[free]]
+i = 25
+arg_index = 25
+path = "couplings.ex6_ss.u_phif2_ss_23_b.theta"
+value = 7.2276797248137425
+error = 0.074090853455029346
+
+[[free]]
+i = 26
+arg_index = 26
+path = "couplings.ex6_ss.u_phif2_ss_43.const"
+value = 266.32808616201595
+error = 2.7519260999387178
+
+[[free]]
+i = 27
+arg_index = 27
+path = "couplings.ex6_ss.u_phif2_ss_43.theta"
+value = 69.284364156114222
+error = 2.7519260999387178
+
+[[free]]
+i = 28
+arg_index = 28
+path = "couplings.ex6_ss.u_phif2_ss_43_b.const"
+value = -282.04383977371987
+error = 2.8244212206945116
+
+[[free]]
+i = 29
+arg_index = 29
+path = "couplings.ex6_ss.u_phif2_ss_43_b.theta"
+value = 14.994157688613054
+error = 2.8244212206945116
+
+[[free]]
+i = 30
+arg_index = 30
+path = "resonances.ex6_rr.propagators.R.mass"
+value = 1.2749999999999999
+error = 0.063750000000000001
+
+[[free]]
+i = 31
+arg_index = 31
+path = "resonances.ex6_rr.propagators.R.width"
+value = 0.186
+error = 0.009300000000000001
+
+[[free]]
+i = 32
+arg_index = 32
+path = "couplings.ex6_rr.u_phif2_rr_01.const"
+value = -0.33752129079546639
+error = 0.0074631813906139962
+
+[[free]]
+i = 33
+arg_index = 33
+path = "couplings.ex6_rr.u_phif2_rr_01.theta"
+value = 0.66563514251565248
+error = 0.0074631813906139962
+
+[[free]]
+i = 34
+arg_index = 34
+path = "couplings.ex6_rr.u_phif2_rr_01_b.const"
+value = 0.73131127533757379
+error = 0.0074906491100675664
+
+[[free]]
+i = 35
+arg_index = 35
+path = "couplings.ex6_rr.u_phif2_rr_01_b.theta"
+value = -0.16211742492925221
+error = 0.0074906491100675664
+
+[[free]]
+i = 36
+arg_index = 36
+path = "couplings.ex6_rr.u_phif2_rr_21.const"
+value = 0.78215882637861345
+error = 0.042332954315376002
+
+[[free]]
+i = 37
+arg_index = 37
+path = "couplings.ex6_rr.u_phif2_rr_21.theta"
+value = -4.1604107707046358
+error = 0.042332954315376002
+
+[[free]]
+i = 38
+arg_index = 38
+path = "couplings.ex6_rr.u_phif2_rr_21_b.const"
+value = 0.18272769859565374
+error = 0.042530087199183074
+
+[[free]]
+i = 39
+arg_index = 39
+path = "couplings.ex6_rr.u_phif2_rr_21_b.theta"
+value = -4.2490815195600913
+error = 0.042530087199183074
+
+[[free]]
+i = 40
+arg_index = 40
+path = "couplings.ex6_rr.u_phif2_rr_22.const"
+value = 123.68390311498797
+error = 1.237095145276534
+
+[[free]]
+i = 41
+arg_index = 41
+path = "couplings.ex6_rr.u_phif2_rr_22.theta"
+value = -2.5171600882657361
+error = 1.237095145276534
+
+[[free]]
+i = 42
+arg_index = 42
+path = "couplings.ex6_rr.u_phif2_rr_22_b.const"
+value = 15.914441122189382
+error = 1.2411514208745402
+
+[[free]]
+i = 43
+arg_index = 43
+path = "couplings.ex6_rr.u_phif2_rr_22_b.theta"
+value = -123.09061320489582
+error = 1.2411514208745402
+
+[[free]]
+i = 44
+arg_index = 44
+path = "couplings.ex6_rr.u_phif2_rr_23.const"
+value = 0.10007476202927587
+error = 0.040815676366336553
+
+[[free]]
+i = 45
+arg_index = 45
+path = "couplings.ex6_rr.u_phif2_rr_23.theta"
+value = -4.0803406002955231
+error = 0.040815676366336553
+
+[[free]]
+i = 46
+arg_index = 46
+path = "couplings.ex6_rr.u_phif2_rr_23_b.const"
+value = -4.0850442296971341
+error = 0.040856110744365674
+
+[[free]]
+i = 47
+arg_index = 47
+path = "couplings.ex6_rr.u_phif2_rr_23_b.theta"
+value = -0.068055073116348716
+error = 0.040856110744365674
+
+[[free]]
+i = 48
+arg_index = 48
+path = "couplings.ex6_rr.u_phif2_rr_43.const"
+value = -118.10516529616355
+error = 1.5347063583653497
+
+[[free]]
+i = 49
+arg_index = 49
+path = "couplings.ex6_rr.u_phif2_rr_43.theta"
+value = 98.002071378293962
+error = 1.5347063583653497
+
+[[free]]
+i = 50
+arg_index = 50
+path = "couplings.ex6_rr.u_phif2_rr_43_b.const"
+value = 131.31158697105309
+error = 1.5400163751914788
+
+[[free]]
+i = 51
+arg_index = 51
+path = "couplings.ex6_rr.u_phif2_rr_43_b.theta"
+value = 80.459750718744928
+error = 1.5400163751914788
+
+[[free]]
+i = 52
+arg_index = 52
+path = "couplings.ex6_rr.u_phif0_rr_01.const"
+value = 0.83409878666492077
+error = 0.0085573464981630338
+
+[[free]]
+i = 53
+arg_index = 53
+path = "couplings.ex6_rr.u_phif0_rr_01.theta"
+value = 0.19120932242005986
+error = 0.0085573464981630338
+
+[[free]]
+i = 54
+arg_index = 54
+path = "couplings.ex6_rr.u_phif0_rr_01_b.const"
+value = 0.20233320778837838
+error = 0.0087413865536374365
+
+[[free]]
+i = 55
+arg_index = 55
+path = "couplings.ex6_rr.u_phif0_rr_01_b.theta"
+value = -0.85039970709496293
+error = 0.0087413865536374365
+
+[[free]]
+i = 56
+arg_index = 56
+path = "couplings.ex6_rr.u_phif0_rr_21.const"
+value = -2.1479027915612701
+error = 0.048990708367759581
+
+[[free]]
+i = 57
+arg_index = 57
+path = "couplings.ex6_rr.u_phif0_rr_21.theta"
+value = -4.4031135190626181
+error = 0.048990708367759581
+
+[[free]]
+i = 58
+arg_index = 58
+path = "couplings.ex6_rr.u_phif0_rr_21_b.const"
+value = -4.6594589989558255
+error = 0.049824096813879719
+
+[[free]]
+i = 59
+arg_index = 59
+path = "couplings.ex6_rr.u_phif0_rr_21_b.theta"
+value = 1.7646098917999331
+error = 0.049824096813879719
+
+[[free]]
+i = 60
+arg_index = 60
+path = "resonances.ex6_f2s.propagators.R.mass"
+value = 1.2749999999999999
+error = 0.063750000000000001
+
+[[free]]
+i = 61
+arg_index = 61
+path = "resonances.ex6_f2s.propagators.R.width"
+value = 0.186
+error = 0.009300000000000001
+
+[[free]]
+i = 62
+arg_index = 62
+path = "couplings.ex6_f2s.u_phif2_f2s_01_f34.const"
+value = 0.25834299742555866
+error = 0.011341910318424403
+
+[[free]]
+i = 63
+arg_index = 63
+path = "couplings.ex6_f2s.u_phif2_f2s_01_f34.theta"
+value = 1.1043768344152269
+error = 0.011341910318424403
+
+[[free]]
+i = 64
+arg_index = 64
+path = "couplings.ex6_f2s.u_phif2_f2s_01_f36.const"
+value = 0.34666183177165011
+error = 0.011159420228421134
+
+[[free]]
+i = 65
+arg_index = 65
+path = "couplings.ex6_f2s.u_phif2_f2s_01_f36.theta"
+value = -1.0607319042706653
+error = 0.011159420228421134
+
+[[free]]
+i = 66
+arg_index = 66
+path = "couplings.ex6_f2s.u_phif2_f2s_21_f34.const"
+value = 3.9384608299591197
+error = 0.064073867097032833
+
+[[free]]
+i = 67
+arg_index = 67
+path = "couplings.ex6_f2s.u_phif2_f2s_21_f34.theta"
+value = 5.0540212443716523
+error = 0.064073867097032833
+
+[[free]]
+i = 68
+arg_index = 68
+path = "couplings.ex6_f2s.u_phif2_f2s_21_f36.const"
+value = 5.7959216535711136
+error = 0.062997680417807497
+
+[[free]]
+i = 69
+arg_index = 69
+path = "couplings.ex6_f2s.u_phif2_f2s_21_f36.theta"
+value = -2.4686776958338537
+error = 0.062997680417807497
+
+[[free]]
+i = 70
+arg_index = 70
+path = "couplings.ex6_f2s.u_phif2_f2s_22_f34.const"
+value = 62.70732849454842
+error = 1.8471494515470073
+
+[[free]]
+i = 71
+arg_index = 71
+path = "couplings.ex6_f2s.u_phif2_f2s_22_f34.theta"
+value = -173.74522127696318
+error = 1.8471494515470073
+
+[[free]]
+i = 72
+arg_index = 72
+path = "couplings.ex6_f2s.u_phif2_f2s_22_f36.const"
+value = -139.80345175647486
+error = 1.8254496765945372
+
+[[free]]
+i = 73
+arg_index = 73
+path = "couplings.ex6_f2s.u_phif2_f2s_22_f36.theta"
+value = -117.37827778071208
+error = 1.8254496765945372
+
+[[free]]
+i = 74
+arg_index = 74
+path = "couplings.ex6_f2s.u_phif2_f2s_23_f34.const"
+value = -3.1649956644977677
+error = 0.061231133668309796
+
+[[free]]
+i = 75
+arg_index = 75
+path = "couplings.ex6_f2s.u_phif2_f2s_23_f34.theta"
+value = 5.2416905428281959
+error = 0.061231133668309796
+
+[[free]]
+i = 76
+arg_index = 76
+path = "couplings.ex6_f2s.u_phif2_f2s_23_f36.const"
+value = -5.1542904921782071
+error = 0.060418757101717201
+
+[[free]]
+i = 77
+arg_index = 77
+path = "couplings.ex6_f2s.u_phif2_f2s_23_f36.theta"
+value = 3.1523882405890871
+error = 0.060418757101717201
+
+[[free]]
+i = 78
+arg_index = 78
+path = "couplings.ex6_f2s.u_phif2_f2s_43_f34.const"
+value = 223.22044544338598
+error = 2.2792433467100106
+
+[[free]]
+i = 79
+arg_index = 79
+path = "couplings.ex6_f2s.u_phif2_f2s_43_f34.theta"
+value = 46.066637290720855
+error = 2.2792433467100106
+
+[[free]]
+i = 80
+arg_index = 80
+path = "couplings.ex6_f2s.u_phif2_f2s_43_f36.const"
+value = 149.45267345407248
+error = 2.24412171768684
+
+[[free]]
+i = 81
+arg_index = 81
+path = "couplings.ex6_f2s.u_phif2_f2s_43_f36.theta"
+value = -167.40585782871432
+error = 2.24412171768684

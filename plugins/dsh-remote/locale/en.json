@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Remote SSH",
+    "description": "Run commands and move files on the server this project's .dsh/config.yml names. Host keys are recorded on first use.",
+    "detail": "README.md"
+  }
+}

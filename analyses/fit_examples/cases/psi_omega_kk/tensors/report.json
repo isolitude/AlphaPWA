@@ -1,0 +1,22 @@
+[
+  {
+    "spec": "ex4_omega_kk",
+    "basis": "cartesian",
+    "key": "default",
+    "roles": [
+      "data",
+      "mc",
+      "truth"
+    ],
+    "file": "ex4_omega_kk_kk.npy",
+    "shape": [
+      7,
+      20000,
+      3
+    ],
+    "dtype": "float64",
+    "seconds": 11.99,
+    "finite": true,
+    "max": 38177.68204452707
+  }
+]

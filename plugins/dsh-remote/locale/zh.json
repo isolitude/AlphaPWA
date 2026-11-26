@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "远程 SSH",
+    "description": "在本项目 .dsh/config.yml 指定的服务器上执行命令、传输文件。首次连接自动记录主机密钥。",
+    "detail": "README.md"
+  }
+}

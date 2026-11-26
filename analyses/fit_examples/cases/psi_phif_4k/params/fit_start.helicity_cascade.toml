@@ -1,0 +1,496 @@
+# 由 agent.likelihood.build.case 生成（不要手改；改 case.toml 后重跑 build）
+# 归一化坐标下的拟合起点：x[i] = [[free]][i].value
+# 张量按 [scale] 逐道缩放：T_i -> scale[i] * T_i
+basis = "helicity_cascade"
+n_free = 67
+
+[scale]
+ex8_phif0_980 = [1.9576613272091095, 0.54100126891379641]
+ex8_phif0_1710 = [1.9576613272091095, 0.54100126891379641]
+ex8_phif0_2470 = [1.9576613272091095, 0.54100126891379641]
+ex8_phif2_1270 = [1.2151307607634214, 0.34720833070076307, 0.3969624332558841, 0.3099583171062954, 0.012042052573749981]
+ex8_phif2_1525 = [1.2151307607634214, 0.34720833070076307, 0.3969624332558841, 0.3099583171062954, 0.012042052573749981]
+ex8_phif2_2150 = [1.2151307607634214, 0.34720833070076307, 0.3969624332558841, 0.3099583171062954, 0.012042052573749981]
+ex8_phif2_2340 = [1.2151307607634214, 0.34720833070076307, 0.3969624332558841, 0.3099583171062954, 0.012042052573749981]
+
+[[free]]
+i = 0
+arg_index = 0
+path = "resonances.ex8_phif0_980.propagators.R.mass"
+value = 0.97948121155741563
+error = 10
+prior_center = 0.97999999999999998
+
+[[free]]
+i = 1
+arg_index = 1
+path = "resonances.ex8_phif0_980.propagators.R.g_pipi"
+value = 0.10678616326827592
+error = 0.0053393081634137965
+
+[[free]]
+i = 2
+arg_index = 2
+path = "resonances.ex8_phif0_980.propagators.R.rg"
+value = 8.5701875504326637
+error = 0.42850937752163321
+
+[[free]]
+i = 3
+arg_index = 5
+path = "couplings.ex8_phif0_980.phif001.const"
+value = 0.046051033392041398
+error = 0.00051081358460792852
+
+[[free]]
+i = 4
+arg_index = 6
+path = "couplings.ex8_phif0_980.phif001.theta"
+value = 0.022104468003666177
+error = 0.00051081358460792852
+
+[[free]]
+i = 5
+arg_index = 7
+path = "couplings.ex8_phif0_980.phif021.const"
+value = 0.074453319831048567
+error = 0.0018484245000159895
+
+[[free]]
+i = 6
+arg_index = 8
+path = "couplings.ex8_phif0_980.phif021.theta"
+value = -0.16918461658415995
+error = 0.0018484245000159895
+
+[[free]]
+i = 7
+arg_index = 9
+path = "resonances.ex8_phif0_1710.propagators.R.mass"
+value = 1.6761965590304995
+error = 1
+prior_center = 1.704
+
+[[free]]
+i = 8
+arg_index = 10
+path = "resonances.ex8_phif0_1710.propagators.R.width"
+value = 0.16270071108440043
+error = 1
+prior_center = 0.123
+
+[[free]]
+i = 9
+arg_index = 13
+path = "couplings.ex8_phif0_1710.phif001.const"
+value = -0.031830793855681473
+error = 0.00051081358460792852
+
+[[free]]
+i = 10
+arg_index = 14
+path = "couplings.ex8_phif0_1710.phif001.theta"
+value = -0.039951292153284898
+error = 0.00051081358460792852
+
+[[free]]
+i = 11
+arg_index = 15
+path = "couplings.ex8_phif0_1710.phif021.const"
+value = 0.060866845922062783
+error = 0.0018484245000159895
+
+[[free]]
+i = 12
+arg_index = 16
+path = "couplings.ex8_phif0_1710.phif021.theta"
+value = 0.17453354517138955
+error = 0.0018484245000159895
+
+[[free]]
+i = 13
+arg_index = 17
+path = "resonances.ex8_phif0_2470.propagators.R.mass"
+value = 2.5749752929539702
+error = 0.0070000000000000001
+prior_center = 2.4700000000000002
+
+[[free]]
+i = 14
+arg_index = 18
+path = "resonances.ex8_phif0_2470.propagators.R.width"
+value = 0.15761784400243628
+error = 0.010999999999999999
+prior_center = 0.074999999999999997
+
+[[free]]
+i = 15
+arg_index = 21
+path = "couplings.ex8_phif0_2470.phif001.const"
+value = -0.043331366377069441
+error = 0.00051081358460792852
+
+[[free]]
+i = 16
+arg_index = 22
+path = "couplings.ex8_phif0_2470.phif001.theta"
+value = -0.027049914419387526
+error = 0.00051081358460792852
+
+[[free]]
+i = 17
+arg_index = 23
+path = "couplings.ex8_phif0_2470.phif021.const"
+value = 0.1462938550662104
+error = 0.0018484245000159895
+
+[[free]]
+i = 18
+arg_index = 24
+path = "couplings.ex8_phif0_2470.phif021.theta"
+value = -0.11298158828968655
+error = 0.0018484245000159895
+
+[[free]]
+i = 19
+arg_index = 25
+path = "resonances.ex8_phif2_1270.propagators.R.mass"
+value = 1.2896149318644679
+error = 1
+prior_center = 1.2755000000000001
+
+[[free]]
+i = 20
+arg_index = 26
+path = "resonances.ex8_phif2_1270.propagators.R.width"
+value = 0.1959796900380022
+error = 1
+prior_center = 0.1867
+
+[[free]]
+i = 21
+arg_index = 29
+path = "couplings.ex8_phif2_1270.phif201.const"
+value = -0.078454362160870525
+error = 0.00082295669922119094
+
+[[free]]
+i = 22
+arg_index = 30
+path = "couplings.ex8_phif2_1270.phif201.theta"
+value = 0.024849353027017559
+error = 0.00082295669922119094
+
+[[free]]
+i = 23
+arg_index = 31
+path = "couplings.ex8_phif2_1270.phif221.const"
+value = 0.093088917335140617
+error = 0.0028801152264455224
+
+[[free]]
+i = 24
+arg_index = 32
+path = "couplings.ex8_phif2_1270.phif221.theta"
+value = 0.27255291347810756
+error = 0.0028801152264455224
+
+[[free]]
+i = 25
+arg_index = 33
+path = "couplings.ex8_phif2_1270.phif222.const"
+value = -0.15811171601055862
+error = 0.0025191300642683099
+
+[[free]]
+i = 26
+arg_index = 34
+path = "couplings.ex8_phif2_1270.phif222.theta"
+value = 0.19611437496318587
+error = 0.0025191300642683099
+
+[[free]]
+i = 27
+arg_index = 35
+path = "couplings.ex8_phif2_1270.phif223.const"
+value = 0.31094258594305557
+error = 0.0032262402549342322
+
+[[free]]
+i = 28
+arg_index = 36
+path = "couplings.ex8_phif2_1270.phif223.theta"
+value = 0.086028890918263518
+error = 0.0032262402549342322
+
+[[free]]
+i = 29
+arg_index = 37
+path = "couplings.ex8_phif2_1270.phif243.const"
+value = 3.3669965652086047
+error = 0.083042321387955281
+
+[[free]]
+i = 30
+arg_index = 38
+path = "couplings.ex8_phif2_1270.phif243.theta"
+value = -7.5910213769214234
+error = 0.083042321387955281
+
+[[free]]
+i = 31
+arg_index = 39
+path = "resonances.ex8_phif2_1525.propagators.R.mass"
+value = 1.5222602842746435
+error = 1
+prior_center = 1.5169999999999999
+
+[[free]]
+i = 32
+arg_index = 40
+path = "resonances.ex8_phif2_1525.propagators.R.width"
+value = 0.085765253993150783
+error = 1
+prior_center = 0.085999999999999993
+
+[[free]]
+i = 33
+arg_index = 43
+path = "couplings.ex8_phif2_1525.phif201.const"
+value = -0.081924380357255772
+error = 0.00082295669922119094
+
+[[free]]
+i = 34
+arg_index = 44
+path = "couplings.ex8_phif2_1525.phif201.theta"
+value = 0.0078085332175808365
+error = 0.00082295669922119094
+
+[[free]]
+i = 35
+arg_index = 45
+path = "couplings.ex8_phif2_1525.phif221.const"
+value = 0.10429656392506964
+error = 0.0028801152264455224
+
+[[free]]
+i = 36
+arg_index = 46
+path = "couplings.ex8_phif2_1525.phif221.theta"
+value = -0.26846389688272293
+error = 0.0028801152264455224
+
+[[free]]
+i = 37
+arg_index = 47
+path = "couplings.ex8_phif2_1525.phif222.const"
+value = -0.23441293709463357
+error = 0.0025191300642683099
+
+[[free]]
+i = 38
+arg_index = 48
+path = "couplings.ex8_phif2_1525.phif222.theta"
+value = -0.092253659708826499
+error = 0.0025191300642683099
+
+[[free]]
+i = 39
+arg_index = 49
+path = "couplings.ex8_phif2_1525.phif223.const"
+value = 0.31785219280963961
+error = 0.0032262402549342322
+
+[[free]]
+i = 40
+arg_index = 50
+path = "couplings.ex8_phif2_1525.phif223.theta"
+value = -0.055283318927907346
+error = 0.0032262402549342322
+
+[[free]]
+i = 41
+arg_index = 51
+path = "couplings.ex8_phif2_1525.phif243.const"
+value = 4.1218543433384616
+error = 0.083042321387955281
+
+[[free]]
+i = 42
+arg_index = 52
+path = "couplings.ex8_phif2_1525.phif243.theta"
+value = -7.2090629201933334
+error = 0.083042321387955281
+
+[[free]]
+i = 43
+arg_index = 53
+path = "resonances.ex8_phif2_2150.propagators.R.mass"
+value = 2.1619576785269476
+error = 1
+prior_center = 2.157
+
+[[free]]
+i = 44
+arg_index = 54
+path = "resonances.ex8_phif2_2150.propagators.R.width"
+value = 0.15906049251159413
+error = 1
+prior_center = 0.152
+
+[[free]]
+i = 45
+arg_index = 57
+path = "couplings.ex8_phif2_2150.phif201.const"
+value = -0.064801127836115691
+error = 0.00082295669922119094
+
+[[free]]
+i = 46
+arg_index = 58
+path = "couplings.ex8_phif2_2150.phif201.theta"
+value = -0.050728602573871191
+error = 0.00082295669922119094
+
+[[free]]
+i = 47
+arg_index = 59
+path = "couplings.ex8_phif2_2150.phif221.const"
+value = 0.038798779151270953
+error = 0.0028801152264455224
+
+[[free]]
+i = 48
+arg_index = 60
+path = "couplings.ex8_phif2_2150.phif221.theta"
+value = 0.28538621535106479
+error = 0.0028801152264455224
+
+[[free]]
+i = 49
+arg_index = 61
+path = "couplings.ex8_phif2_2150.phif222.const"
+value = 0.12881406297217748
+error = 0.0025191300642683099
+
+[[free]]
+i = 50
+arg_index = 62
+path = "couplings.ex8_phif2_2150.phif222.theta"
+value = -0.21648810588021802
+error = 0.0025191300642683099
+
+[[free]]
+i = 51
+arg_index = 63
+path = "couplings.ex8_phif2_2150.phif223.const"
+value = -0.16618372754251567
+error = 0.0032262402549342322
+
+[[free]]
+i = 52
+arg_index = 64
+path = "couplings.ex8_phif2_2150.phif223.theta"
+value = 0.27653070448985573
+error = 0.0032262402549342322
+
+[[free]]
+i = 53
+arg_index = 65
+path = "couplings.ex8_phif2_2150.phif243.const"
+value = -5.5208162467060946
+error = 0.083042321387955281
+
+[[free]]
+i = 54
+arg_index = 66
+path = "couplings.ex8_phif2_2150.phif243.theta"
+value = -6.2032942365416286
+error = 0.083042321387955281
+
+[[free]]
+i = 55
+arg_index = 67
+path = "resonances.ex8_phif2_2340.propagators.R.mass"
+value = 2.5478892976627119
+error = 0.01
+prior_center = 2.3450000000000002
+
+[[free]]
+i = 56
+arg_index = 68
+path = "resonances.ex8_phif2_2340.propagators.R.width"
+value = 0.32400126648801197
+error = 1
+prior_center = 0.32200000000000001
+
+[[free]]
+i = 57
+arg_index = 71
+path = "couplings.ex8_phif2_2340.phif201.const"
+value = -0.055799647725423313
+error = 0.00082295669922119094
+
+[[free]]
+i = 58
+arg_index = 72
+path = "couplings.ex8_phif2_2340.phif201.theta"
+value = -0.06048947513120808
+error = 0.00082295669922119094
+
+[[free]]
+i = 59
+arg_index = 73
+path = "couplings.ex8_phif2_2340.phif221.const"
+value = -0.049688981069177393
+error = 0.0028801152264455224
+
+[[free]]
+i = 60
+arg_index = 74
+path = "couplings.ex8_phif2_2340.phif221.theta"
+value = -0.28369286620629075
+error = 0.0028801152264455224
+
+[[free]]
+i = 61
+arg_index = 75
+path = "couplings.ex8_phif2_2340.phif222.const"
+value = -0.21612841586481168
+error = 0.0025191300642683099
+
+[[free]]
+i = 62
+arg_index = 76
+path = "couplings.ex8_phif2_2340.phif222.theta"
+value = 0.12941665527578594
+error = 0.0025191300642683099
+
+[[free]]
+i = 63
+arg_index = 77
+path = "couplings.ex8_phif2_2340.phif223.const"
+value = -0.00019296286818530365
+error = 0.0032262402549342322
+
+[[free]]
+i = 64
+arg_index = 78
+path = "couplings.ex8_phif2_2340.phif223.theta"
+value = -0.32262396778744212
+error = 0.0032262402549342322
+
+[[free]]
+i = 65
+arg_index = 79
+path = "couplings.ex8_phif2_2340.phif243.const"
+value = 5.3936205449979795
+error = 0.083042321387955281
+
+[[free]]
+i = 66
+arg_index = 80
+path = "couplings.ex8_phif2_2340.phif243.theta"
+value = -6.3142005694767294
+error = 0.083042321387955281

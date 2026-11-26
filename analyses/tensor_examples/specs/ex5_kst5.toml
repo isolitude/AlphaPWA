@@ -1,0 +1,105 @@
+# 例 5（K*₅ 部分）：psi(2S) -> K*₅(5^-) pi -> (phi pi) pi -> (K+K-)(pi+pi-)
+#
+# 论文 431–623 行只给到 K*₂；J=5 的深度 3 协变式是自行推导的，见
+# `agent/tensor/chains/kstpi/KST5_DERIVATION.md`。手写道 `u_kst5_1/2` 在
+# `agent/tensor/chains/kstpi/`。
+#
+# 逐节点 (l,s)（宇称 + 三角）：
+#   顶层  psi(1^-) -> K*(5^-) pi : (5,5)   l 奇且 |l-5|<=1 ⇒ l=5
+#   K*    K*(5^-) -> phi(1^-) pi : (5,1)   l 奇且 |l-1|<=5<=l+1 ⇒ l=5
+#   phi                          : (1,0)
+#
+# ⚠️ A1（级联 vs 协变）要用 `wn=True`：协变式的 eps·p_{K*} 自带 W = m_{K*}
+#    （Chung Eq.64，K* 节点 n=1）。`wn=False` 的级联与本式差一个事例相关的 m_{K*}。
+
+[chain]
+name = "ex5_kst5"
+top = "psi2s"
+output = "../generated/ex5_kst5"
+l_max = 6
+chain_name = "kstpi"
+suffix = "_kst5"
+# 两条道的 (l,s) 相同，区别只是旁观者 pi —— 不是完备标签
+check_channels = false
+
+psi_mass = 3.686
+
+[input]
+keys = ["Kp", "Km", "Pip", "Pim"]
+layout = "x,y,z,E"
+
+[particles.psi2s]
+J = 1
+mass = 3.686
+parity = -1
+daughters = ["Kstar", "Pim"]
+
+[particles.Kstar]
+J = 5
+mass = 2.3973            # K*(2400) 附近；只是占位，协变张量对任意四动量都成立
+parity = -1
+l = 5                    # 必须显式给：minimal_l 不看宇称，会自动填 1
+daughters = ["phi", "Pip"]
+
+[particles.phi]
+J = 1
+mass = 1.019
+parity = -1
+daughters = ["Kp", "Km"]
+l = 1
+
+[particles.Kp]
+J = 0
+mass = 0.493677
+parity = -1
+
+[particles.Km]
+J = 0
+mass = 0.493677
+parity = -1
+
+[particles.Pip]
+J = 0
+mass = 0.13957039
+parity = -1
+
+[particles.Pim]
+J = 0
+mass = 0.13957039
+parity = -1
+
+# ---------------------------------------------------------------- 道表（2 条）
+# `_1` 的旁观者是粒子 3（Pip）⇒ K* = (1,2,4)
+# `_2` 的旁观者是粒子 4（Pim）⇒ K* = (1,2,3)
+
+[[channel]]
+name = "u_kst5_1"
+l = 5
+s = 5
+ls = { psi2s = [[5, 5]], Kstar = [[5, 1]], phi = [[1, 0]] }
+tree = { psi2s = ["Kstar", "Pip"], Kstar = ["phi", "Pim"] }
+
+[[channel]]
+name = "u_kst5_2"
+l = 5
+s = 5
+ls = { psi2s = [[5, 5]], Kstar = [[5, 1]], phi = [[1, 0]] }
+tree = { psi2s = ["Kstar", "Pim"], Kstar = ["phi", "Pip"] }
+
+# ---------------------------------------------------------------- 表象
+# 不出 omega：深度 3。
+
+[[basis]]
+name = "cartesian"
+kernel = "covariant"
+
+[[basis]]
+name = "helicity"
+kernel = "helicity"
+
+[[basis]]
+name = "helicity_cascade"
+kernel = "helicity_cascade"
+# Chung Eq.64 的 W^n：协变式的 eps·p_{K*} 自带 m_{K*}（见文件头），级联必须同开，
+# 否则产物与协变 cache 逐事例差 m_{K*}，A1 过不了。
+wn = true

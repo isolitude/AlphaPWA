@@ -1,0 +1,44 @@
+# ψ(2S) → φπ⁺π⁻π⁺π⁻ → (K⁺K⁻)(π⁺π⁻)(π⁺π⁻)（论文例 6）
+#
+# 三个子分支（σ 交换 / ρρ / f₂σ）是**三份 spec、同一批六体事例**。
+# 六体是本仓库最深的链（深度 4：ψ→φf_J→φσσ→ππ），也是
+# "级联对深度没有假设"这条能力的最强证据。
+#
+# ⚠️ 三份 spec 只有 helicity_cascade 与 cartesian 齐全；
+# 而且 A1（级联 vs 协变）在这三份里**只有 ss 全过**
+# （f₂ 支的两份 0.47–1.08，是已知的"母系自旋投影错配"，见 README）。
+
+[case]
+name = "psi_phi4pi"
+title = "ψ(2S)→φπ⁺π⁻π⁺π⁻：σ 交换 / ρρ / f₂σ 三子分支"
+n_events = 5000
+seed = 4
+coupling_scale = 0.1
+
+[[family]]
+name = "ex6_ss"
+spec = "ex6_phi4pi_ss.toml"
+resonance = "phi_f0_sigma"
+propagator = "BW"
+mass = 1.019461
+width = 0.0042
+
+[[family]]
+name = "ex6_rr"
+spec = "ex6_phi4pi_rr.toml"
+resonance = "phi_f2_rr"
+propagator = "BW"
+mass = 1.275
+width = 0.186
+
+[[family]]
+name = "ex6_f2s"
+spec = "ex6_phi4pi_f2s.toml"
+resonance = "phi_f2_f2s"
+propagator = "BW"
+mass = 1.275
+width = 0.186
+# 文档一个配对里的两种指派（哪一对 π 是 f2(1270)）共用一个复耦合：
+# 级联一条道只对应一棵树，spec 里拆成 20 条单指派道（_f34/_f56、_f36/_f45），
+# 这里把跟随道绑到领头道，还原文档写法（tensor_examples 实测两者系数比 1.000000）。
+tie = { u_phif2_f2s_01_f56 = "u_phif2_f2s_01_f34", u_phif2_f2s_01_f45 = "u_phif2_f2s_01_f36", u_phif2_f2s_21_f56 = "u_phif2_f2s_21_f34", u_phif2_f2s_21_f45 = "u_phif2_f2s_21_f36", u_phif2_f2s_22_f56 = "u_phif2_f2s_22_f34", u_phif2_f2s_22_f45 = "u_phif2_f2s_22_f36", u_phif2_f2s_23_f56 = "u_phif2_f2s_23_f34", u_phif2_f2s_23_f45 = "u_phif2_f2s_23_f36", u_phif2_f2s_43_f56 = "u_phif2_f2s_43_f34", u_phif2_f2s_43_f45 = "u_phif2_f2s_43_f36" }

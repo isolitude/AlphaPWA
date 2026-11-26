@@ -1,0 +1,127 @@
+# 由 agent.likelihood.build.case 生成：实测事实（形状/文件名/dtype）。不要手改。
+# 人手写的输入在 case.toml。
+
+# 一个 case 可以有多份 cache：data / mc / truth 用不同四动量文件时，
+# 每份文件一套张量。`[[family]]` 里记的是**主 source**（含 data 的那份）
+# 的文件名（向后兼容）；完整的映射见文件末尾的 [[cache]]。
+
+[case]
+name = "psi_phi4pi"
+p4_mode = "split"
+
+[[family]]
+name = "ex6_ss"
+spec = "ex6_phi4pi_ss"
+cartesian_file = "ex6_phi4pi_kk.npy"
+cartesian_shape = [14, 5000, 3]
+cartesian_dtype = "float64"
+cartesian_max = 19417.49483
+helicity_cascade_file = "ex6_phi4pi_ss_cascade.npy"
+helicity_cascade_shape = [14, 5000, 3]
+helicity_cascade_dtype = "complex128"
+helicity_cascade_max = 388.6135043
+calibration_cart_to_casc = [[3.46410161514, 2.65037235659e-18], [3.46410161514, -4.17073177685e-18], [6.53197229186, 1.1095646232e-18], [6.53197229186, -4.46892938484e-18], [14.6059348668, -6.75217434845e-18], [14.6059348668, 2.33165640953e-17], [27.5412134519, -4.03793501991e-17], [27.541213463, 4.74500701603e-18], [-869.542096933, -2.99371576977e-16], [-869.542097845, 3.77106335741e-16], [-25.2419391007, -4.64032998167e-17], [-25.2419391332, -2.23844212852e-17], [49.9660804284, 2.73415988078e-17], [49.9660805804, 1.36617437877e-16]]
+calibration_max_rel = 1.134077e-07
+
+[[family]]
+name = "ex6_rr"
+spec = "ex6_phi4pi_rr"
+cartesian_file = "ex6_phi4pi_kk.npy"
+cartesian_shape = [14, 5000, 3]
+cartesian_dtype = "float64"
+cartesian_max = 10145.41265
+helicity_cascade_file = "ex6_phi4pi_rr_cascade.npy"
+helicity_cascade_shape = [14, 5000, 3]
+helicity_cascade_dtype = "complex128"
+helicity_cascade_max = 53.0276761
+calibration_cart_to_casc = [[-40, 5.5093551877e-17], [-40, 4.59319382018e-17], [-75.4247193718, 1.77912291087e-16], [-75.424719376, 1.7392591098e-16], [2381.33910857, 6.11843539665e-15], [2381.33910818, 8.03998833398e-16], [69.1278972711, 5.44966930273e-17], [69.127897259, 7.15999009642e-17], [-136.837747045, -2.46869976804e-16], [-136.837747043, -4.24685989593e-16], [-24, -2.58777258645e-17], [-24, 7.25713356347e-17], [-45.2548316112, 5.41116078137e-17], [-45.2548315806, 8.30912860125e-17]]
+calibration_max_rel = 9.594094e-08
+
+[[family]]
+name = "ex6_f2s"
+spec = "ex6_phi4pi_f2s"
+cartesian_file = "ex6_phi4pi_kk.npy"
+cartesian_shape = [20, 5000, 3]
+cartesian_dtype = "float64"
+cartesian_max = 15483.19515
+helicity_cascade_file = "ex6_phi4pi_f2s_cascade.npy"
+helicity_cascade_shape = [20, 5000, 3]
+helicity_cascade_dtype = "complex128"
+helicity_cascade_max = 138.5799107
+calibration_cart_to_casc = [[32.6598632371, 7.46535775066e-17], [32.6598632371, 1.07846111266e-17], [32.6598632371, -6.98519845302e-18], [32.6598632371, -4.14197087876e-17], [61.5840255051, 1.08055913397e-17], [61.5840255333, -4.49094618954e-17], [61.5840254847, -8.13430394712e-17], [61.5840255399, 1.95812460295e-16], [-1944.35524118, 3.6536470853e-15], [-1944.35523981, 2.24895830419e-15], [-1944.35523879, -1.77099030433e-15], [-1944.35524023, 4.83178990373e-17], [-56.4426917775, 1.06969905865e-17], [-56.4426917963, -1.60049002304e-17], [-56.4426917584, 7.98123840944e-17], [-56.4426917679, 7.78254663356e-17], [111.727552687, -3.36929993731e-16], [111.727552775, 5.12008830912e-16], [111.727552695, 1.32362076106e-16], [111.727552517, -4.01026768234e-16]]
+calibration_max_rel = 1.108865e-07
+
+[[source]]
+role = "data"
+file = "data/momenta.npz"
+n = 5000
+
+[[source]]
+role = "mc"
+file = "data/momenta.npz"
+n = 5000
+
+[[source]]
+role = "truth"
+file = "data/momenta.npz"
+n = 5000
+
+[[cache]]
+spec = "ex6_phi4pi_ss"
+basis = "cartesian"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "ex6_phi4pi_ss/cartesian/ex6_phi4pi_kk.npy"
+n = 5000
+shape = [14, 5000, 3]
+dtype = "float64"
+
+[[cache]]
+spec = "ex6_phi4pi_ss"
+basis = "helicity_cascade"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "ex6_phi4pi_ss/helicity_cascade/ex6_phi4pi_ss_cascade.npy"
+n = 5000
+shape = [14, 5000, 3]
+dtype = "complex128"
+
+[[cache]]
+spec = "ex6_phi4pi_rr"
+basis = "cartesian"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "ex6_phi4pi_rr/cartesian/ex6_phi4pi_kk.npy"
+n = 5000
+shape = [14, 5000, 3]
+dtype = "float64"
+
+[[cache]]
+spec = "ex6_phi4pi_rr"
+basis = "helicity_cascade"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "ex6_phi4pi_rr/helicity_cascade/ex6_phi4pi_rr_cascade.npy"
+n = 5000
+shape = [14, 5000, 3]
+dtype = "complex128"
+
+[[cache]]
+spec = "ex6_phi4pi_f2s"
+basis = "cartesian"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "ex6_phi4pi_f2s/cartesian/ex6_phi4pi_kk.npy"
+n = 5000
+shape = [20, 5000, 3]
+dtype = "float64"
+
+[[cache]]
+spec = "ex6_phi4pi_f2s"
+basis = "helicity_cascade"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "ex6_phi4pi_f2s/helicity_cascade/ex6_phi4pi_f2s_cascade.npy"
+n = 5000
+shape = [20, 5000, 3]
+dtype = "complex128"

@@ -1,0 +1,127 @@
+# 由 agent.likelihood.build.case 生成：实测事实（形状/文件名/dtype）。不要手改。
+# 人手写的输入在 case.toml。
+
+# 一个 case 可以有多份 cache：data / mc / truth 用不同四动量文件时，
+# 每份文件一套张量。`[[family]]` 里记的是**主 source**（含 data 的那份）
+# 的文件名（向后兼容）；完整的映射见文件末尾的 [[cache]]。
+
+[case]
+name = "psi_pipipi0"
+p4_mode = "split"
+
+[[family]]
+name = "ex1_rho"
+spec = "ex1_pipipi0_rho"
+cartesian_file = "ex1_pipipi0_rho_kk.npy"
+cartesian_shape = [3, 20000, 3]
+cartesian_dtype = "float64"
+cartesian_max = 28.52746729
+helicity_cascade_file = "ex1_pipipi0_rho_hel.npy"
+helicity_cascade_shape = [3, 20000, 3]
+helicity_cascade_dtype = "complex128"
+helicity_cascade_max = 1.36814746
+calibration_cart_to_casc = [[-6.66726501301e-18, 20.8511638629], [-1.30181855591e-17, 20.8511638709], [1.51853423664e-18, 20.8511641759]]
+calibration_max_rel = 1.669837e-07
+
+[[family]]
+name = "ex1_rho3"
+spec = "ex1_pipipi0_rho3"
+cartesian_file = "ex1_pipipi0_rho3_kk.npy"
+cartesian_shape = [3, 20000, 3]
+cartesian_dtype = "float64"
+cartesian_max = 27365.58473
+helicity_cascade_file = "ex1_pipipi0_rho3_hel.npy"
+helicity_cascade_shape = [3, 20000, 3]
+helicity_cascade_dtype = "complex128"
+helicity_cascade_max = 249.4194369
+calibration_cart_to_casc = [[5.76883957862e-17, 108.959382264], [-1.19564905356e-17, 108.959382225], [-6.642792701e-17, 108.959381292]]
+calibration_max_rel = 9.148954e-08
+
+[[family]]
+name = "ex1_rho5"
+spec = "ex1_pipipi0_rho5"
+cartesian_file = "rhopi5_kk.npy"
+cartesian_shape = [3, 20000, 3]
+cartesian_dtype = "float64"
+cartesian_max = 242623906.6
+helicity_cascade_file = "rhopi5_hel.npy"
+helicity_cascade_shape = [3, 20000, 3]
+helicity_cascade_dtype = "complex128"
+helicity_cascade_max = 457500.3995
+calibration_cart_to_casc = [[-1.57497092196e-16, 525.043513696], [8.5301653119e-17, 525.043513462], [3.29378423498e-18, 525.043508673]]
+calibration_max_rel = 1.153849e-07
+
+[[source]]
+role = "data"
+file = "data/momenta.npz"
+n = 20000
+
+[[source]]
+role = "mc"
+file = "data/momenta.npz"
+n = 20000
+
+[[source]]
+role = "truth"
+file = "data/momenta.npz"
+n = 20000
+
+[[cache]]
+spec = "ex1_pipipi0_rho"
+basis = "cartesian"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "ex1_pipipi0_rho/cartesian/ex1_pipipi0_rho_kk.npy"
+n = 20000
+shape = [3, 20000, 3]
+dtype = "float64"
+
+[[cache]]
+spec = "ex1_pipipi0_rho"
+basis = "helicity_cascade"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "ex1_pipipi0_rho/helicity_cascade/ex1_pipipi0_rho_hel.npy"
+n = 20000
+shape = [3, 20000, 3]
+dtype = "complex128"
+
+[[cache]]
+spec = "ex1_pipipi0_rho3"
+basis = "cartesian"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "ex1_pipipi0_rho3/cartesian/ex1_pipipi0_rho3_kk.npy"
+n = 20000
+shape = [3, 20000, 3]
+dtype = "float64"
+
+[[cache]]
+spec = "ex1_pipipi0_rho3"
+basis = "helicity_cascade"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "ex1_pipipi0_rho3/helicity_cascade/ex1_pipipi0_rho3_hel.npy"
+n = 20000
+shape = [3, 20000, 3]
+dtype = "complex128"
+
+[[cache]]
+spec = "ex1_pipipi0_rho5"
+basis = "cartesian"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "ex1_pipipi0_rho5/cartesian/rhopi5_kk.npy"
+n = 20000
+shape = [3, 20000, 3]
+dtype = "float64"
+
+[[cache]]
+spec = "ex1_pipipi0_rho5"
+basis = "helicity_cascade"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "ex1_pipipi0_rho5/helicity_cascade/rhopi5_hel.npy"
+n = 20000
+shape = [3, 20000, 3]
+dtype = "complex128"

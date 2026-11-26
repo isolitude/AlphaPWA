@@ -1,0 +1,194 @@
+# ψ(2S) → φ f_J → (K⁺K⁻)(K⁺K⁻)：7 族物理模型
+#
+# 本 case 为 7 族模型：3 个 f₀（980 / 1710 / 2470）+ 4 个 f₂
+# （1270 / 1525 / 2150 / 2340）。每个族都是
+#
+#     A_R(e,k) = g_R · BW_φ(s_φ) · f_R(s_f) · W_R(e,k)
+#
+# 即 **φ 的 BW × f_J 的线形**（两个传播子，顺序固定：φ 在前）。
+#
+# 与双传播子结构对应的不变量：
+#   * 辅助传播子 `phi` → `s = m²(Kp + Km)`      （φ 那一侧）
+#   * 主传播子 `R`     → `s = m²(Kp2 + Km2)`    （f_J 那一侧）
+#
+# ⚠️ **不做"相同传播子的道合并"。** 可以把共享同一线形的道归成 `f0_bw` /
+# `f2_bw` 组，用 `np.stack` + 一次 `dplex_deinsum` 批量算（见 `docs/math.md` §4
+# 的 ℓ 求和性能优化）。这里按 `design.md` 的要求**逐道写死**：每个族一个张量、
+# 一个传播子乘积，族内逐道乘耦合再相干求和。两者数学等价，只是不做合并。
+#
+# 线形：
+#   f₀(980) : `flatte980`   （ππ + K K̄ 耦合道，g_kk = rg·g_pipi）
+#   f₂(1270): `flatte1270`  （D 波 Blatt-Weisskopf 修正的 Flatté）
+#   其余 5 个: `BW`
+
+[case]
+name = "psi_phif_4k"
+title = "ψ(2S)→φf_J→(K⁺K⁻)(K⁺K⁻)：7 族物理模型"
+n_events = 200000
+seed = 7
+coupling_scale = 0.1
+
+# ---------------------------------------------------------------- f₀ 族（3 个）
+# f₀(980)：Flatté。注意本流程的参数名是 `g_pipi`（不是 `g_kk`）：
+# `flatte980(m, g_pipi, rg, Sbc)` 以 `g_pipi` 为形参，内部再算 `g_kk = rg * g_pipi`。
+[[family]]
+name = "ex8_phif0_980"
+spec = "ex8_phif0_4k.toml"
+resonance = "f0_980"
+propagator = "flatte980"
+node = "f2"    # ⚠️ 必须显式：ψ→φ+f2 两个 daughter 都不在末态，
+                 # infer_resonance_node 会取第一个（phi），把 f 的线形算到 s_φ 上
+s = "f"          # s_f = m²(Pip + Pim) —— 外层 K K̄ 对
+mass = 0.9794812115574156
+g_pipi = 0.10678616326827592
+rg = 8.570187550432664
+prior_center = { mass = 0.98 }
+prior_sigma = { mass = 10.0 }
+
+[[family.aux_propagator]]
+id = "phi"
+type = "BW"
+s = "phi"        # s_phi = m²(Kp + Km)  —— 内层 K K̄ 对
+mass = 1.02
+width = 0.004
+fixed = { mass = true, width = true }
+
+[[family]]
+name = "ex8_phif0_1710"
+spec = "ex8_phif0_4k.toml"
+resonance = "f0_1710"
+propagator = "BW"
+node = "f2"    # ⚠️ 必须显式：ψ→φ+f2 两个 daughter 都不在末态，
+                 # infer_resonance_node 会取第一个（phi），把 f 的线形算到 s_φ 上
+s = "f"
+mass = 1.6761965590304995
+width = 0.16270071108440043
+prior_center = { mass = 1.704, width = 0.123 }
+prior_sigma = { mass = 1.0, width = 1.0 }
+
+[[family.aux_propagator]]
+id = "phi"
+type = "BW"
+s = "phi"        # s_phi = m²(Kp + Km)  —— 内层 K K̄ 对
+mass = 1.02
+width = 0.004
+fixed = { mass = true, width = true }
+
+[[family]]
+name = "ex8_phif0_2470"
+spec = "ex8_phif0_4k.toml"
+resonance = "f0_2470"
+propagator = "BW"
+node = "f2"    # ⚠️ 必须显式：ψ→φ+f2 两个 daughter 都不在末态，
+                 # infer_resonance_node 会取第一个（phi），把 f 的线形算到 s_φ 上
+s = "f"
+mass = 2.57497529295397
+width = 0.15761784400243628
+prior_center = { mass = 2.47, width = 0.075 }
+prior_sigma = { mass = 0.007, width = 0.011 }
+
+[[family.aux_propagator]]
+id = "phi"
+type = "BW"
+s = "phi"        # s_phi = m²(Kp + Km)  —— 内层 K K̄ 对
+mass = 1.02
+width = 0.004
+fixed = { mass = true, width = true }
+
+# ---------------------------------------------------------------- f₂ 族（4 个）
+[[family]]
+name = "ex8_phif2_1270"
+spec = "ex8_phif2_4k.toml"
+resonance = "f2_1270"
+propagator = "flatte1270"
+node = "f2"    # ⚠️ 必须显式：ψ→φ+f2 两个 daughter 都不在末态，
+                 # infer_resonance_node 会取第一个（phi），把 f 的线形算到 s_φ 上
+s = "f"
+mass = 1.2896149318644679
+width = 0.1959796900380022
+prior_center = { mass = 1.2755, width = 0.1867 }
+prior_sigma = { mass = 1.0, width = 1.0 }
+
+[[family.aux_propagator]]
+id = "phi"
+type = "BW"
+s = "phi"        # s_phi = m²(Kp + Km)  —— 内层 K K̄ 对
+mass = 1.02
+width = 0.004
+fixed = { mass = true, width = true }
+
+[[family]]
+name = "ex8_phif2_1525"
+spec = "ex8_phif2_4k.toml"
+resonance = "f2_1525"
+propagator = "BW"
+node = "f2"    # ⚠️ 必须显式：ψ→φ+f2 两个 daughter 都不在末态，
+                 # infer_resonance_node 会取第一个（phi），把 f 的线形算到 s_φ 上
+s = "f"
+mass = 1.5222602842746435
+width = 0.08576525399315078
+prior_center = { mass = 1.517, width = 0.086 }
+prior_sigma = { mass = 1.0, width = 1.0 }
+
+[[family.aux_propagator]]
+id = "phi"
+type = "BW"
+s = "phi"        # s_phi = m²(Kp + Km)  —— 内层 K K̄ 对
+mass = 1.02
+width = 0.004
+fixed = { mass = true, width = true }
+
+[[family]]
+name = "ex8_phif2_2150"
+spec = "ex8_phif2_4k.toml"
+resonance = "f2_2150"
+propagator = "BW"
+node = "f2"    # ⚠️ 必须显式：ψ→φ+f2 两个 daughter 都不在末态，
+                 # infer_resonance_node 会取第一个（phi），把 f 的线形算到 s_φ 上
+s = "f"
+mass = 2.1619576785269476
+width = 0.15906049251159413
+prior_center = { mass = 2.157, width = 0.152 }
+prior_sigma = { mass = 1.0, width = 1.0 }
+
+[[family.aux_propagator]]
+id = "phi"
+type = "BW"
+s = "phi"        # s_phi = m²(Kp + Km)  —— 内层 K K̄ 对
+mass = 1.02
+width = 0.004
+fixed = { mass = true, width = true }
+
+[[family]]
+name = "ex8_phif2_2340"
+spec = "ex8_phif2_4k.toml"
+resonance = "f2_2340"
+propagator = "BW"
+node = "f2"    # ⚠️ 必须显式：ψ→φ+f2 两个 daughter 都不在末态，
+                 # infer_resonance_node 会取第一个（phi），把 f 的线形算到 s_φ 上
+s = "f"
+mass = 2.547889297662712
+width = 0.324001266488012
+prior_center = { mass = 2.345, width = 0.322 }
+prior_sigma = { mass = 0.01, width = 1.0 }
+
+[[family.aux_propagator]]
+id = "phi"
+type = "BW"
+s = "phi"        # s_phi = m²(Kp + Km)  —— 内层 K K̄ 对
+mass = 1.02
+width = 0.004
+fixed = { mass = true, width = true }
+
+# ---------------------------------------------------------------- 罚项
+# ⚠️ 本 case 开启两条罚项：
+#
+#     [fit] total_frac = 1.1 , lambda_tfc = 1000   -> fraction_penalty
+#     GAUSSIAN_CONSTRAINTS（13 条，中心是 PDG 值）  -> prior_penalty（权重 1）
+#
+# 份额用 mc 段（`t_mc`）计算。
+[penalties]
+fraction_penalty = 1000.0
+fraction_target = 1.1
+fraction_prefix = "t_mc"
+prior_penalty = 1.0

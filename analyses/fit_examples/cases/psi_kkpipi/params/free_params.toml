@@ -1,0 +1,355 @@
+# 由 agent.likelihood.build.case 自动生成（不要手改）
+# couplings.*    每个道一个复耦合：.const = Re g, .theta = Im g
+# resonances.*   传播子参数（BW 的 mass/width、flatté 的 g_pipi/rg…）
+# fixed = true 的项不进拟合向量；range/error 供先验使用
+
+[[data]]
+path = "resonances.ex3_rhopi.propagators.R.mass"
+value = 1.46
+error = 0.072999999999999995
+arg_index = 0
+fixed = false
+
+[[data]]
+path = "resonances.ex3_rhopi.propagators.R.width"
+value = 0.31
+error = 0.0155
+arg_index = 1
+fixed = false
+
+[[data]]
+path = "couplings.ex3_rhopi.u_rho_1.const"
+value = -0.099098585214904056
+error = 0.001
+arg_index = 2
+fixed = false
+
+[[data]]
+path = "couplings.ex3_rhopi.u_rho_1.theta"
+value = -0.01339665661291658
+error = 0.001
+arg_index = 3
+fixed = false
+
+[[data]]
+path = "couplings.ex3_rhopi.u_rho_2.const"
+value = -0.079459410964872815
+error = 0.001
+arg_index = 4
+fixed = false
+
+[[data]]
+path = "couplings.ex3_rhopi.u_rho_2.theta"
+value = -0.06071410057898783
+error = 0.001
+arg_index = 5
+fixed = false
+
+[[data]]
+path = "resonances.ex3_b1pi.propagators.R.mass"
+value = 1.23
+error = 0.061499999999999999
+arg_index = 6
+fixed = false
+
+[[data]]
+path = "resonances.ex3_b1pi.propagators.R.width"
+value = 0.14199999999999999
+error = 0.0070999999999999995
+arg_index = 7
+fixed = false
+
+[[data]]
+path = "resonances.ex3_b1pi.propagators.phi.mass"
+value = 1.019461
+error = 0.050973049999999999
+arg_index = 8
+fixed = true
+
+[[data]]
+path = "resonances.ex3_b1pi.propagators.phi.width"
+value = 0.0041999999999999997
+error = 0.00021000000000000001
+arg_index = 9
+fixed = true
+
+[[data]]
+path = "couplings.ex3_b1pi.u_SS_1.const"
+value = -0.098337887261285936
+error = 0.001
+arg_index = 10
+fixed = false
+
+[[data]]
+path = "couplings.ex3_b1pi.u_SS_1.theta"
+value = 0.018156539565308678
+error = 0.001
+arg_index = 11
+fixed = false
+
+[[data]]
+path = "couplings.ex3_b1pi.u_SS_2.const"
+value = 0.028954538226247068
+error = 0.001
+arg_index = 12
+fixed = false
+
+[[data]]
+path = "couplings.ex3_b1pi.u_SS_2.theta"
+value = 0.095716428663551789
+error = 0.001
+arg_index = 13
+fixed = false
+
+[[data]]
+path = "couplings.ex3_b1pi.u_SD_1.const"
+value = -0.098371843887074553
+error = 0.001
+arg_index = 14
+fixed = false
+
+[[data]]
+path = "couplings.ex3_b1pi.u_SD_1.theta"
+value = -0.01797165352039241
+error = 0.001
+arg_index = 15
+fixed = false
+
+[[data]]
+path = "couplings.ex3_b1pi.u_SD_2.const"
+value = 0.036206288751692461
+error = 0.001
+arg_index = 16
+fixed = false
+
+[[data]]
+path = "couplings.ex3_b1pi.u_SD_2.theta"
+value = 0.093215367053019041
+error = 0.001
+arg_index = 17
+fixed = false
+
+[[data]]
+path = "couplings.ex3_b1pi.u_DS_1.const"
+value = -0.019691159800489504
+error = 0.001
+arg_index = 18
+fixed = false
+
+[[data]]
+path = "couplings.ex3_b1pi.u_DS_1.theta"
+value = 0.098042124751106796
+error = 0.001
+arg_index = 19
+fixed = false
+
+[[data]]
+path = "couplings.ex3_b1pi.u_DS_2.const"
+value = 0.0023129811778476676
+error = 0.001
+arg_index = 20
+fixed = false
+
+[[data]]
+path = "couplings.ex3_b1pi.u_DS_2.theta"
+value = -0.099973247011742705
+error = 0.001
+arg_index = 21
+fixed = false
+
+[[data]]
+path = "couplings.ex3_b1pi.u_DD_1.const"
+value = -0.094775816854062861
+error = 0.001
+arg_index = 22
+fixed = false
+
+[[data]]
+path = "couplings.ex3_b1pi.u_DD_1.theta"
+value = -0.031898973959128149
+error = 0.001
+arg_index = 23
+fixed = false
+
+[[data]]
+path = "couplings.ex3_b1pi.u_DD_2.const"
+value = 0.065526764398805726
+error = 0.001
+arg_index = 24
+fixed = false
+
+[[data]]
+path = "couplings.ex3_b1pi.u_DD_2.theta"
+value = -0.0755396792912401
+error = 0.001
+arg_index = 25
+fixed = false
+
+[[data]]
+path = "resonances.ex5_kst0.propagators.R.mass"
+value = 1.4299999999999999
+error = 0.071499999999999994
+arg_index = 26
+fixed = false
+
+[[data]]
+path = "resonances.ex5_kst0.propagators.R.width"
+value = 0.28999999999999998
+error = 0.014499999999999999
+arg_index = 27
+fixed = false
+
+[[data]]
+path = "couplings.ex5_kst0.u_kst0_l.const"
+value = 0.034093746068197178
+error = 0.001
+arg_index = 28
+fixed = false
+
+[[data]]
+path = "couplings.ex5_kst0.u_kst0_l.theta"
+value = -0.094008597899539442
+error = 0.001
+arg_index = 29
+fixed = false
+
+[[data]]
+path = "couplings.ex5_kst0.u_kst0_r.const"
+value = 0.0010224680469652549
+error = 0.001
+arg_index = 30
+fixed = false
+
+[[data]]
+path = "couplings.ex5_kst0.u_kst0_r.theta"
+value = 0.099994772658839201
+error = 0.001
+arg_index = 31
+fixed = false
+
+[[data]]
+path = "resonances.ex5_kst2.propagators.R.mass"
+value = 1.4299999999999999
+error = 0.071499999999999994
+arg_index = 32
+fixed = false
+
+[[data]]
+path = "resonances.ex5_kst2.propagators.R.width"
+value = 0.109
+error = 0.00545
+arg_index = 33
+fixed = false
+
+[[data]]
+path = "couplings.ex5_kst2.u_PP_1.const"
+value = 0.036895739746055978
+error = 0.001
+arg_index = 34
+fixed = false
+
+[[data]]
+path = "couplings.ex5_kst2.u_PP_1.theta"
+value = 0.09294463076795402
+error = 0.001
+arg_index = 35
+fixed = false
+
+[[data]]
+path = "couplings.ex5_kst2.u_PP_2.const"
+value = 0.099494823057779555
+error = 0.001
+arg_index = 36
+fixed = false
+
+[[data]]
+path = "couplings.ex5_kst2.u_PP_2.theta"
+value = -0.010038933444402272
+error = 0.001
+arg_index = 37
+fixed = false
+
+[[data]]
+path = "couplings.ex5_kst2.u_PF_1.const"
+value = -0.048176927831760787
+error = 0.001
+arg_index = 38
+fixed = false
+
+[[data]]
+path = "couplings.ex5_kst2.u_PF_1.theta"
+value = -0.087629810137266159
+error = 0.001
+arg_index = 39
+fixed = false
+
+[[data]]
+path = "couplings.ex5_kst2.u_PF_2.const"
+value = -0.018974355581969894
+error = 0.001
+arg_index = 40
+fixed = false
+
+[[data]]
+path = "couplings.ex5_kst2.u_PF_2.theta"
+value = 0.098183368399383047
+error = 0.001
+arg_index = 41
+fixed = false
+
+[[data]]
+path = "couplings.ex5_kst2.u_FP_1.const"
+value = 0.028554177274859229
+error = 0.001
+arg_index = 42
+fixed = false
+
+[[data]]
+path = "couplings.ex5_kst2.u_FP_1.theta"
+value = 0.095836626402205513
+error = 0.001
+arg_index = 43
+fixed = false
+
+[[data]]
+path = "couplings.ex5_kst2.u_FP_2.const"
+value = -0.070681933289936924
+error = 0.001
+arg_index = 44
+fixed = false
+
+[[data]]
+path = "couplings.ex5_kst2.u_FP_2.theta"
+value = -0.070739411266965646
+error = 0.001
+arg_index = 45
+fixed = false
+
+[[data]]
+path = "couplings.ex5_kst2.u_FF_1.const"
+value = -0.057446888388199391
+error = 0.001
+arg_index = 46
+fixed = false
+
+[[data]]
+path = "couplings.ex5_kst2.u_FF_1.theta"
+value = -0.081852642074118562
+error = 0.001
+arg_index = 47
+fixed = false
+
+[[data]]
+path = "couplings.ex5_kst2.u_FF_2.const"
+value = 0.08045903359665188
+error = 0.001
+arg_index = 48
+fixed = false
+
+[[data]]
+path = "couplings.ex5_kst2.u_FF_2.theta"
+value = -0.059383027143223722
+error = 0.001
+arg_index = 49
+fixed = false
+

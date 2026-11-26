@@ -1,0 +1,13 @@
+include LICENSE
+include README.md
+include requirements.txt
+include pyproject.toml
+
+recursive-include agent *.py *.md *.txt
+recursive-include agent/tensor/specs *.toml
+recursive-include documentation *.md
+recursive-include skills *.md
+recursive-include plugins *.json *.md *.ts
+recursive-include analyses *.toml *.md *.py *.json *.yml
+include docker/Dockerfile.jax docker/Dockerfile.jax-rtx3090 docker/node_config_example.toml
+recursive-include docker *.md *.sh *.py

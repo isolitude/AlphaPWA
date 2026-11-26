@@ -1,0 +1,63 @@
+# Minimal three-topology example, NOT the PRL nominal fitted model.
+# Units: GeV. Input four-vectors: (E, px, py, pz).
+data:
+  dat_order: [mup, mum, p, pim, pbar]
+  center_mass: true
+  align_ref: center_mass
+  r_boost: true
+  random_z: false
+  cp_trans: false
+  use_tf_function: false
+
+decay:
+  B:
+    - [psi, K, {p_break: true, allow_cc: false, ls_list: [[0, 0]], barrier_factor_norm: true}]
+    - [Pn, Lambda, {p_break: true, allow_cc: false, ls_list: [[0, 0]], barrier_factor_norm: true}]
+    - [Pcs, pbar, {p_break: true, allow_cc: false, ls_list: [[0, 0]], barrier_factor_norm: true}]
+  K: [Lambda, pbar, {ls_list: [[0, 1]], barrier_factor_norm: true}]
+  Pn: [pbar, psi, {ls_list: [[1, 0.5]], barrier_factor_norm: true}]
+  Pcs: [psi, Lambda, {ls_list: [[0, 0.5]], barrier_factor_norm: true}]
+  # First daughter sets the helicity angle; the paper uses mu-.
+  psi: [mum, mup, {model: helicity_full, params_head: psi_decay, allow_cc: false}]
+  Lambda: [p, pim, {model: helicity_full, params_head: lambda_decay, p_break: true, allow_cc: false}]
+
+particle:
+  $top:
+    B: {J: 0, P: -1, mass: 5.27934}
+  $finals:
+    mup: {J: 0.5, P: -1, mass: 0.1056583755}
+    mum: {J: 0.5, P: 1, mass: 0.1056583755}
+    p: {J: 0.5, P: 1, mass: 0.9382720813}
+    pim: {J: 0, P: -1, mass: 0.13957039}
+    pbar: {J: 0.5, P: -1, mass: 0.9382720813}
+  # Narrow reconstructed intermediates: include their spin, use unit lineshapes.
+  psi: {J: 1, P: -1, mass: 3.0969, model: one}
+  Lambda: {J: 0.5, P: 1, mass: 1.115683, model: one}
+  # K and Pn masses/widths are illustrative and inside phase space.
+  K: {J: 1, P: -1, mass: 2.15, width: 0.10, bw_l: 0}
+  Pn: {J: 0.5, P: -1, mass: 4.10, width: 0.10, bw_l: 1}
+  Pcs: {J: 0.5, P: -1, mass: 4.3382, width: 0.007, bw_l: 0}
+
+# Native tf-pwa spelling. Complex parameters use default polar coordinates:
+# suffix r = magnitude, suffix i = phase (radians), NOT imaginary part.
+constrains:
+  decay:
+    fix_chain_idx: 0
+    fix_chain_val: 1.0
+    decay_d: 3.0
+  fix_var:
+    # Spin ordering (-1/2,+1/2); discard Delta_mu=0, fix both others to 1.
+    psi_decay_H_0_0r: 0.0
+    psi_decay_H_0_0i: 0.0
+    psi_decay_H_0_1r: 1.0
+    psi_decay_H_0_1i: 0.0
+    psi_decay_H_1_0r: 1.0
+    psi_decay_H_1_0i: 0.0
+    psi_decay_H_1_1r: 0.0
+    psi_decay_H_1_1i: 0.0
+    # Lambda (not anti-Lambda): alpha=+0.758, phi=-6.5 degrees.
+    # Hplus=1, Hminus=sqrt((1-alpha)/(1+alpha))*exp(-i*phi).
+    lambda_decay_H_0_0r: 0.37102079154518663
+    lambda_decay_H_0_0i: 0.11344640137963143
+    lambda_decay_H_1_0r: 1.0
+    lambda_decay_H_1_0i: 0.0

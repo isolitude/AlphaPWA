@@ -1,0 +1,62 @@
+## 任务
+为 case **`{{CASE}}`** 写一份 per-case 的 JAX likelihood，并用
+`agent.likelihood.verify.verify_impl` 验到 `RESULT: PASS`。
+
+产出（两个文件，路径必须逐字一致）：
+* `cases/{{CASE}}/likelihood.py` —— 实现（接口见 system prompt 与下面的通用要求 §1）
+* `cases/{{CASE}}/logs/verify.txt` —— 验证器的**完整输出**
+
+## 你要模仿的参考实现（最重要的一份材料）
+
+`agent/likelihood/gen/templates/reference/likelihood_reference.py`（用 `read` 读它）。
+**照它的形状与文风写**：模块级纯函数（没有类）、`data` 作为参数、每个族的
+传播子写死、注释解释"为什么这样写"而不是"这行做了什么"。LLM 模仿代码的
+能力远强于从规则推导代码的能力 —— 所以抄它的结构，只把族/道/传播子/张量
+换成你这个 case 的。
+
+⚠️ 不要照抄它的**道数、道名、族名、张量文件名、参数下标、固定常数** ——
+那些是 `psi_phif_4k` 的事实。你的 case 的事实全在下面的简报里。
+
+⚠️ **必须自己用 `write` 写出来，不能 `cp` / `sed` 改它。** 验证器会去掉注释、
+docstring、空白后比对结构：与任何一份参考实现相同就判**失败**（试点时 agent 在
+turn 2 直接 `cp` 了参考实现，45/45 全过，但一个字的代码都没写）。
+
+公式库按包 import：`agent.likelihood.formulas.dplex`（`dconstruct`/`dabs`/
+`deinsum`/`deinsum_ord`/`BW`）与 `agent.likelihood.formulas.propagators`（flatté、
+tf-pwa 线形）。**不要重写**。
+
+## 通用写法要求（每个 case 都适用，**先读这一节**）
+
+{{REQUIREMENTS}}
+
+## 你这个 case 的简报（由 `agent.likelihood.gen.make_brief` 确定性生成，照抄即可）
+
+{{BRIEF}}
+
+## 工作流
+
+工作目录是分析目录（含 `cases/`，shell 的 cwd 已经是它）。解释器用 `$PWA_PY`
+（已配好 jax，仓库根在 PYTHONPATH 上）。
+
+```bash
+# 1) 读参考实现、读简报（简报已在上面，但可以再 read 一遍）
+# 2) 写 cases/{{CASE}}/likelihood.py
+# 3) 验 —— 这一步是判据，不是建议
+$PWA_PY -m agent.likelihood.verify.verify_impl cases/{{CASE}}/likelihood.py cases/{{CASE}} \
+    2>&1 | tee cases/{{CASE}}/logs/verify.txt
+# 4) 看到 RESULT: PASS 才算完
+```
+
+可选（更快的内循环）：加 `--basis cartesian --no-shard`（只跑一个基、跳过 2 设备
+分片对拍）。但**最终那一次必须是完整跑**（两个基、含分片对拍，写进 `logs/verify.txt`）。
+
+## 交付
+
+```
+task(action="finish",
+     result="<3-10 行：两个基的 L、验证器 RESULT、任何非机械性的决定>",
+     outputs={"all": "cases/{{CASE}}/likelihood.py",
+              "test_result": "cases/{{CASE}}/logs/verify.txt"})
+```
+
+不要把 .py 全文贴进 `result`。

@@ -1,0 +1,84 @@
+# 1 LS products for Pcs in the nominal model of PRL 131.031901.
+# Cache only: fixed barriers and spin analysers, no lineshape or free coupling.
+# NR masses below are fixed reference values, not Breit-Wigner pole masses.
+[chain]
+name = "b_jpsi_lambda_pbar_pcs"
+top = "B"
+l_max = 4
+check_channels = false
+output = "../generated/ex10_b_jpsi_lambda_pbar_pcs"
+
+[input]
+keys = ["mup", "mum", "p", "pim", "pbar"]
+layout = "E,x,y,z"
+
+[particles.B]
+J = 0
+mass = 5.27934
+parity = -1
+parity_conserved = false
+daughters = ["Pcs", "pbar"]
+barrier_radius = 3.0
+
+[particles.psi]
+J = 1
+mass = 3.0969
+parity = -1
+daughters = ["mum", "mup"]
+helicity_couplings = [
+  { lambda_b = -0.5, lambda_c = 0.5, value = [1.0, 0.0] },
+  { lambda_b = 0.5, lambda_c = -0.5, value = [1.0, 0.0] },
+]
+
+
+[particles.Pcs]
+J = 0.5
+mass = 4.3382
+parity = -1
+daughters = ["psi", "Lambda"]
+barrier_radius = 3.0
+
+[particles.Lambda]
+J = 0.5
+mass = 1.115683
+parity = 1
+parity_conserved = false
+daughters = ["p", "pim"]
+decay_model = "hyperon"
+alpha = 0.758
+phi = -0.11344640137963143 # -6.5 degrees, radians; Lambda convention
+
+[particles.mup]
+J = 0.5
+mass = 0.1056583755
+[particles.mum]
+J = 0.5
+mass = 0.1056583755
+[particles.p]
+J = 0.5
+mass = 0.9382720813
+parity = 1
+[particles.pim]
+J = 0
+mass = 0.13957039
+parity = -1
+[particles.pbar]
+J = 0.5
+mass = 0.9382720813
+parity = -1
+
+[[channel]]
+name = "Pcs_B_L0S0_R_L0S_half"
+l = 0
+s = 0
+family = "Pcs_jpsi_Lambda"
+ls = { B = [[0, 0]], Pcs = [[0, 0.5]] }
+
+[[basis]]
+name = "helicity_cascade"
+kernel = "helicity_cascade"
+formalism = "jacob_wick"
+
+[[basis]]
+name = "open_spin"
+kernel = "covariant"

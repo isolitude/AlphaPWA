@@ -1,0 +1,108 @@
+# syntax=docker/dockerfile:1.6
+#
+# JAX + CUDA 12 multi-GPU Dockerfile for x86_64 NVIDIA RTX 3090 (sm_86) servers.
+#
+# Contrast with `docker/Dockerfile.jax`:
+#   - `Dockerfile.jax` targets NVIDIA DGX Spark (aarch64, GB10 / sm_121, CUDA 13.2,
+#     custom NCCL built from source, RoCE/IB defaults).
+#   - `Dockerfile.jax-rtx3090` targets x86_64 CUDA 12 GPU nodes such as RTX 3090
+#     (sm_86, NVIDIA driver >= 525/535 supporting CUDA 12.2): uses micromamba +
+#     conda-forge/nvidia `jax=0.10.2` + `jaxlib=*=cuda12*` with packaged NCCL,
+#     no custom NCCL compilation, and Ethernet/TCP socket defaults (no IB/RoCE bind).
+#
+# Build:
+#   docker build -f docker/Dockerfile.jax-rtx3090 -t alphapwa-jax:rtx3090 docker/
+#
+# Build with optional HTTP proxy or custom base CUDA image:
+#   docker build \
+#     --build-arg CUDA_IMAGE=nvidia/cuda:12.2.0-devel-ubuntu22.04 \
+#     --build-arg HTTP_PROXY=http://<proxy-host>:<port> \
+#     --build-arg HTTPS_PROXY=http://<proxy-host>:<port> \
+#     -f docker/Dockerfile.jax-rtx3090 -t alphapwa-jax:rtx3090 docker/
+#
+# Run (single-node multi-GPU, mounting repository root to /workspace):
+#   docker run --rm --gpus all --network=host --shm-size=8g \
+#     --user "$(id -u):$(id -g)" -e HOME=/tmp -e PYTHONPATH=/workspace \
+#     -v "$PWD:/workspace" -w /workspace \
+#     alphapwa-jax:rtx3090 \
+#     python3 -m agent.likelihood.fit analyses/fit_examples/cases/<case> --check-only
+#
+# Run (multi-node over pure Ethernet, per process — start JAX_PROCESS_ID=0 chief first):
+#   docker run --rm --gpus all --privileged --network=host --shm-size=8g \
+#     --user "$(id -u):$(id -g)" -e HOME=/tmp -e PYTHONPATH=/workspace \
+#     -e XLA_FLAGS="--xla_gpu_enable_command_buffer=" \
+#     -e NCCL_IB_DISABLE=1 \
+#     -e NCCL_SOCKET_IFNAME=<eth_iface> \
+#     -e JAX_COORDINATOR_ADDRESS=<chief_ip>:12345 \
+#     -e JAX_NUM_PROCESSES=<total_procs> \
+#     -e JAX_PROCESS_ID=<proc_index> \
+#     -v "$PWD:/workspace" -w /workspace \
+#     alphapwa-jax:rtx3090 \
+#     python3 -m agent.likelihood.fit analyses/fit_examples/cases/<case> --no-check-shard
+
+ARG CUDA_IMAGE=nvidia/cuda:12.2.0-devel-ubuntu22.04
+ARG PYTHON_VERSION=3.11
+ARG JAX_VERSION=0.10.2
+ARG CONDA_CUDA_VERSION=12.2
+
+FROM ${CUDA_IMAGE}
+
+ARG PYTHON_VERSION
+ARG JAX_VERSION
+ARG CONDA_CUDA_VERSION
+# Predefined build-time proxy ARGs (remain build-only; not persisted in runtime ENV)
+ARG HTTP_PROXY=
+ARG HTTPS_PROXY=
+ARG NO_PROXY=localhost,127.0.0.1
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV PYTHONUNBUFFERED=1
+ENV MAMBA_ROOT_PREFIX=/opt/conda
+ENV PATH=/opt/conda/bin:${PATH}
+
+# System prerequisites
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        ca-certificates curl bzip2 git wget \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install micromamba into /opt/conda/bin
+RUN curl -Ls https://micro.mamba.pm/api/micromamba/linux-64/latest \
+        | tar -xj -C /tmp bin/micromamba \
+    && mkdir -p "${MAMBA_ROOT_PREFIX}/bin" \
+    && cp /tmp/bin/micromamba "${MAMBA_ROOT_PREFIX}/bin/micromamba" \
+    && chmod +x "${MAMBA_ROOT_PREFIX}/bin/micromamba" \
+    && rm -rf /tmp/bin \
+    && micromamba --version
+
+# Create isolated Python + JAX (CUDA 12) runtime in /opt/env
+# CONDA_OVERRIDE_CUDA stubs __cuda during GPU-less docker build steps.
+RUN CONDA_OVERRIDE_CUDA=${CONDA_CUDA_VERSION} micromamba create -y -p /opt/env \
+        -c conda-forge -c nvidia \
+        python=${PYTHON_VERSION} \
+        pip \
+        jax=${JAX_VERSION} \
+        "jaxlib=*=cuda12*" \
+        numpy scipy toml matplotlib tqdm \
+    && micromamba clean -ay
+
+ENV PATH=/opt/env/bin:/opt/conda/bin:${PATH}
+ENV CONDA_PREFIX=/opt/env
+
+# Build-time import smoke test (CPU platform since GPU is absent during build)
+RUN JAX_PLATFORMS=cpu /opt/env/bin/python -c \
+    "import jax, jaxlib, numpy, scipy, toml; print('jax', jax.__version__, 'jaxlib', jaxlib.__version__, 'numpy', numpy.__version__, 'scipy', scipy.__version__)"
+
+WORKDIR /workspace
+
+# Runtime defaults (all overridable via docker run -e ...)
+ENV JAX_ENABLE_X64=1
+ENV XLA_PYTHON_CLIENT_PREALLOCATE=false
+ENV NCCL_IGNORE_CPU_AFFINITY=1
+ENV NCCL_DEBUG=WARN
+
+# Leave NCCL_IB_HCA unset by default (suitable for non-IB RTX 3090 Ethernet hosts).
+# For pure Ethernet multi-node runs, also pass at runtime:
+#   -e NCCL_IB_DISABLE=1
+#   -e NCCL_SOCKET_IFNAME=<eth_iface>
+#   -e XLA_FLAGS="--xla_gpu_enable_command_buffer="

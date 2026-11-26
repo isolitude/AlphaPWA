@@ -1,0 +1,21 @@
+{
+ "name": "psi_phif_4k",
+ "n": 200000,
+ "seed": 0,
+ "m0": 3.686,
+ "keys": [
+  "Kp",
+  "Km",
+  "Pip",
+  "Pim"
+ ],
+ "masses": [
+  0.493677,
+  0.493677,
+  0.493677,
+  0.493677
+ ],
+ "layout": "x,y,z,E",
+ "generator": "synthetic phase-space + phi_f_J MC (phi fixed at 1.019)",
+ "conservation_rel": 4.819199238741859e-16
+}

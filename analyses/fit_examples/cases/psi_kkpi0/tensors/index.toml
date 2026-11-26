@@ -1,0 +1,161 @@
+# 由 agent.likelihood.build.case 生成：实测事实（形状/文件名/dtype）。不要手改。
+# 人手写的输入在 case.toml。
+
+# 一个 case 可以有多份 cache：data / mc / truth 用不同四动量文件时，
+# 每份文件一套张量。`[[family]]` 里记的是**主 source**（含 data 的那份）
+# 的文件名（向后兼容）；完整的映射见文件末尾的 [[cache]]。
+
+[case]
+name = "psi_kkpi0"
+p4_mode = "split"
+
+[[family]]
+name = "ex2_kkbar"
+spec = "ex2_kkpi0_rho"
+cartesian_file = "ex2_kkpi0_rho_kk.npy"
+cartesian_shape = [1, 20000, 3]
+cartesian_dtype = "float64"
+cartesian_max = 28.50752364
+helicity_cascade_file = "ex2_kkpi0_rho_hel.npy"
+helicity_cascade_shape = [1, 20000, 3]
+helicity_cascade_dtype = "complex128"
+helicity_cascade_max = 1.365216045
+calibration_cart_to_casc = [[-3.10151410215e-18, 20.8511638513]]
+calibration_max_rel = 1.484413e-07
+
+[[family]]
+name = "ex2_kstar"
+spec = "ex2_kkpi0_kstar"
+cartesian_file = "ex2_kkpi0_kstar_kk.npy"
+cartesian_shape = [2, 20000, 3]
+cartesian_dtype = "float64"
+cartesian_max = 28.50591203
+helicity_cascade_file = "ex2_kkpi0_kstar_hel.npy"
+helicity_cascade_shape = [2, 20000, 3]
+helicity_cascade_dtype = "complex128"
+helicity_cascade_max = 1.36585096
+calibration_cart_to_casc = [[-2.79230717468e-18, 20.8511638474], [2.02358398374e-17, 20.8511641748]]
+calibration_max_rel = 3.032016e-07
+
+[[family]]
+name = "ex2_kstar3"
+spec = "ex2_kkpi0_kstar3"
+cartesian_file = "ex2_kkpi0_kstar3_kk.npy"
+cartesian_shape = [2, 20000, 3]
+cartesian_dtype = "float64"
+cartesian_max = 21372.18188
+helicity_cascade_file = "ex2_kkpi0_kstar3_hel.npy"
+helicity_cascade_shape = [2, 20000, 3]
+helicity_cascade_dtype = "complex128"
+helicity_cascade_max = 196.1481606
+calibration_cart_to_casc = [[-1.27983672419e-16, 108.959381348], [6.83040387373e-17, 108.959381431]]
+calibration_max_rel = 1.135834e-07
+
+[[family]]
+name = "ex2_kstar5"
+spec = "ex2_kkpi0_kstar5"
+cartesian_file = "ex2_kkpi0_kstar5_kk.npy"
+cartesian_shape = [2, 20000, 3]
+cartesian_dtype = "float64"
+cartesian_max = 197819264.2
+helicity_cascade_file = "ex2_kkpi0_kstar5_hel.npy"
+helicity_cascade_shape = [2, 20000, 3]
+helicity_cascade_dtype = "complex128"
+helicity_cascade_max = 371808.3021
+calibration_cart_to_casc = [[5.06411867847e-17, 525.04351264], [-4.26283607172e-17, 525.043511572]]
+calibration_max_rel = 1.194231e-07
+
+[[source]]
+role = "data"
+file = "data/momenta.npz"
+n = 20000
+
+[[source]]
+role = "mc"
+file = "data/momenta.npz"
+n = 20000
+
+[[source]]
+role = "truth"
+file = "data/momenta.npz"
+n = 20000
+
+[[cache]]
+spec = "ex2_kkpi0_rho"
+basis = "cartesian"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "ex2_kkpi0_rho/cartesian/ex2_kkpi0_rho_kk.npy"
+n = 20000
+shape = [1, 20000, 3]
+dtype = "float64"
+
+[[cache]]
+spec = "ex2_kkpi0_rho"
+basis = "helicity_cascade"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "ex2_kkpi0_rho/helicity_cascade/ex2_kkpi0_rho_hel.npy"
+n = 20000
+shape = [1, 20000, 3]
+dtype = "complex128"
+
+[[cache]]
+spec = "ex2_kkpi0_kstar"
+basis = "cartesian"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "ex2_kkpi0_kstar/cartesian/ex2_kkpi0_kstar_kk.npy"
+n = 20000
+shape = [2, 20000, 3]
+dtype = "float64"
+
+[[cache]]
+spec = "ex2_kkpi0_kstar"
+basis = "helicity_cascade"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "ex2_kkpi0_kstar/helicity_cascade/ex2_kkpi0_kstar_hel.npy"
+n = 20000
+shape = [2, 20000, 3]
+dtype = "complex128"
+
+[[cache]]
+spec = "ex2_kkpi0_kstar3"
+basis = "cartesian"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "ex2_kkpi0_kstar3/cartesian/ex2_kkpi0_kstar3_kk.npy"
+n = 20000
+shape = [2, 20000, 3]
+dtype = "float64"
+
+[[cache]]
+spec = "ex2_kkpi0_kstar3"
+basis = "helicity_cascade"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "ex2_kkpi0_kstar3/helicity_cascade/ex2_kkpi0_kstar3_hel.npy"
+n = 20000
+shape = [2, 20000, 3]
+dtype = "complex128"
+
+[[cache]]
+spec = "ex2_kkpi0_kstar5"
+basis = "cartesian"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "ex2_kkpi0_kstar5/cartesian/ex2_kkpi0_kstar5_kk.npy"
+n = 20000
+shape = [2, 20000, 3]
+dtype = "float64"
+
+[[cache]]
+spec = "ex2_kkpi0_kstar5"
+basis = "helicity_cascade"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "ex2_kkpi0_kstar5/helicity_cascade/ex2_kkpi0_kstar5_hel.npy"
+n = 20000
+shape = [2, 20000, 3]
+dtype = "complex128"

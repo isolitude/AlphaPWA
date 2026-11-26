@@ -1,0 +1,56 @@
+# 由 agent.likelihood.build.case 自动生成（可手改：改完重跑
+# `case.py build <case> --only params --force` 会用 case.toml 覆盖回来）。
+#
+# 每个族一份 [resonances.<族>]：
+#   default  该族所有道默认乘哪几个传播子（顺序无关，乘法可交换）
+#   channels 逐道覆盖（未列出的道走 default）
+#   propagators.<id>.s  逐事例 s 用哪个**子系统**（= 该节点所有末态之和）
+#
+# 传播子参数是**拟合向量的一部分**：fixed = false 就是自由参数，
+# 它的初值同时写在 `free_params.toml` 的 resonances.* 行里（同一份值）。
+
+[resonances.ex6_ss]
+spec = "ex6_phi4pi_ss"
+node = "phi"
+default = ["R"]
+
+[resonances.ex6_ss.propagators.R]
+propagator_type = "BW"
+s = "phi"
+mass = { value = 1.019461, fixed = false, error = 0.050973 }
+width = { value = 0.0042, fixed = false, error = 0.00021 }
+
+[resonances.ex6_rr]
+spec = "ex6_phi4pi_rr"
+node = "phi"
+default = ["R"]
+
+[resonances.ex6_rr.propagators.R]
+propagator_type = "BW"
+s = "phi"
+mass = { value = 1.275, fixed = false, error = 0.06375 }
+width = { value = 0.186, fixed = false, error = 0.0093 }
+
+[resonances.ex6_f2s]
+spec = "ex6_phi4pi_f2s"
+node = "phi"
+default = ["R"]
+
+[resonances.ex6_f2s.propagators.R]
+propagator_type = "BW"
+s = "phi"
+mass = { value = 1.275, fixed = false, error = 0.06375 }
+width = { value = 0.186, fixed = false, error = 0.0093 }
+
+# 共用耦合：跟随道 = 领头道（跟随道在 free_params.toml 里没有行）
+[resonances.ex6_f2s.tie]
+u_phif2_f2s_01_f56 = "u_phif2_f2s_01_f34"
+u_phif2_f2s_01_f45 = "u_phif2_f2s_01_f36"
+u_phif2_f2s_21_f56 = "u_phif2_f2s_21_f34"
+u_phif2_f2s_21_f45 = "u_phif2_f2s_21_f36"
+u_phif2_f2s_22_f56 = "u_phif2_f2s_22_f34"
+u_phif2_f2s_22_f45 = "u_phif2_f2s_22_f36"
+u_phif2_f2s_23_f56 = "u_phif2_f2s_23_f34"
+u_phif2_f2s_23_f45 = "u_phif2_f2s_23_f36"
+u_phif2_f2s_43_f56 = "u_phif2_f2s_43_f34"
+u_phif2_f2s_43_f45 = "u_phif2_f2s_43_f36"

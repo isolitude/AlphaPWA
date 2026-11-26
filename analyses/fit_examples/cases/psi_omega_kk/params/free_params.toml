@@ -1,0 +1,117 @@
+# 由 agent.likelihood.build.case 自动生成（不要手改）
+# couplings.*    每个道一个复耦合：.const = Re g, .theta = Im g
+# resonances.*   传播子参数（BW 的 mass/width、flatté 的 g_pipi/rg…）
+# fixed = true 的项不进拟合向量；range/error 供先验使用
+
+[[data]]
+path = "resonances.ex4_omega.propagators.R.mass"
+value = 0.78200000000000003
+error = 0.039100000000000003
+arg_index = 0
+fixed = false
+
+[[data]]
+path = "resonances.ex4_omega.propagators.R.width"
+value = 0.0085000000000000006
+error = 0.00042500000000000003
+arg_index = 1
+fixed = false
+
+[[data]]
+path = "couplings.ex4_omega.u_omega_f0_01.const"
+value = 0.038118893397488279
+error = 0.001
+arg_index = 2
+fixed = false
+
+[[data]]
+path = "couplings.ex4_omega.u_omega_f0_01.theta"
+value = 0.092449715879233105
+error = 0.001
+arg_index = 3
+fixed = false
+
+[[data]]
+path = "couplings.ex4_omega.u_omega_f0_21.const"
+value = -0.004212138291538014
+error = 0.001
+arg_index = 4
+fixed = false
+
+[[data]]
+path = "couplings.ex4_omega.u_omega_f0_21.theta"
+value = 0.099911250072316493
+error = 0.001
+arg_index = 5
+fixed = false
+
+[[data]]
+path = "couplings.ex4_omega.u_omega_f2_01.const"
+value = -0.09994412437430919
+error = 0.001
+arg_index = 6
+fixed = false
+
+[[data]]
+path = "couplings.ex4_omega.u_omega_f2_01.theta"
+value = 0.0033424546448107915
+error = 0.001
+arg_index = 7
+fixed = false
+
+[[data]]
+path = "couplings.ex4_omega.u_omega_f2_21.const"
+value = -0.053162091834693004
+error = 0.001
+arg_index = 8
+fixed = false
+
+[[data]]
+path = "couplings.ex4_omega.u_omega_f2_21.theta"
+value = -0.084698240783145362
+error = 0.001
+arg_index = 9
+fixed = false
+
+[[data]]
+path = "couplings.ex4_omega.u_omega_f2_22.const"
+value = 0.0013275111499284715
+error = 0.001
+arg_index = 10
+fixed = false
+
+[[data]]
+path = "couplings.ex4_omega.u_omega_f2_22.theta"
+value = -0.099991188182493446
+error = 0.001
+arg_index = 11
+fixed = false
+
+[[data]]
+path = "couplings.ex4_omega.u_omega_f2_23.const"
+value = -0.016822731665113763
+error = 0.001
+arg_index = 12
+fixed = false
+
+[[data]]
+path = "couplings.ex4_omega.u_omega_f2_23.theta"
+value = -0.098574822847031174
+error = 0.001
+arg_index = 13
+fixed = false
+
+[[data]]
+path = "couplings.ex4_omega.u_omega_f2_43.const"
+value = -0.05381441438336973
+error = 0.001
+arg_index = 14
+fixed = false
+
+[[data]]
+path = "couplings.ex4_omega.u_omega_f2_43.theta"
+value = 0.084285282253635296
+error = 0.001
+arg_index = 15
+fixed = false
+

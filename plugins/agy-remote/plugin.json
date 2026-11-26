@@ -1,0 +1,5 @@
+{
+  "name": "agy-remote",
+  "displayName": "AGY Remote",
+  "description": "Project-bound remote SSH execution, file editing, SFTP transfer, and reactive long-task waiting tools via .dsh/config.yml."
+}

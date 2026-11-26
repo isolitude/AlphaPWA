@@ -1,0 +1,108 @@
+# Three illustrative waves for the three topologies of PRL 131.031901.
+# This is an angular/spin example, not the publication's fitted nominal model.
+[chain]
+name = "b_jpsi_lambda_pbar"
+top = "B"
+l_max = 4
+check_channels = false
+output = "../generated/ex9_b_jpsi_lambda_pbar"
+
+[input]
+keys = ["mup", "mum", "p", "pim", "pbar"]
+layout = "E,x,y,z"
+
+[particles.B]
+J = 0
+mass = 5.27934
+parity = -1
+parity_conserved = false
+daughters = ["psi", "K"]
+barrier_radius = 3.0
+
+[particles.psi]
+J = 1
+mass = 3.0969
+parity = -1
+daughters = ["mum", "mup"]
+helicity_couplings = [
+  { lambda_b = -0.5, lambda_c = 0.5, value = [1.0, 0.0] },
+  { lambda_b = 0.5, lambda_c = -0.5, value = [1.0, 0.0] },
+]
+
+[particles.K]
+J = 1
+mass = 2.15
+parity = -1
+daughters = ["Lambda", "pbar"]
+l = 0
+
+[particles.Pn]
+J = 0.5
+mass = 4.10
+parity = -1
+daughters = ["pbar", "psi"]
+l = 1
+
+[particles.Pcs]
+J = 0.5
+mass = 4.3382
+parity = -1
+daughters = ["psi", "Lambda"]
+l = 0
+
+[particles.Lambda]
+J = 0.5
+mass = 1.115683
+parity = 1
+parity_conserved = false
+daughters = ["p", "pim"]
+decay_model = "hyperon"
+alpha = 0.758
+phi = -0.11344640137963143 # -6.5 degrees, radians; Lambda convention
+
+[particles.mup]
+J = 0.5
+mass = 0.1056583755
+[particles.mum]
+J = 0.5
+mass = 0.1056583755
+[particles.p]
+J = 0.5
+mass = 0.9382720813
+parity = 1
+[particles.pim]
+J = 0
+mass = 0.13957039
+parity = -1
+[particles.pbar]
+J = 0.5
+mass = 0.9382720813
+parity = -1
+
+[[channel]]
+name = "K_L0S1"
+l = 0
+s = 0
+family = "Lambda_pbar"
+ls = { B = [[0, 0]], K = [[0, 1]] }
+
+[[channel]]
+name = "Pn_L1S_half"
+l = 0
+s = 0
+family = "jpsi_pbar"
+tree = { B = ["Pn", "Lambda"] }
+ls = { B = [[0, 0]], Pn = [[1, 0.5]] }
+
+[[channel]]
+name = "Pcs_L0S_half"
+l = 0
+s = 0
+family = "jpsi_Lambda"
+tree = { B = ["Pcs", "pbar"] }
+ls = { B = [[0, 0]], Pcs = [[0, 0.5]] }
+
+[[basis]]
+name = "helicity_cascade"
+kernel = "helicity_cascade"
+formalism = "jacob_wick"

@@ -1,0 +1,163 @@
+# 由 agent.likelihood.build.case 生成：实测事实（形状/文件名/dtype）。不要手改。
+# 人手写的输入在 case.toml。
+
+# 一个 case 可以有多份 cache：data / mc / truth 用不同四动量文件时，
+# 每份文件一套张量。`[[family]]` 里记的是**主 source**（含 data 的那份）
+# 的文件名（向后兼容）；完整的映射见文件末尾的 [[cache]]。
+
+[case]
+name = "psi_phif_4k"
+p4_mode = "split"
+
+[[family]]
+name = "ex8_phif0_980"
+spec = "ex8_phif0_4k"
+cartesian_file = "ex8_phif0_4k_kk.npy"
+cartesian_shape = [2, 200000, 3]
+cartesian_dtype = "float64"
+cartesian_max = 25.56573808
+helicity_cascade_file = "ex8_phif0_4k_cascade.npy"
+helicity_cascade_shape = [2, 200000, 3]
+helicity_cascade_dtype = "complex128"
+helicity_cascade_max = 3.808831624
+calibration_cart_to_casc = [[3.46410161514, 3.38620171618e-18], [6.53197264742, 3.85119442493e-20]]
+calibration_max_rel = 9.139113e-15
+
+[[family]]
+name = "ex8_phif0_1710"
+spec = "ex8_phif0_4k"
+cartesian_file = "ex8_phif0_4k_kk.npy"
+cartesian_shape = [2, 200000, 3]
+cartesian_dtype = "float64"
+cartesian_max = 25.56573808
+helicity_cascade_file = "ex8_phif0_4k_cascade.npy"
+helicity_cascade_shape = [2, 200000, 3]
+helicity_cascade_dtype = "complex128"
+helicity_cascade_max = 3.808831624
+calibration_cart_to_casc = [[3.46410161514, 3.38620171618e-18], [6.53197264742, 3.85119442493e-20]]
+calibration_max_rel = 9.139113e-15
+
+[[family]]
+name = "ex8_phif0_2470"
+spec = "ex8_phif0_4k"
+cartesian_file = "ex8_phif0_4k_kk.npy"
+cartesian_shape = [2, 200000, 3]
+cartesian_dtype = "float64"
+cartesian_max = 25.56573808
+helicity_cascade_file = "ex8_phif0_4k_cascade.npy"
+helicity_cascade_shape = [2, 200000, 3]
+helicity_cascade_dtype = "complex128"
+helicity_cascade_max = 3.808831624
+calibration_cart_to_casc = [[3.46410161514, 3.38620171618e-18], [6.53197264742, 3.85119442493e-20]]
+calibration_max_rel = 9.139113e-15
+
+[[family]]
+name = "ex8_phif2_1270"
+spec = "ex8_phif2_4k"
+cartesian_file = "ex8_phif2_4k_kk.npy"
+cartesian_shape = [5, 200000, 3]
+cartesian_dtype = "float64"
+cartesian_max = 16780.92344
+helicity_cascade_file = "ex8_phif2_4k_cascade.npy"
+helicity_cascade_shape = [5, 200000, 3]
+helicity_cascade_dtype = "complex128"
+helicity_cascade_max = 330.564884
+calibration_cart_to_casc = [[14.6059348668, 1.11959670799e-17], [27.5412149064, -7.36127346933e-17], [-869.542144, 1.13215719325e-15], [-25.2419404079, 1.17286072568e-17], [49.966083735, -6.26274971294e-17]]
+calibration_max_rel = 9.186503e-15
+
+[[family]]
+name = "ex8_phif2_1525"
+spec = "ex8_phif2_4k"
+cartesian_file = "ex8_phif2_4k_kk.npy"
+cartesian_shape = [5, 200000, 3]
+cartesian_dtype = "float64"
+cartesian_max = 16780.92344
+helicity_cascade_file = "ex8_phif2_4k_cascade.npy"
+helicity_cascade_shape = [5, 200000, 3]
+helicity_cascade_dtype = "complex128"
+helicity_cascade_max = 330.564884
+calibration_cart_to_casc = [[14.6059348668, 1.11959670799e-17], [27.5412149064, -7.36127346933e-17], [-869.542144, 1.13215719325e-15], [-25.2419404079, 1.17286072568e-17], [49.966083735, -6.26274971294e-17]]
+calibration_max_rel = 9.186503e-15
+
+[[family]]
+name = "ex8_phif2_2150"
+spec = "ex8_phif2_4k"
+cartesian_file = "ex8_phif2_4k_kk.npy"
+cartesian_shape = [5, 200000, 3]
+cartesian_dtype = "float64"
+cartesian_max = 16780.92344
+helicity_cascade_file = "ex8_phif2_4k_cascade.npy"
+helicity_cascade_shape = [5, 200000, 3]
+helicity_cascade_dtype = "complex128"
+helicity_cascade_max = 330.564884
+calibration_cart_to_casc = [[14.6059348668, 1.11959670799e-17], [27.5412149064, -7.36127346933e-17], [-869.542144, 1.13215719325e-15], [-25.2419404079, 1.17286072568e-17], [49.966083735, -6.26274971294e-17]]
+calibration_max_rel = 9.186503e-15
+
+[[family]]
+name = "ex8_phif2_2340"
+spec = "ex8_phif2_4k"
+cartesian_file = "ex8_phif2_4k_kk.npy"
+cartesian_shape = [5, 200000, 3]
+cartesian_dtype = "float64"
+cartesian_max = 16780.92344
+helicity_cascade_file = "ex8_phif2_4k_cascade.npy"
+helicity_cascade_shape = [5, 200000, 3]
+helicity_cascade_dtype = "complex128"
+helicity_cascade_max = 330.564884
+calibration_cart_to_casc = [[14.6059348668, 1.11959670799e-17], [27.5412149064, -7.36127346933e-17], [-869.542144, 1.13215719325e-15], [-25.2419404079, 1.17286072568e-17], [49.966083735, -6.26274971294e-17]]
+calibration_max_rel = 9.186503e-15
+
+[[source]]
+role = "data"
+file = "data/momenta.npz"
+n = 200000
+
+[[source]]
+role = "mc"
+file = "data/momenta.npz"
+n = 200000
+
+[[source]]
+role = "truth"
+file = "data/momenta.npz"
+n = 200000
+
+[[cache]]
+spec = "ex8_phif0_4k"
+basis = "cartesian"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "ex8_phif0_4k/cartesian/ex8_phif0_4k_kk.npy"
+n = 200000
+shape = [2, 200000, 3]
+dtype = "float64"
+
+[[cache]]
+spec = "ex8_phif0_4k"
+basis = "helicity_cascade"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "ex8_phif0_4k/helicity_cascade/ex8_phif0_4k_cascade.npy"
+n = 200000
+shape = [2, 200000, 3]
+dtype = "complex128"
+
+[[cache]]
+spec = "ex8_phif2_4k"
+basis = "cartesian"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "ex8_phif2_4k/cartesian/ex8_phif2_4k_kk.npy"
+n = 200000
+shape = [5, 200000, 3]
+dtype = "float64"
+
+[[cache]]
+spec = "ex8_phif2_4k"
+basis = "helicity_cascade"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "ex8_phif2_4k/helicity_cascade/ex8_phif2_4k_cascade.npy"
+n = 200000
+shape = [5, 200000, 3]
+dtype = "complex128"

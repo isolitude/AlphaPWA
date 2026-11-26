@@ -1,0 +1,7 @@
+# AlphaPWA code-generator runtime dependencies.
+# These are the only packages the `agent/` LLM pipeline needs.
+# Python 3.11+ uses stdlib `tomllib` where available, and `config_loader.py` /
+# `manifest.py` also use `toml`.
+openai
+python-dotenv
+toml

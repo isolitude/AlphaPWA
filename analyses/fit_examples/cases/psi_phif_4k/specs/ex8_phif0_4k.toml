@@ -1,0 +1,115 @@
+# ψ(2S) -> φ f0 -> (K+K-)(K+K-)  —— f0 族（K⁺K⁻ 末态模型）
+#
+# 与 `agent/tensor/specs/phif0.toml` 的唯一差别：f0 的两个末态从 π+π- 换成
+# K+K-（`f_kk` 道）。
+#
+# 为什么可以直接换：phif0 的两条道（phif001/phif021）**完全不读 f0 的 daughters**
+# （f0 自旋 0，只贡献一个标量，见 `chains/phif0/phif001.py`），所以 f0 -> ππ 与
+# f0 -> KK 的张量逐位相同（S 波，B_0 == 1）。换的只是算 `s_f` 时用哪两个动量。
+#
+# f0 自旋为 0，S 只能来自 phi，所以 s 恒为 1、l 取偶数（与
+# method4_omega/basis.py::LS_F0 一致：phif001 (0,1) / phif021 (2,1)）。
+# 末轴（lambda_f）长度为 1，与 f2 族共用同一句 einsum("iab,enab->ien")。
+
+[chain]
+name = "ex8_phif0_4k"
+top = "psi2s"
+output = "../generated/ex8_phif0_4k"
+l_max = 4
+chain_name = "ex8_phif0_4k"
+suffix = "0"           # f0 族：Omega0.npy / K0.npy / M0.npy / g0.npy
+# psi(2S) 四动量的质量口径（承重）：
+#   MC 交付样本   3.686         （与 Tensor/FUNC.py 的硬编码一致）
+#   **真实样本**  3.685782956   （psi_mass_residual.md §6b）
+# 用错会让协变张量与生产 cache 的相对差从 1.7e-15 掉到 4.2e-04。
+psi_mass = 3.686           # f0 族：Omega0.npy / K0.npy / M0.npy / g0.npy
+
+[input]
+# ⚠️ 键名是**槽位名**，不是粒子身份：`Pip`/`Pim` 这两个槽位装的是
+# **K⁺K⁻** 的四动量（质量 0.493677）。必须叫 `Pip`/`Pim` 才能对上
+# `chains/phif{0,2}/` 道函数的历史签名（`Pip`,`Pim` 是第二个两体对）。
+keys = ["Kp", "Km", "Pip", "Pim"]
+layout = "x,y,z,E"
+
+[particles.psi2s]
+J = 1
+mass = 3.686
+parity = -1
+daughters = ["phi", "f2"]
+
+[particles.phi]
+J = 1
+mass = 1.019
+parity = -1
+daughters = ["Kp", "Km"]
+l = 1
+
+# ⚠️ 节点名必须是 `f2`，不是 `f0`：`chains/phif0/` 的两条道函数用的是
+# 历史统一签名 `(psi, phi, f2, Kp, Km, Pip, Pim)`（f0 自旋 0，那个位置
+# 只是个占位，道函数体完全不读它）。生成器按参数名解析四动量 —— 叫 `f0`
+# 就解析不到、回退到 `_legacy_mom`，而它硬编码 `f2 = Pip + Pim`。
+# 所以这里跟着内核的命名走，物理上它仍是 f0。
+[particles.f2]
+J = 0
+mass = 0.99
+parity = 1
+daughters = ["Pip", "Pim"]   # f0 -> K+ K-（f_kk 道）
+l = 0                   # f0 -> KK 是 S 波（B_0 == 1，无 q^0 因子）
+
+[particles.Kp]
+J = 0
+mass = 0.493677
+parity = -1
+
+[particles.Km]
+J = 0
+mass = 0.493677
+parity = -1
+
+# `Pip`/`Pim` 槽位装 K 的四动量（f_kk 道）
+[particles.Pip]
+J = 0
+mass = 0.493677
+parity = -1
+
+[particles.Pim]
+J = 0
+mass = 0.493677
+parity = -1
+
+[[channel]]
+name = "phif001"
+l = 0
+s = 1
+
+[[channel]]
+name = "phif021"
+l = 2
+s = 1
+
+# ------------------------------------------------------------------ 表象选择
+# 一份 TOML 同时产出协变张量与螺度两种 tensor 的生成代码（用户要求）。
+# 省略 [[basis]] 时只出 Omega 一份（与旧 specgen 行为一致）。
+[[basis]]
+name   = "cartesian"
+kernel = "covariant"           # Chung 协变张量 T_i(e,mu)
+env    = { TENSOR_BASIS = "cartesian", HELICITY_LAYER = "0" }
+
+[[basis]]
+name   = "helicity"
+kernel = "helicity"            # W_i = EPS_A . T_i
+env    = { TENSOR_BASIS = "helicity", HELICITY_LAYER = "1" }
+
+[[basis]]
+name   = "omega"
+kernel = "omega"               # Omega/K/M/g/norm
+env    = { TENSOR_BASIS = "omega", HELICITY_LAYER = "1" }
+
+# 逐节点级联（`design.md` §5-P0）。`phif0`/`phif2` 深度 2，
+# 级联内核支持（`kernels/helicity_cascade.py` 的头注释把它列在"深度 2"里，
+# 且明确写了"13 条道：phif2 5 条 + b1 8 条"与协变路线不需要翻轴）。
+[[basis]]
+name   = "helicity_cascade"
+kernel = "helicity_cascade"
+files  = ["ex8_phif0_4k_cascade.npy"]
+env    = { TENSOR_BASIS = "helicity", HELICITY_LAYER = "1" }

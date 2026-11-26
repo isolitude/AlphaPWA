@@ -1,0 +1,82 @@
+[
+  {
+    "spec": "ex8_phif0_4k",
+    "basis": "cartesian",
+    "key": "default",
+    "roles": [
+      "data",
+      "mc",
+      "truth"
+    ],
+    "file": "ex8_phif0_4k_kk.npy",
+    "shape": [
+      2,
+      200000,
+      3
+    ],
+    "dtype": "float64",
+    "seconds": 0.95,
+    "finite": true,
+    "max": 25.565738077485907
+  },
+  {
+    "spec": "ex8_phif0_4k",
+    "basis": "helicity_cascade",
+    "key": "default",
+    "roles": [
+      "data",
+      "mc",
+      "truth"
+    ],
+    "file": "ex8_phif0_4k_cascade.npy",
+    "shape": [
+      2,
+      200000,
+      3
+    ],
+    "dtype": "complex128",
+    "seconds": 2.42,
+    "finite": true,
+    "max": 3.8088316243864804
+  },
+  {
+    "spec": "ex8_phif2_4k",
+    "basis": "cartesian",
+    "key": "default",
+    "roles": [
+      "data",
+      "mc",
+      "truth"
+    ],
+    "file": "ex8_phif2_4k_kk.npy",
+    "shape": [
+      5,
+      200000,
+      3
+    ],
+    "dtype": "float64",
+    "seconds": 106.17,
+    "finite": true,
+    "max": 16780.92344066523
+  },
+  {
+    "spec": "ex8_phif2_4k",
+    "basis": "helicity_cascade",
+    "key": "default",
+    "roles": [
+      "data",
+      "mc",
+      "truth"
+    ],
+    "file": "ex8_phif2_4k_cascade.npy",
+    "shape": [
+      5,
+      200000,
+      3
+    ],
+    "dtype": "complex128",
+    "seconds": 4.31,
+    "finite": true,
+    "max": 330.5648839810813
+  }
+]

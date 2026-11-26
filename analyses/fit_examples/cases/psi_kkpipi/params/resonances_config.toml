@@ -1,0 +1,60 @@
+# 由 agent.likelihood.build.case 自动生成（可手改：改完重跑
+# `case.py build <case> --only params --force` 会用 case.toml 覆盖回来）。
+#
+# 每个族一份 [resonances.<族>]：
+#   default  该族所有道默认乘哪几个传播子（顺序无关，乘法可交换）
+#   channels 逐道覆盖（未列出的道走 default）
+#   propagators.<id>.s  逐事例 s 用哪个**子系统**（= 该节点所有末态之和）
+#
+# 传播子参数是**拟合向量的一部分**：fixed = false 就是自由参数，
+# 它的初值同时写在 `free_params.toml` 的 resonances.* 行里（同一份值）。
+
+[resonances.ex3_rhopi]
+spec = "ex3_rhopi"
+node = "rhoprime"
+default = ["R"]
+
+[resonances.ex3_rhopi.propagators.R]
+propagator_type = "BW"
+s = "rhoprime"
+mass = { value = 1.46, fixed = false, error = 0.073 }
+width = { value = 0.31, fixed = false, error = 0.0155 }
+
+[resonances.ex3_b1pi]
+spec = "ex3_b1pi"
+node = "b1"
+default = ["R", "phi"]
+
+[resonances.ex3_b1pi.propagators.R]
+propagator_type = "BW"
+s = "b1"
+mass = { value = 1.23, fixed = false, error = 0.0615 }
+width = { value = 0.142, fixed = false, error = 0.0071 }
+
+[resonances.ex3_b1pi.propagators.phi]
+propagator_type = "BW"
+s = "phi"
+mass = { value = 1.019461, fixed = true, error = 0.050973 }
+width = { value = 0.0042, fixed = true, error = 0.00021 }
+
+[resonances.ex5_kst0]
+spec = "ex5_kst0"
+node = "Kstar"
+default = ["R"]
+
+[resonances.ex5_kst0.propagators.R]
+propagator_type = "BW"
+s = "Kstar"
+mass = { value = 1.43, fixed = false, error = 0.0715 }
+width = { value = 0.29, fixed = false, error = 0.0145 }
+
+[resonances.ex5_kst2]
+spec = "ex5_kst2"
+node = "Kstar"
+default = ["R"]
+
+[resonances.ex5_kst2.propagators.R]
+propagator_type = "BW"
+s = "Kstar"
+mass = { value = 1.43, fixed = false, error = 0.0715 }
+width = { value = 0.109, fixed = false, error = 0.00545 }

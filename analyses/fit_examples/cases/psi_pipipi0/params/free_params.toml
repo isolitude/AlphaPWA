@@ -1,0 +1,173 @@
+# 由 agent.likelihood.build.case 自动生成（不要手改）
+# couplings.*    每个道一个复耦合：.const = Re g, .theta = Im g
+# resonances.*   传播子参数（BW 的 mass/width、flatté 的 g_pipi/rg…）
+# fixed = true 的项不进拟合向量；range/error 供先验使用
+
+[[data]]
+path = "resonances.ex1_rho.propagators.R.mass"
+value = 0.77500000000000002
+error = 0.038750000000000007
+arg_index = 0
+fixed = false
+
+[[data]]
+path = "resonances.ex1_rho.propagators.R.width"
+value = 0.14899999999999999
+error = 0.00745
+arg_index = 1
+fixed = false
+
+[[data]]
+path = "couplings.ex1_rho.u_rho_12.const"
+value = -0.07600184646093841
+error = 0.001
+arg_index = 2
+fixed = false
+
+[[data]]
+path = "couplings.ex1_rho.u_rho_12.theta"
+value = -0.06499014798050505
+error = 0.001
+arg_index = 3
+fixed = false
+
+[[data]]
+path = "couplings.ex1_rho.u_rho_13.const"
+value = 0.099513813719179611
+error = 0.001
+arg_index = 4
+fixed = false
+
+[[data]]
+path = "couplings.ex1_rho.u_rho_13.theta"
+value = 0.0098489024294293927
+error = 0.001
+arg_index = 5
+fixed = false
+
+[[data]]
+path = "couplings.ex1_rho.u_rho_23.const"
+value = 0.038158268510684844
+error = 0.001
+arg_index = 6
+fixed = false
+
+[[data]]
+path = "couplings.ex1_rho.u_rho_23.theta"
+value = 0.092433470908900084
+error = 0.001
+arg_index = 7
+fixed = false
+
+[[data]]
+path = "resonances.ex1_rho3.propagators.R.mass"
+value = 1.6899999999999999
+error = 0.084500000000000006
+arg_index = 8
+fixed = false
+
+[[data]]
+path = "resonances.ex1_rho3.propagators.R.width"
+value = 0.19
+error = 0.0095000000000000015
+arg_index = 9
+fixed = false
+
+[[data]]
+path = "couplings.ex1_rho3.u_rho3_12.const"
+value = 0.062715349275529381
+error = 0.001
+arg_index = 10
+fixed = false
+
+[[data]]
+path = "couplings.ex1_rho3.u_rho3_12.theta"
+value = -0.077889569040073381
+error = 0.001
+arg_index = 11
+fixed = false
+
+[[data]]
+path = "couplings.ex1_rho3.u_rho3_13.const"
+value = 0.088756217589996994
+error = 0.001
+arg_index = 12
+fixed = false
+
+[[data]]
+path = "couplings.ex1_rho3.u_rho3_13.theta"
+value = 0.046068794634949048
+error = 0.001
+arg_index = 13
+fixed = false
+
+[[data]]
+path = "couplings.ex1_rho3.u_rho3_23.const"
+value = 0.030249486014783875
+error = 0.001
+arg_index = 14
+fixed = false
+
+[[data]]
+path = "couplings.ex1_rho3.u_rho3_23.theta"
+value = 0.095315101614809161
+error = 0.001
+arg_index = 15
+fixed = false
+
+[[data]]
+path = "resonances.ex1_rho5.propagators.R.mass"
+value = 2.3500000000000001
+error = 0.11750000000000001
+arg_index = 16
+fixed = false
+
+[[data]]
+path = "resonances.ex1_rho5.propagators.R.width"
+value = 0.32000000000000001
+error = 0.016
+arg_index = 17
+fixed = false
+
+[[data]]
+path = "couplings.ex1_rho5.u_rho5_12.const"
+value = -0.068408436625089317
+error = 0.001
+arg_index = 18
+fixed = false
+
+[[data]]
+path = "couplings.ex1_rho5.u_rho5_12.theta"
+value = -0.072940289268079661
+error = 0.001
+arg_index = 19
+fixed = false
+
+[[data]]
+path = "couplings.ex1_rho5.u_rho5_13.const"
+value = 0.081429418258833389
+error = 0.001
+arg_index = 20
+fixed = false
+
+[[data]]
+path = "couplings.ex1_rho5.u_rho5_13.theta"
+value = 0.058045239615561697
+error = 0.001
+arg_index = 21
+fixed = false
+
+[[data]]
+path = "couplings.ex1_rho5.u_rho5_23.const"
+value = 0.057652379355133947
+error = 0.001
+arg_index = 22
+fixed = false
+
+[[data]]
+path = "couplings.ex1_rho5.u_rho5_23.theta"
+value = 0.081708036047207291
+error = 0.001
+arg_index = 23
+fixed = false
+

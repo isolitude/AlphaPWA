@@ -1,0 +1,21 @@
+# 由 agent.likelihood.build.case 自动生成（可手改：改完重跑
+# `case.py build <case> --only params --force` 会用 case.toml 覆盖回来）。
+#
+# 每个族一份 [resonances.<族>]：
+#   default  该族所有道默认乘哪几个传播子（顺序无关，乘法可交换）
+#   channels 逐道覆盖（未列出的道走 default）
+#   propagators.<id>.s  逐事例 s 用哪个**子系统**（= 该节点所有末态之和）
+#
+# 传播子参数是**拟合向量的一部分**：fixed = false 就是自由参数，
+# 它的初值同时写在 `free_params.toml` 的 resonances.* 行里（同一份值）。
+
+[resonances.ex4_omega]
+spec = "ex4_omega_kk"
+node = "omega"
+default = ["R"]
+
+[resonances.ex4_omega.propagators.R]
+propagator_type = "BW"
+s = "omega"
+mass = { value = 0.782, fixed = false, error = 0.0391 }
+width = { value = 0.0085, fixed = false, error = 0.000425 }

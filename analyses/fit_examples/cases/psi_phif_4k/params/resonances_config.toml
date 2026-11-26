@@ -1,0 +1,130 @@
+# 由 agent.likelihood.build.case 自动生成（可手改：改完重跑
+# `case.py build <case> --only params --force` 会用 case.toml 覆盖回来）。
+#
+# 每个族一份 [resonances.<族>]：
+#   default  该族所有道默认乘哪几个传播子（顺序无关，乘法可交换）
+#   channels 逐道覆盖（未列出的道走 default）
+#   propagators.<id>.s  逐事例 s 用哪个**子系统**（= 该节点所有末态之和）
+#
+# 传播子参数是**拟合向量的一部分**：fixed = false 就是自由参数，
+# 它的初值同时写在 `free_params.toml` 的 resonances.* 行里（同一份值）。
+
+[resonances.ex8_phif0_980]
+spec = "ex8_phif0_4k"
+node = "f2"
+default = ["R", "phi"]
+
+[resonances.ex8_phif0_980.propagators.R]
+propagator_type = "flatte980"
+s = "f2"
+mass = { value = 0.9794812116, fixed = false, error = 0.0489741 }
+g_pipi = { value = 0.1067861633, fixed = false, error = 0.00533931 }
+rg = { value = 8.57018755, fixed = false, error = 0.428509 }
+
+[resonances.ex8_phif0_980.propagators.phi]
+propagator_type = "BW"
+s = "phi"
+mass = { value = 1.02, fixed = true, error = 0.051 }
+width = { value = 0.004, fixed = true, error = 0.0002 }
+
+[resonances.ex8_phif0_1710]
+spec = "ex8_phif0_4k"
+node = "f2"
+default = ["R", "phi"]
+
+[resonances.ex8_phif0_1710.propagators.R]
+propagator_type = "BW"
+s = "f2"
+mass = { value = 1.676196559, fixed = false, error = 0.0838098 }
+width = { value = 0.1627007111, fixed = false, error = 0.00813504 }
+
+[resonances.ex8_phif0_1710.propagators.phi]
+propagator_type = "BW"
+s = "phi"
+mass = { value = 1.02, fixed = true, error = 0.051 }
+width = { value = 0.004, fixed = true, error = 0.0002 }
+
+[resonances.ex8_phif0_2470]
+spec = "ex8_phif0_4k"
+node = "f2"
+default = ["R", "phi"]
+
+[resonances.ex8_phif0_2470.propagators.R]
+propagator_type = "BW"
+s = "f2"
+mass = { value = 2.574975293, fixed = false, error = 0.128749 }
+width = { value = 0.157617844, fixed = false, error = 0.00788089 }
+
+[resonances.ex8_phif0_2470.propagators.phi]
+propagator_type = "BW"
+s = "phi"
+mass = { value = 1.02, fixed = true, error = 0.051 }
+width = { value = 0.004, fixed = true, error = 0.0002 }
+
+[resonances.ex8_phif2_1270]
+spec = "ex8_phif2_4k"
+node = "f2"
+default = ["R", "phi"]
+
+[resonances.ex8_phif2_1270.propagators.R]
+propagator_type = "flatte1270"
+s = "f2"
+mass = { value = 1.289614932, fixed = false, error = 0.0644807 }
+width = { value = 0.19597969, fixed = false, error = 0.00979898 }
+
+[resonances.ex8_phif2_1270.propagators.phi]
+propagator_type = "BW"
+s = "phi"
+mass = { value = 1.02, fixed = true, error = 0.051 }
+width = { value = 0.004, fixed = true, error = 0.0002 }
+
+[resonances.ex8_phif2_1525]
+spec = "ex8_phif2_4k"
+node = "f2"
+default = ["R", "phi"]
+
+[resonances.ex8_phif2_1525.propagators.R]
+propagator_type = "BW"
+s = "f2"
+mass = { value = 1.522260284, fixed = false, error = 0.076113 }
+width = { value = 0.08576525399, fixed = false, error = 0.00428826 }
+
+[resonances.ex8_phif2_1525.propagators.phi]
+propagator_type = "BW"
+s = "phi"
+mass = { value = 1.02, fixed = true, error = 0.051 }
+width = { value = 0.004, fixed = true, error = 0.0002 }
+
+[resonances.ex8_phif2_2150]
+spec = "ex8_phif2_4k"
+node = "f2"
+default = ["R", "phi"]
+
+[resonances.ex8_phif2_2150.propagators.R]
+propagator_type = "BW"
+s = "f2"
+mass = { value = 2.161957679, fixed = false, error = 0.108098 }
+width = { value = 0.1590604925, fixed = false, error = 0.00795302 }
+
+[resonances.ex8_phif2_2150.propagators.phi]
+propagator_type = "BW"
+s = "phi"
+mass = { value = 1.02, fixed = true, error = 0.051 }
+width = { value = 0.004, fixed = true, error = 0.0002 }
+
+[resonances.ex8_phif2_2340]
+spec = "ex8_phif2_4k"
+node = "f2"
+default = ["R", "phi"]
+
+[resonances.ex8_phif2_2340.propagators.R]
+propagator_type = "BW"
+s = "f2"
+mass = { value = 2.547889298, fixed = false, error = 0.127394 }
+width = { value = 0.3240012665, fixed = false, error = 0.0162001 }
+
+[resonances.ex8_phif2_2340.propagators.phi]
+propagator_type = "BW"
+s = "phi"
+mass = { value = 1.02, fixed = true, error = 0.051 }
+width = { value = 0.004, fixed = true, error = 0.0002 }

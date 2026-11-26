@@ -1,0 +1,165 @@
+# 由 agent.likelihood.build.case 生成（不要手改；改 case.toml 后重跑 build）
+# 归一化坐标下的拟合起点：x[i] = [[free]][i].value
+# 张量按 [scale] 逐道缩放：T_i -> scale[i] * T_i
+basis = "helicity_cascade"
+n_free = 22
+
+[scale]
+ex2_kkbar = [0.96112927597129238]
+ex2_kstar = [0.9602499423996963, 0.96157368776703844]
+ex2_kstar3 = [0.011835838111417704, 0.011672945255671079]
+ex2_kstar5 = [9.1695458688677124e-06, 9.097098147238681e-06]
+
+[[free]]
+i = 0
+arg_index = 0
+path = "resonances.ex2_kkbar.propagators.R.mass"
+value = 1.71
+error = 0.085500000000000007
+
+[[free]]
+i = 1
+arg_index = 1
+path = "resonances.ex2_kkbar.propagators.R.width"
+value = 0.14000000000000001
+error = 0.007000000000000001
+
+[[free]]
+i = 2
+arg_index = 2
+path = "couplings.ex2_kkbar.u_rho_K_12.const"
+value = -0.076211478126696958
+error = 0.0010404427635287937
+
+[[free]]
+i = 3
+arg_index = 3
+path = "couplings.ex2_kkbar.u_rho_K_12.theta"
+value = 0.070830939874735002
+error = 0.0010404427635287937
+
+[[free]]
+i = 4
+arg_index = 4
+path = "resonances.ex2_kstar.propagators.R.mass"
+value = 0.89200000000000002
+error = 0.044600000000000001
+
+[[free]]
+i = 5
+arg_index = 5
+path = "resonances.ex2_kstar.propagators.R.width"
+value = 0.050999999999999997
+error = 0.0025500000000000002
+
+[[free]]
+i = 6
+arg_index = 6
+path = "couplings.ex2_kstar.u_kstar_13.const"
+value = -0.064953724890215794
+error = 0.0010413955323974994
+
+[[free]]
+i = 7
+arg_index = 7
+path = "couplings.ex2_kstar.u_kstar_13.theta"
+value = 0.081400615303945184
+error = 0.0010413955323974994
+
+[[free]]
+i = 8
+arg_index = 8
+path = "couplings.ex2_kstar.u_kstar_23.const"
+value = -0.0015601187676907969
+error = 0.0010399619007069494
+
+[[free]]
+i = 9
+arg_index = 9
+path = "couplings.ex2_kstar.u_kstar_23.theta"
+value = -0.10398448720194185
+error = 0.0010399619007069494
+
+[[free]]
+i = 10
+arg_index = 10
+path = "resonances.ex2_kstar3.propagators.R.mass"
+value = 1.78
+error = 0.08900000000000001
+
+[[free]]
+i = 11
+arg_index = 11
+path = "resonances.ex2_kstar3.propagators.R.width"
+value = 0.16
+error = 0.0080000000000000002
+
+[[free]]
+i = 12
+arg_index = 12
+path = "couplings.ex2_kstar3.u_kstar3_13.const"
+value = -6.4927757699613524
+error = 0.084489158316159108
+
+[[free]]
+i = 13
+arg_index = 13
+path = "couplings.ex2_kstar3.u_kstar3_13.theta"
+value = 5.4062964708507018
+error = 0.084489158316159108
+
+[[free]]
+i = 14
+arg_index = 14
+path = "couplings.ex2_kstar3.u_kstar3_23.const"
+value = -4.4592115412233948
+error = 0.085668182116605832
+
+[[free]]
+i = 15
+arg_index = 15
+path = "couplings.ex2_kstar3.u_kstar3_23.theta"
+value = 7.3147663463886197
+error = 0.085668182116605832
+
+[[free]]
+i = 16
+arg_index = 16
+path = "resonances.ex2_kstar5.propagators.R.mass"
+value = 2.3799999999999999
+error = 0.11899999999999999
+
+[[free]]
+i = 17
+arg_index = 17
+path = "resonances.ex2_kstar5.propagators.R.width"
+value = 0.32000000000000001
+error = 0.016
+
+[[free]]
+i = 18
+arg_index = 18
+path = "couplings.ex2_kstar5.u_kstar5_13.const"
+value = -10263.376771363259
+error = 109.05665496425327
+
+[[free]]
+i = 19
+arg_index = 19
+path = "couplings.ex2_kstar5.u_kstar5_13.theta"
+value = -3687.3618169313081
+error = 109.05665496425327
+
+[[free]]
+i = 20
+arg_index = 20
+path = "couplings.ex2_kstar5.u_kstar5_23.const"
+value = 4224.6162264147015
+error = 109.92516336690711
+
+[[free]]
+i = 21
+arg_index = 21
+path = "couplings.ex2_kstar5.u_kstar5_23.theta"
+value = 10148.301983678148
+error = 109.92516336690711

@@ -1,0 +1,43 @@
+# 由 agent.likelihood.build.case 生成：实测事实（形状/文件名/dtype）。不要手改。
+# 人手写的输入在 case.toml。
+
+# 一个 case 可以有多份 cache：data / mc / truth 用不同四动量文件时，
+# 每份文件一套张量。`[[family]]` 里记的是**主 source**（含 data 的那份）
+# 的文件名（向后兼容）；完整的映射见文件末尾的 [[cache]]。
+
+[case]
+name = "psi_omega_kk"
+p4_mode = "split"
+
+[[family]]
+name = "ex4_omega"
+spec = "ex4_omega_kk"
+cartesian_file = "ex4_omega_kk_kk.npy"
+cartesian_shape = [7, 20000, 3]
+cartesian_dtype = "float64"
+cartesian_max = 38177.68204
+
+[[source]]
+role = "data"
+file = "data/momenta.npz"
+n = 20000
+
+[[source]]
+role = "mc"
+file = "data/momenta.npz"
+n = 20000
+
+[[source]]
+role = "truth"
+file = "data/momenta.npz"
+n = 20000
+
+[[cache]]
+spec = "ex4_omega_kk"
+basis = "cartesian"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "ex4_omega_kk/cartesian/ex4_omega_kk_kk.npy"
+n = 20000
+shape = [7, 20000, 3]
+dtype = "float64"

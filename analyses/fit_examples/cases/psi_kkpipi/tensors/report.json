@@ -1,0 +1,162 @@
+[
+  {
+    "spec": "ex3_rhopi",
+    "basis": "cartesian",
+    "key": "default",
+    "roles": [
+      "data",
+      "mc",
+      "truth"
+    ],
+    "file": "rhopi_kk.npy",
+    "shape": [
+      2,
+      20000,
+      3
+    ],
+    "dtype": "float64",
+    "seconds": 1.04,
+    "finite": true,
+    "max": 227.29124903443576
+  },
+  {
+    "spec": "ex3_rhopi",
+    "basis": "helicity_cascade",
+    "key": "default",
+    "roles": [
+      "data",
+      "mc",
+      "truth"
+    ],
+    "file": "rhopi_casc.npy",
+    "shape": [
+      2,
+      20000,
+      3
+    ],
+    "dtype": "complex128",
+    "seconds": 1.88,
+    "finite": true,
+    "max": 14.120829607364465
+  },
+  {
+    "spec": "ex3_b1pi",
+    "basis": "cartesian",
+    "key": "default",
+    "roles": [
+      "data",
+      "mc",
+      "truth"
+    ],
+    "file": "b1pi_kk.npy",
+    "shape": [
+      8,
+      20000,
+      3
+    ],
+    "dtype": "float64",
+    "seconds": 1.18,
+    "finite": true,
+    "max": 257.18737351772245
+  },
+  {
+    "spec": "ex3_b1pi",
+    "basis": "helicity_cascade",
+    "key": "default",
+    "roles": [
+      "data",
+      "mc",
+      "truth"
+    ],
+    "file": "b1pi_casc.npy",
+    "shape": [
+      8,
+      20000,
+      3
+    ],
+    "dtype": "complex128",
+    "seconds": 3.71,
+    "finite": true,
+    "max": 11.719193673696052
+  },
+  {
+    "spec": "ex5_kst0",
+    "basis": "cartesian",
+    "key": "default",
+    "roles": [
+      "data",
+      "mc",
+      "truth"
+    ],
+    "file": "kstpi_kk.npy",
+    "shape": [
+      2,
+      20000,
+      3
+    ],
+    "dtype": "float64",
+    "seconds": 0.9,
+    "finite": true,
+    "max": 25.59726915909269
+  },
+  {
+    "spec": "ex5_kst0",
+    "basis": "helicity_cascade",
+    "key": "default",
+    "roles": [
+      "data",
+      "mc",
+      "truth"
+    ],
+    "file": "kstpi_hel.npy",
+    "shape": [
+      2,
+      20000,
+      3
+    ],
+    "dtype": "complex128",
+    "seconds": 1.81,
+    "finite": true,
+    "max": 3.1917059502566603
+  },
+  {
+    "spec": "ex5_kst2",
+    "basis": "cartesian",
+    "key": "default",
+    "roles": [
+      "data",
+      "mc",
+      "truth"
+    ],
+    "file": "kstpi_kk.npy",
+    "shape": [
+      8,
+      20000,
+      3
+    ],
+    "dtype": "float64",
+    "seconds": 1.61,
+    "finite": true,
+    "max": 9673.609511547815
+  },
+  {
+    "spec": "ex5_kst2",
+    "basis": "helicity_cascade",
+    "key": "default",
+    "roles": [
+      "data",
+      "mc",
+      "truth"
+    ],
+    "file": "kstpi_hel.npy",
+    "shape": [
+      8,
+      20000,
+      3
+    ],
+    "dtype": "complex128",
+    "seconds": 3.93,
+    "finite": true,
+    "max": 186.5164913991392
+  }
+]

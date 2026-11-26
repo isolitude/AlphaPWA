@@ -1,0 +1,301 @@
+# 例 6：psi(2S) -> phi pi+pi-pi+pi- -> K+K- pi+pi-pi+pi-  ——  f₂(1270)σ
+#
+# psi(2S) -> phi f_J -> K+K- pi+pi-pi+pi- 分波分析协变张量规范。
+#
+# 末态编号照文档：K+ = 1、K- = 2、pi+ = 3、pi- = 4、pi+ = 5、pi- = 6。
+#
+# 例 6 有三条子分支，**拆成三份 spec**（一份一个家族）：
+#
+#   | spec                    | 子分支            | 文档行   | 道数 | A1        |
+#   |-------------------------|-------------------|----------|------|-----------|
+#   | `ex6_phi4pi_ss.toml`    | f_J -> sigma sigma| 630–674  | 14   | ✅ 7e-15  |
+#   | `ex6_phi4pi_rr.toml`    | f_J -> rho rho    | 676–730  | 14   | ✅ 6e-15  |
+#   | `ex6_phi4pi_f2s.toml`   | f_2 -> f_2(1270)s | 732–775  | 20   | ✅ 5e-15  |
+#
+# 本份只做 **f_2 -> f_2(1270) sigma**：5 个 (l,s) × 2 个配对 × 2 种指派 = 20 条道。
+#
+# 为什么是 20 条而不是文档的 10 条：文档一个配对（如 (34)(56)）里有两项 ——
+# f_2(1270) 由 (34) 组成、σ 由 (56) 组成，或者反过来 —— 共用一个耦合（`T2_f2s` 是
+# 两项的等权和）。螺旋度级联一条道只对应一棵树，"哪一对是 f_2(1270)"是两棵不同的树，
+# 所以每条文档道拆成两条单指派道（`T2_f2s_one`）：
+#
+#   | 后缀   | 配对     | f_2(1270) | σ    |
+#   |--------|----------|-----------|------|
+#   | `_f34` | (34)(56) | (34)      | (56) |
+#   | `_f56` | (34)(56) | (56)      | (34) |
+#   | `_f36` | (36)(45) | (36)      | (45) |
+#   | `_f45` | (36)(45) | (45)      | (36) |
+#
+# 拟合时把 `_f34`/`_f56`（以及 `_f36`/`_f45`）的耦合约束成相等，就还原文档的写法
+# （两项等权，实测两者对级联的系数比为 1.000000）。这与 `_b` 配对道"拟合层再约束"是
+# 同一套机制。
+#
+# 2026-10-31 修正（见 chains/notes/ex6_phi4pi.notes.md）：
+#   * `T2_f2s` 缩并 P^(2) 前没有升指标，f_2 运动时不协变（静止时恰好对）；
+#   * 本 spec 原先的级联参照是从 rr 抄过来的（sigA/sigB 都是 J=1，比的是 ρρ），
+#     现在改成 f2_1270（J=2，→ππ 的 l=2）+ sigma（J=0，l=0）。
+#   两处都修好后 20 条 A1 ~5e-15。
+#
+# 六体末态 + 三层 -> omega 不可用；三条路线（cartesian / helicity / helicity_cascade）都出。
+
+[chain]
+name = "ex6_phi4pi_f2s"
+top = "psi2s"
+output = "../generated/ex6_phi4pi_f2s"
+l_max = 4
+# 三份 spec 共用一个 chain 目录（道名不重叠）—— 与 ex5_kst2/ex5_kst0 同模式
+chain_name = "ex6_phi4pi"
+suffix = "_phi4pi_f2s"
+# (l,s) 不是完备标签：同一组 (l,s) 有 2 个配对 × 2 种指派（4 条道）
+check_channels = false
+
+psi_mass = 3.686
+
+[input]
+keys = ["Kp", "Km", "Pip", "Pim", "Pip2", "Pim2"]
+layout = "x,y,z,E"
+
+[particles.psi2s]
+J = 1
+mass = 3.686
+parity = -1
+daughters = ["phi", "f2"]
+
+[particles.phi]
+J = 1
+mass = 1.019461
+parity = -1
+l = 1
+daughters = ["Kp", "Km"]
+
+# KKbar 那一对：文档里 f_0 与 f_2 都从 pi+pi- 重建，不来自 KK。
+# 这里写成 phi + fJ，fJ 由四个 pi 重建（见下面的 sigma 节点）。
+[particles.f2]
+J = 2
+mass = 1.9          # 虚拟质量，见 ../data/make_phi4pi.py 的说明
+parity = 1
+l = 2
+daughters = ["f2_1270", "sigma"]
+
+# f2_1270 / sigma 的子粒子由各道的 `tree` 给出（4 种指派）；这里的默认值是 `_f34`。
+[particles.f2_1270]
+J = 2
+mass = 1.275
+parity = 1
+l = 2
+daughters = ["Pip", "Pim"]
+
+[particles.sigma]
+J = 0
+mass = 0.5
+parity = 1
+l = 0
+daughters = ["Pip2", "Pim2"]
+
+[particles.Kp]
+J = 0
+mass = 0.493677
+parity = -1
+
+[particles.Km]
+J = 0
+mass = 0.493677
+parity = -1
+
+[particles.Pip]
+J = 0
+mass = 0.13957039
+parity = -1
+
+[particles.Pim]
+J = 0
+mass = 0.13957039
+parity = -1
+
+[particles.Pip2]
+J = 0
+mass = 0.13957039
+parity = -1
+
+[particles.Pim2]
+J = 0
+mass = 0.13957039
+parity = -1
+
+# ---- f_2 -> f_2(1270) sigma：5 个 (l,s) × 4 种指派 ----
+
+[[channel]]
+name = "u_phif2_f2s_01_f34"
+l = 0
+s = 1
+note = "配对 (34)(56)，f₂(1270) = (34)，σ = (56)"
+ls = { psi2s = [[0, 1]], f2 = [[0, 2]], f2_1270 = [[2, 0]], sigma = [[0, 0]] }
+tree = { psi2s = ["phi", "f2"], f2 = ["f2_1270", "sigma"], f2_1270 = ["Pip", "Pim"], sigma = ["Pip2", "Pim2"] }
+
+[[channel]]
+name = "u_phif2_f2s_01_f56"
+l = 0
+s = 1
+note = "配对 (34)(56)，f₂(1270) = (56)，σ = (34)"
+ls = { psi2s = [[0, 1]], f2 = [[0, 2]], f2_1270 = [[2, 0]], sigma = [[0, 0]] }
+tree = { psi2s = ["phi", "f2"], f2 = ["f2_1270", "sigma"], f2_1270 = ["Pip2", "Pim2"], sigma = ["Pip", "Pim"] }
+
+[[channel]]
+name = "u_phif2_f2s_01_f36"
+l = 0
+s = 1
+note = "配对 (36)(45)，f₂(1270) = (36)，σ = (45)"
+ls = { psi2s = [[0, 1]], f2 = [[0, 2]], f2_1270 = [[2, 0]], sigma = [[0, 0]] }
+tree = { psi2s = ["phi", "f2"], f2 = ["f2_1270", "sigma"], f2_1270 = ["Pip", "Pim2"], sigma = ["Pip2", "Pim"] }
+
+[[channel]]
+name = "u_phif2_f2s_01_f45"
+l = 0
+s = 1
+note = "配对 (36)(45)，f₂(1270) = (45)，σ = (36)"
+ls = { psi2s = [[0, 1]], f2 = [[0, 2]], f2_1270 = [[2, 0]], sigma = [[0, 0]] }
+tree = { psi2s = ["phi", "f2"], f2 = ["f2_1270", "sigma"], f2_1270 = ["Pip2", "Pim"], sigma = ["Pip", "Pim2"] }
+
+[[channel]]
+name = "u_phif2_f2s_21_f34"
+l = 2
+s = 1
+note = "配对 (34)(56)，f₂(1270) = (34)，σ = (56)"
+ls = { psi2s = [[2, 1]], f2 = [[0, 2]], f2_1270 = [[2, 0]], sigma = [[0, 0]] }
+tree = { psi2s = ["phi", "f2"], f2 = ["f2_1270", "sigma"], f2_1270 = ["Pip", "Pim"], sigma = ["Pip2", "Pim2"] }
+
+[[channel]]
+name = "u_phif2_f2s_21_f56"
+l = 2
+s = 1
+note = "配对 (34)(56)，f₂(1270) = (56)，σ = (34)"
+ls = { psi2s = [[2, 1]], f2 = [[0, 2]], f2_1270 = [[2, 0]], sigma = [[0, 0]] }
+tree = { psi2s = ["phi", "f2"], f2 = ["f2_1270", "sigma"], f2_1270 = ["Pip2", "Pim2"], sigma = ["Pip", "Pim"] }
+
+[[channel]]
+name = "u_phif2_f2s_21_f36"
+l = 2
+s = 1
+note = "配对 (36)(45)，f₂(1270) = (36)，σ = (45)"
+ls = { psi2s = [[2, 1]], f2 = [[0, 2]], f2_1270 = [[2, 0]], sigma = [[0, 0]] }
+tree = { psi2s = ["phi", "f2"], f2 = ["f2_1270", "sigma"], f2_1270 = ["Pip", "Pim2"], sigma = ["Pip2", "Pim"] }
+
+[[channel]]
+name = "u_phif2_f2s_21_f45"
+l = 2
+s = 1
+note = "配对 (36)(45)，f₂(1270) = (45)，σ = (36)"
+ls = { psi2s = [[2, 1]], f2 = [[0, 2]], f2_1270 = [[2, 0]], sigma = [[0, 0]] }
+tree = { psi2s = ["phi", "f2"], f2 = ["f2_1270", "sigma"], f2_1270 = ["Pip2", "Pim"], sigma = ["Pip", "Pim2"] }
+
+[[channel]]
+name = "u_phif2_f2s_22_f34"
+l = 2
+s = 2
+note = "配对 (34)(56)，f₂(1270) = (34)，σ = (56)"
+ls = { psi2s = [[2, 2]], f2 = [[0, 2]], f2_1270 = [[2, 0]], sigma = [[0, 0]] }
+tree = { psi2s = ["phi", "f2"], f2 = ["f2_1270", "sigma"], f2_1270 = ["Pip", "Pim"], sigma = ["Pip2", "Pim2"] }
+
+[[channel]]
+name = "u_phif2_f2s_22_f56"
+l = 2
+s = 2
+note = "配对 (34)(56)，f₂(1270) = (56)，σ = (34)"
+ls = { psi2s = [[2, 2]], f2 = [[0, 2]], f2_1270 = [[2, 0]], sigma = [[0, 0]] }
+tree = { psi2s = ["phi", "f2"], f2 = ["f2_1270", "sigma"], f2_1270 = ["Pip2", "Pim2"], sigma = ["Pip", "Pim"] }
+
+[[channel]]
+name = "u_phif2_f2s_22_f36"
+l = 2
+s = 2
+note = "配对 (36)(45)，f₂(1270) = (36)，σ = (45)"
+ls = { psi2s = [[2, 2]], f2 = [[0, 2]], f2_1270 = [[2, 0]], sigma = [[0, 0]] }
+tree = { psi2s = ["phi", "f2"], f2 = ["f2_1270", "sigma"], f2_1270 = ["Pip", "Pim2"], sigma = ["Pip2", "Pim"] }
+
+[[channel]]
+name = "u_phif2_f2s_22_f45"
+l = 2
+s = 2
+note = "配对 (36)(45)，f₂(1270) = (45)，σ = (36)"
+ls = { psi2s = [[2, 2]], f2 = [[0, 2]], f2_1270 = [[2, 0]], sigma = [[0, 0]] }
+tree = { psi2s = ["phi", "f2"], f2 = ["f2_1270", "sigma"], f2_1270 = ["Pip2", "Pim"], sigma = ["Pip", "Pim2"] }
+
+[[channel]]
+name = "u_phif2_f2s_23_f34"
+l = 2
+s = 3
+note = "配对 (34)(56)，f₂(1270) = (34)，σ = (56)"
+ls = { psi2s = [[2, 3]], f2 = [[0, 2]], f2_1270 = [[2, 0]], sigma = [[0, 0]] }
+tree = { psi2s = ["phi", "f2"], f2 = ["f2_1270", "sigma"], f2_1270 = ["Pip", "Pim"], sigma = ["Pip2", "Pim2"] }
+
+[[channel]]
+name = "u_phif2_f2s_23_f56"
+l = 2
+s = 3
+note = "配对 (34)(56)，f₂(1270) = (56)，σ = (34)"
+ls = { psi2s = [[2, 3]], f2 = [[0, 2]], f2_1270 = [[2, 0]], sigma = [[0, 0]] }
+tree = { psi2s = ["phi", "f2"], f2 = ["f2_1270", "sigma"], f2_1270 = ["Pip2", "Pim2"], sigma = ["Pip", "Pim"] }
+
+[[channel]]
+name = "u_phif2_f2s_23_f36"
+l = 2
+s = 3
+note = "配对 (36)(45)，f₂(1270) = (36)，σ = (45)"
+ls = { psi2s = [[2, 3]], f2 = [[0, 2]], f2_1270 = [[2, 0]], sigma = [[0, 0]] }
+tree = { psi2s = ["phi", "f2"], f2 = ["f2_1270", "sigma"], f2_1270 = ["Pip", "Pim2"], sigma = ["Pip2", "Pim"] }
+
+[[channel]]
+name = "u_phif2_f2s_23_f45"
+l = 2
+s = 3
+note = "配对 (36)(45)，f₂(1270) = (45)，σ = (36)"
+ls = { psi2s = [[2, 3]], f2 = [[0, 2]], f2_1270 = [[2, 0]], sigma = [[0, 0]] }
+tree = { psi2s = ["phi", "f2"], f2 = ["f2_1270", "sigma"], f2_1270 = ["Pip2", "Pim"], sigma = ["Pip", "Pim2"] }
+
+[[channel]]
+name = "u_phif2_f2s_43_f34"
+l = 4
+s = 3
+note = "配对 (34)(56)，f₂(1270) = (34)，σ = (56)"
+ls = { psi2s = [[4, 3]], f2 = [[0, 2]], f2_1270 = [[2, 0]], sigma = [[0, 0]] }
+tree = { psi2s = ["phi", "f2"], f2 = ["f2_1270", "sigma"], f2_1270 = ["Pip", "Pim"], sigma = ["Pip2", "Pim2"] }
+
+[[channel]]
+name = "u_phif2_f2s_43_f56"
+l = 4
+s = 3
+note = "配对 (34)(56)，f₂(1270) = (56)，σ = (34)"
+ls = { psi2s = [[4, 3]], f2 = [[0, 2]], f2_1270 = [[2, 0]], sigma = [[0, 0]] }
+tree = { psi2s = ["phi", "f2"], f2 = ["f2_1270", "sigma"], f2_1270 = ["Pip2", "Pim2"], sigma = ["Pip", "Pim"] }
+
+[[channel]]
+name = "u_phif2_f2s_43_f36"
+l = 4
+s = 3
+note = "配对 (36)(45)，f₂(1270) = (36)，σ = (45)"
+ls = { psi2s = [[4, 3]], f2 = [[0, 2]], f2_1270 = [[2, 0]], sigma = [[0, 0]] }
+tree = { psi2s = ["phi", "f2"], f2 = ["f2_1270", "sigma"], f2_1270 = ["Pip", "Pim2"], sigma = ["Pip2", "Pim"] }
+
+[[channel]]
+name = "u_phif2_f2s_43_f45"
+l = 4
+s = 3
+note = "配对 (36)(45)，f₂(1270) = (45)，σ = (36)"
+ls = { psi2s = [[4, 3]], f2 = [[0, 2]], f2_1270 = [[2, 0]], sigma = [[0, 0]] }
+tree = { psi2s = ["phi", "f2"], f2 = ["f2_1270", "sigma"], f2_1270 = ["Pip2", "Pim"], sigma = ["Pip", "Pim2"] }
+
+[[basis]]
+name   = "helicity_cascade"
+kernel = "helicity_cascade"
+files  = ["ex6_phi4pi_f2s_cascade.npy"]
+env    = { TENSOR_BASIS = "helicity", HELICITY_LAYER = "1" }
+
+[[basis]]
+name   = "cartesian"
+kernel = "covariant"
+env    = { TENSOR_BASIS = "cartesian", HELICITY_LAYER = "0" }
+
+[[basis]]
+name   = "helicity"
+kernel = "helicity"
+env    = { TENSOR_BASIS = "helicity", HELICITY_LAYER = "1" }

@@ -1,0 +1,118 @@
+# 例 3（rho' 部分）：psi(2S) -> rho' pi -> (phi pi) pi -> (K+K-)(pi+pi-)
+#
+# 文档 `document/ψ衰变到介子的分波分析协变张量形式.md` 374–387 行，Eq.(46)。
+#
+# 拓扑：psi(2S) -> rho'(1^{--}) + pi，rho' -> phi + pi，phi -> K+ K-
+#       —— **三层**，所以这份 spec 只出协变/螺度表象，不出 omega
+#       （omega 内核只算 D0*D1*D2，见 agent/tensor/spec.py 的深度分级检查）。
+#
+# 道表：2 条（u_rho_1 / u_rho_2），但自动枚举只给 1 组 (l,s)=(1,1)。
+#       两条道的区别是"哪一个 pi 是旁观者"，不是两个独立分波 —— 所以
+#       (l,s) 在这里**不是完备标签**，必须 check_channels = false。
+#
+# 参考实现：Tensor/FUNC.py::_u_rho_1 / _u_rho_2，逐式移植为
+#           agent/tensor/chains/rhopi/u_rho_{1,2}_paper.py（历史形式）。
+#           本 spec 的 u_rho_1 / u_rho_2 是**修正版**（2026-10-31）：
+#           rho'->phi pi 节点的内层 epsilon 缩并 p_rho' 而不是 p_psi，
+#           见 agent/tensor/chains/rhopi/CORRECTION.md。
+
+[chain]
+name = "ex3_rhopi"
+top = "psi2s"
+output = "../generated/ex3_rhopi"
+l_max = 4
+chain_name = "rhopi"
+suffix = "_rhopi"
+# (l,s) 不是完备标签（见上），关掉道表 vs 枚举的交叉检查
+check_channels = false
+
+# psi(2S) 四动量的质量口径（承重）：合成数据用 3.686 生成，
+# 所以这里与 `data/make_momenta.py::M_PSI` 一致。
+psi_mass = 3.686
+
+[input]
+keys = ["Kp", "Km", "Pip", "Pim"]
+layout = "x,y,z,E"
+
+[particles.psi2s]
+J = 1
+mass = 3.686
+parity = -1
+daughters = ["rhoprime", "Pip"]
+
+[particles.rhoprime]
+J = 1
+mass = 1.46              # 只是占位；协变张量道函数对任意四动量都成立
+parity = -1
+daughters = ["phi", "Pim"]
+
+[particles.phi]
+J = 1
+mass = 1.019
+parity = -1
+daughters = ["Kp", "Km"]
+l = 1
+
+[particles.Kp]
+J = 0
+mass = 0.493677
+parity = -1
+
+[particles.Km]
+J = 0
+mass = 0.493677
+parity = -1
+
+[particles.Pip]
+J = 0
+mass = 0.13957039
+parity = -1
+
+[particles.Pim]
+J = 0
+mass = 0.13957039
+parity = -1
+
+# 顶层 (l,s) 恒为 (1,1)：psi->rho'pi 与 rho'->phi pi 都限于 P 波。
+[[channel]]
+name = "u_rho_1"
+l = 1
+s = 1
+note = "rho' = phi + Pim = (1,2,4)，旁观者 = Pip = 粒子 3"
+# 螺旋度级联表象（逐节点 (l,s)）：两个节点都限于 P 波。
+ls = { psi2s = [[1,1]], rhoprime = [[1,1]], phi = [[1,0]] }
+# 镜像树：`_1` 族的旁观者是 Pip。
+tree = { psi2s = ["rhoprime", "Pip"], rhoprime = ["phi", "Pim"] }
+
+[[channel]]
+name = "u_rho_2"
+l = 1
+s = 1
+note = "rho' = phi + Pip = (1,2,3)，旁观者 = Pim = 粒子 4"
+ls = { psi2s = [[1,1]], rhoprime = [[1,1]], phi = [[1,0]] }
+# 镜像树：`_2` 族的旁观者是 Pim。
+tree = { psi2s = ["rhoprime", "Pim"], rhoprime = ["phi", "Pip"] }
+
+# ------------------------------------------------------------------ 表象
+# 一份 TOML 同时出协变张量与螺度两种 tensor。
+[[basis]]
+name   = "cartesian"
+kernel = "covariant"
+env    = { TENSOR_BASIS = "cartesian", HELICITY_LAYER = "0" }
+
+[[basis]]
+name   = "helicity"
+kernel = "helicity"
+env    = { TENSOR_BASIS = "helicity", HELICITY_LAYER = "1" }
+
+# 螺旋度级联（§5-P0）。**必须 wn = true**：修正版 u_rho 的内层 ε·p_ρ′ 在 ρ′
+# 静止系里是 m_ρ′·ε^{γ0σλ}，自带 Chung PRD 57, 431 Eq.(64) 的 W^n
+# （ψ→ρ′π 与 ρ′→φπ 两个节点都是 n = 1）。wn = false 的级联与协变路线
+# 逐事例差 1/m_ρ′，A1 过不了；开 wn 后 A1 到 ~1e-13。
+# 历史形式（内层缩并 p_ψ）详见 CORRECTION.md。
+[[basis]]
+name   = "helicity_cascade"
+kernel = "helicity_cascade"
+wn     = true
+files  = ["rhopi_casc.npy"]
+env    = { TENSOR_BASIS = "helicity", HELICITY_LAYER = "1" }

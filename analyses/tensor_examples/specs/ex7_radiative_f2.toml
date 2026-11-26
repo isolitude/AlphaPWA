@@ -1,0 +1,127 @@
+# 例 7（辐射衰变）—— psi(2S) -> gamma f_2 -> gamma pi+ pi-
+#
+# 文档 `document/ψ衰变到介子的分波分析协变张量形式.md` 797–894 行。
+# 笔记：`chains/notes/ex7_radiative.notes.md`。
+#
+# ------------------------------------------------------------------ 结构
+#
+#   非辐射：A = psi_mu T^mu            -> 一个洛伦兹轴
+#   辐射  ：A = psi_mu e*_nu U^{mu nu} -> 两个洛伦兹轴（多一个光子）
+#
+# ⚠️ **协变公式不对应任意 (l,s)。** 文档给的 $U_i^{{\mu\nu}}$ 是按
+# _张量结构_ 区分的（$t^{{(2)}}$、$g\,p_\psi p_\psi t^{{(2)}}$、
+# $q\,t^{{(2)}} p_\psi$），而 $(l,s)$ 是按**角动量**枚举的。两者不是
+# 一一对应：实测 5 条 LS 道秩 3，且每个 3-子集都能张成 3 维 ——
+# 协变基是"螺度基的线性组合"，任取 3 条 LS 都能当基（A1f/A1g）。
+#
+# 所以**每条协变张量配一个实际使用的 (l,s)**，让级联侧也能算出同样多的
+# 独立道。取哪几条不唯一；这里按归一化后的最优子集取
+# （见 chains/notes/ex7_radiative.notes.md §6）。
+#
+# 光子无质量 -> 只有 lambda_gamma = ±1 -> 独立振幅数 = radiative_rank(J)：
+#
+#   f_0 -> 1 个；f_1 -> 2 个；f_J (J>=2) -> 3 个
+#
+# `check_channels` 检查的是**完备的 channel 个数**（= radiative_rank），
+# 不是 LS 机械枚举的条数。见 spec.py::_radiative_channel_count。
+#
+# ⚠️ f_0 与 f_2 是**两份 spec**（对齐 `agent/tensor/specs/phif0.toml` 与
+# `phif2.toml` 的做法）：顶层的 daughters 不同，不靠 `tree` 覆盖混装。
+
+[chain]
+name = "ex7_radiative_f2"
+top = "psi2s"
+output = "../generated/ex7_radiative_f2"
+l_max = 4
+chain_name = "radiative"
+suffix = "_rad_f2"
+check_channels = true
+psi_mass = 3.686
+
+[input]
+# 光子四动量由 q = p_psi - p_pip - p_pim 重建，重建发生在数据准备阶段
+# （`data/make_radiative.py`），所以它是诚实的末态四动量。
+keys = ["gamma", "Pip", "Pim"]
+layout = "x,y,z,E"
+
+[particles.psi2s]
+J = 1
+mass = 3.686
+parity = -1
+daughters = ["gamma", "f2"]
+
+[particles.gamma]
+# 质量严格为 0。这是本 spec 的物理内容之一：光子只有 ±1 两个极化态。
+J = 1
+mass = 0.0
+parity = -1
+
+[particles.f2]
+J = 2
+mass = 1.275
+parity = 1
+daughters = ["Pip", "Pim"]
+l = 2
+
+[particles.Pip]
+J = 0
+mass = 0.13957039
+parity = -1
+
+[particles.Pim]
+J = 0
+mass = 0.13957039
+parity = -1
+
+# ------------------------------------------------------- psi -> gamma f_2
+# 三个独立振幅（radiative_rank(2)=3）。文档 855–877 行：
+#
+#   U_1^{mu nu} = t~(2)^{mu nu}
+#   U_2^{mu nu} = g^{mu nu} p_psi^a p_psi^b t~(2)_{ab} B_l
+#   U_3^{mu nu} = q^mu t~(2)^{nu}{}_a p_psi^a B_l
+#
+# 文档"讨论"一节：一般形式体系允许 5 个协变张量（J/psi -> omega f_2 里
+# 5 个互相独立），但辐射衰变里规范不变性把其中 2 个压成另外 3 个的
+# 线性组合。所以取 3 条 = 最小完备集。
+#
+# ⚠️ 位垒因子逐项不同（承重）：U_1 吃 B_{J-2}，U_2/U_3 吃 B_J。
+#    不要简化成"统一乘一个 B"。
+#
+# ⚠️ (l,s) 的选取**不唯一** —— 协变张量与 (l,s) 不是一一对应。这里取
+# (0,1)/(2,1)/(2,2)（归一化后条件数最优的子集）。级联侧用同样的 3 个
+# (l,s) 算，两侧行数一致。
+[[channel]]
+name = "u_gf2_1"
+l = 0
+s = 1
+ls = { psi2s = [[0, 1]], f2 = [[2, 0]] }
+tree = { psi2s = ["gamma", "f2"], f2 = ["Pip", "Pim"] }
+note = "U_1 = t~(2)^{mu nu}；(l,s)=(0,1)"
+
+[[channel]]
+name = "u_gf2_2"
+l = 2
+s = 1
+ls = { psi2s = [[2, 1]], f2 = [[2, 0]] }
+tree = { psi2s = ["gamma", "f2"], f2 = ["Pip", "Pim"] }
+note = "U_2 = g^{mu nu} p_psi^a p_psi^b t~(2)_{ab} B_l；(l,s)=(2,1)"
+
+[[channel]]
+name = "u_gf2_3"
+l = 2
+s = 2
+ls = { psi2s = [[2, 2]], f2 = [[2, 0]] }
+tree = { psi2s = ["gamma", "f2"], f2 = ["Pip", "Pim"] }
+note = "U_3 = q^mu t~(2)^{nu}{}_a p_psi^a B_l；(l,s)=(2,2)"
+
+# ------------------------------------------------------------------ 表象
+# 同 f_0 那份：两个 rank-2 表象，分别对应协变与级联两种算法。
+[[basis]]
+name   = "radiative_covariant"
+kernel = "covariant"
+env    = { TENSOR_BASIS = "radiative_cov", HELICITY_LAYER = "0" }
+
+[[basis]]
+name   = "radiative_cascade"
+kernel = "helicity_cascade"
+env    = { TENSOR_BASIS = "radiative_hel", HELICITY_LAYER = "1" }

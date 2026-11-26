@@ -1,0 +1,115 @@
+"""psi_kkpi0 的 likelihood：ψ(2S) → K⁺K⁻π⁰，KK̄ / K* / K*₃ / K*₅ 四族相干。
+
+契约（`agent/likelihood/gen/templates/likelihood_requirements.md` §1）：
+模块级纯函数，`data` 作为参数传入，驱动可以把它沿事例轴分片。
+
+s 配对：KK̄ 族只有一条道（K⁺K⁻）；三个 K* 族各两条道，`_13` 配 K⁺π⁰、
+`_23` 配 K⁻π⁰。同族两道共用一个 (m, Γ)，但 s 不同，所以线形是逐道的。
+"""
+import os
+import tomllib
+
+import numpy as np
+
+os.environ.setdefault("JAX_ENABLE_X64", "1")
+import jax                                                       # noqa: E402
+import jax.numpy as jnp                                          # noqa: E402
+
+jax.config.update("jax_enable_x64", True)
+
+from agent.likelihood.formulas.dplex import (                    # noqa: E402
+    BW, dabs, dconstruct, deinsum, deinsum_ord)
+
+# 族 -> (spec / 文件名前缀, 每条道用第几行 s, 质量下标, 第一个耦合的下标)
+# s 的行：0 = K⁺K⁻，1 = K⁺π⁰，2 = K⁻π⁰
+FAMILIES = (
+    ("ex2_kkbar", "ex2_kkpi0_rho", (0,), 0, 2),
+    ("ex2_kstar", "ex2_kkpi0_kstar", (1, 2), 4, 6),
+    ("ex2_kstar3", "ex2_kkpi0_kstar3", (1, 2), 10, 12),
+    ("ex2_kstar5", "ex2_kkpi0_kstar5", (1, 2), 16, 18),
+)
+N_FREE = 22
+PAIRS = (("Kp1", "Km2"), ("Kp1", "Pi0"), ("Km2", "Pi0"))
+
+
+def _invariant(p, q):
+    """s = m²(p+q)，四动量布局 (x, y, z, E)。"""
+    t = np.asarray(p, dtype=np.float64) + np.asarray(q, dtype=np.float64)
+    return t[:, 3] ** 2 - np.sum(t[:, :3] ** 2, axis=1)
+
+
+TFC_WEIGHT = 0.0        # 本 case 的份额罚项权重（T03 用）
+
+
+def _start(case_dir, basis):
+    with open(os.path.join(case_dir, "params", "fit_start.%s.toml" % basis), "rb") as fh:
+        start = tomllib.load(fh)
+    if len(start["free"]) != N_FREE:
+        raise SystemExit("fit_start 有 %d 个自由参数，本文件按 %d 个写死"
+                         % (len(start["free"]), N_FREE))
+    return start
+
+
+def load_data(case_dir, basis, n_data=0, n_mc=0):
+    """张量 + 三组 s，切成 data / mc 两段；只返回 numpy。"""
+    cascade = basis == "helicity_cascade"
+    keep = [0, 2] if cascade else [0, 1]                 # 横向槽位
+    raw = [np.load(os.path.join(case_dir, "tensors", stem, basis,
+                                stem + ("_hel.npy" if cascade else "_kk.npy")))
+           for _, stem, *_ in FAMILIES]
+    n = raw[0].shape[1]
+    n_data = int(min(n_data or n, n))
+    n_mc = int(min(n_mc or n, n))
+    # 单份四动量：data 取前 n_data 个，mc 取**末尾** n_mc 个
+    cut = {"data_": slice(0, n_data), "mc_": slice(n - n_mc, n)}
+
+    with np.load(os.path.join(case_dir, "data", "momenta.npz")) as mom:
+        s = np.stack([_invariant(mom[a], mom[b]) for a, b in PAIRS])   # (3, n)
+
+    data = {}
+    for prefix, sl in cut.items():
+        for (name, *_), t in zip(FAMILIES, raw):
+            t = t[:, sl][..., keep]
+            if np.iscomplexobj(t):
+                t = np.stack([t.real, t.imag])           # dplex：(2, n_ch, N, 2)
+            data[prefix + name] = np.ascontiguousarray(t)
+        data[prefix + "s"] = np.ascontiguousarray(s[:, sl])            # (3, N)
+
+    start = _start(case_dir, basis)
+    for name, *_ in FAMILIES:
+        data["scale_" + name] = np.asarray(start["scale"][name], dtype=np.float64)
+    return data
+
+
+def initial_args(case_dir, basis):
+    return np.array([row["value"] for row in _start(case_dir, basis)["free"]],
+                    dtype=np.float64)
+
+
+def _components(args, data, prefix):
+    s = data[prefix + "s"]
+    outs = []
+    for name, _, rows, m, c0 in FAMILIES:
+        n_ch = len(rows)
+        s_ch = jnp.stack([s[r] for r in rows])           # (n_ch, N)：逐道的 s
+        line = BW(args[m], args[m + 1], s_ch)            # (2, n_ch, N)
+        g = dconstruct(args[c0:c0 + 2 * n_ch:2], args[c0 + 1:c0 + 2 * n_ch:2])
+        g = g * data["scale_" + name][None, :]           # 逐道归一化乘在耦合上
+        weighted = deinsum("c,ce->ce", g, line)
+        t = data[prefix + name]
+        if t.ndim == 4:                                  # 级联：复张量
+            outs.append(deinsum("cek,ce->ek", t, weighted))
+        else:                                            # 协变：实张量
+            outs.append(deinsum_ord("cek,ce->ek", t, weighted))
+    return outs
+
+def intensity(args, data, prefix):
+    return jnp.sum(dabs(sum(_components(args, data, prefix))), axis=-1)
+def likelihood(args, data):
+    # 本 case 两条罚项的权重都是 0：只有 data 项与归一化项
+    tiny = jnp.finfo(jnp.float64).tiny
+    i_data = intensity(args, data, "data_")
+    i_mc = intensity(args, data, "mc_")
+    n_data = i_data.shape[0]
+    return (-jnp.sum(jnp.log(jnp.maximum(i_data, tiny)))
+            + n_data * jnp.log(jnp.maximum(jnp.mean(i_mc), tiny)))

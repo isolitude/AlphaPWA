@@ -1,0 +1,67 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Environments & local credentials
+.env
+.venv
+env/
+venv/
+ENV/
+.conda_home/
+.python-version
+
+# Local agent / IDE / remote state
+.dsh/
+**/.dsh/
+**/.dsh_remote_backup/
+.claude/
+.vscode/
+.idea/
+.ipynb_checkpoints/
+.mypy_cache/
+.pytest_cache/
+.cache/
+
+# Node.js (plugins/agy-remote/mcp-server)
+node_modules/
+
+# Distribution / packaging
+/build/
+dist/
+*.egg-info/
+*.egg
+wheels/
+sdist/
+MANIFEST
+
+# Large physics datasets, tensor caches & run artifacts (regenerable)
+*.root
+*.npz
+*.npy
+*.npz*
+*.npy*
+*.png
+*.jpg
+*.log
+*.out
+output/
+cache/
+tmp/
+llm_logs/
+fragments/
+pipeline_report.*
+pipeline_state.json
+
+# Generated directories inside tensor_examples, fit_examples & agent/tensor
+analyses/tensor_examples/generated/
+analyses/tensor_examples/out/
+analyses/tensor_examples/_work/
+analyses/fit_examples/cases/*/gen/
+analyses/fit_examples/cases/*/output/
+analyses/fit_examples/cases/*/logs/
+analyses/fit_examples/cases/*/fit/
+agent/tensor/generated/
+agent/tensor/specs/generated/

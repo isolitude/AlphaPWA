@@ -1,0 +1,5 @@
+# 生成物与运行产物：由 `specs/*.toml` + `data/make_*.py` 完全可复现
+generated/
+out/
+__pycache__/
+*.pyc

@@ -1,0 +1,122 @@
+[
+  {
+    "spec": "ex6_phi4pi_ss",
+    "basis": "cartesian",
+    "key": "default",
+    "roles": [
+      "data",
+      "mc",
+      "truth"
+    ],
+    "file": "ex6_phi4pi_kk.npy",
+    "shape": [
+      14,
+      5000,
+      3
+    ],
+    "dtype": "float64",
+    "seconds": 4.99,
+    "finite": true,
+    "max": 19417.49483089047
+  },
+  {
+    "spec": "ex6_phi4pi_ss",
+    "basis": "helicity_cascade",
+    "key": "default",
+    "roles": [
+      "data",
+      "mc",
+      "truth"
+    ],
+    "file": "ex6_phi4pi_ss_cascade.npy",
+    "shape": [
+      14,
+      5000,
+      3
+    ],
+    "dtype": "complex128",
+    "seconds": 10.24,
+    "finite": true,
+    "max": 388.6135042796468
+  },
+  {
+    "spec": "ex6_phi4pi_rr",
+    "basis": "cartesian",
+    "key": "default",
+    "roles": [
+      "data",
+      "mc",
+      "truth"
+    ],
+    "file": "ex6_phi4pi_kk.npy",
+    "shape": [
+      14,
+      5000,
+      3
+    ],
+    "dtype": "float64",
+    "seconds": 5.47,
+    "finite": true,
+    "max": 10145.41265089365
+  },
+  {
+    "spec": "ex6_phi4pi_rr",
+    "basis": "helicity_cascade",
+    "key": "default",
+    "roles": [
+      "data",
+      "mc",
+      "truth"
+    ],
+    "file": "ex6_phi4pi_rr_cascade.npy",
+    "shape": [
+      14,
+      5000,
+      3
+    ],
+    "dtype": "complex128",
+    "seconds": 10.84,
+    "finite": true,
+    "max": 53.027676099467925
+  },
+  {
+    "spec": "ex6_phi4pi_f2s",
+    "basis": "cartesian",
+    "key": "default",
+    "roles": [
+      "data",
+      "mc",
+      "truth"
+    ],
+    "file": "ex6_phi4pi_kk.npy",
+    "shape": [
+      20,
+      5000,
+      3
+    ],
+    "dtype": "float64",
+    "seconds": 6.54,
+    "finite": true,
+    "max": 15483.195146514008
+  },
+  {
+    "spec": "ex6_phi4pi_f2s",
+    "basis": "helicity_cascade",
+    "key": "default",
+    "roles": [
+      "data",
+      "mc",
+      "truth"
+    ],
+    "file": "ex6_phi4pi_f2s_cascade.npy",
+    "shape": [
+      20,
+      5000,
+      3
+    ],
+    "dtype": "complex128",
+    "seconds": 15.6,
+    "finite": true,
+    "max": 138.57991071077808
+  }
+]
