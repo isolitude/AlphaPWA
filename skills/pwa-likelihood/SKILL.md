@@ -1,12 +1,12 @@
 ---
 name: pwa-likelihood
 description: >-
-  AlphaPWA 的端到端似然流水线与加速实践——选道、写 spec/case.toml、从四动量构建张量缓存、用自带
-  agent 或手写生成 per-case likelihood.py、质量宽度全部固定时用 M 矩阵（Gram）与 Data 预融合加速、
-  跑数值验证与 JAX 拟合、配置单机多卡/多进程多节点（含纯以太网跨节点）、并与 tf-pwa 保持数值一致。
-  当任务涉及 AlphaPWA 的 case、似然实现、固定线形 M 矩阵加速或 tf-pwa 对拍时使用；
-  纯 tensor 缓存或纯 engine 开发不需要。
-whenToUse: 当任务涉及 AlphaPWA 的 case、似然、固定线形 M 矩阵加速或 tf-pwa 对拍（agent/likelihood、agent/tensor 等）时先读本 skill；纯 tensor 缓存或纯 engine 开发不需要。
+  AlphaPWA 的端到端似然流水线与加速实践——选道、写 spec/case.toml、从四动量构建张量缓存、协变张量与级联螺度
+  双内核振幅公式校验、用自带 agent 或手写生成 per-case likelihood.py、质量宽度全部固定时用 M 矩阵（Gram）
+  与 Data 预融合加速、跑数值验证与 JAX 拟合、配置单机多卡/多进程多节点（含纯以太网跨节点）、并与 tf-pwa 保持数值一致。
+  当任务涉及 AlphaPWA 的 case、张量缓存振幅校验、似然实现、固定线形 M 矩阵加速或 tf-pwa 对拍时使用；
+  纯 engine 底层开发不需要。
+whenToUse: 当任务涉及 AlphaPWA 的 case、张量缓存内核振幅公式校验（协变 vs 级联螺度）、似然、固定线形 M 矩阵加速或 tf-pwa 对拍（agent/likelihood、agent/tensor 等）时先读本 skill；纯 engine 底层开发不需要。
 ---
 
 # AlphaPWA 似然流水线
@@ -80,8 +80,9 @@ $PY -c "import jax; print(jax.__version__, jax.devices())"
 | `helicity_cascade` | 通用，任意树深、逐节点 `(l,s)`、W^n | 产物是复数（dplex 两实数） |
 | `omega` | 旧内核 | 树深 ≤ 2 且**所有道共用同一棵树**，否则静默错（spec 会拒绝） |
 
-新 case 默认出 `cartesian` + `helicity_cascade` 两份；两者必须只差逐道实常数
-（见 §7 的对拍）。
+新 case 默认出 `cartesian` + `helicity_cascade` 两份；同一顶点约定下两者只差逐道常数 $k_a$，
+是用两套独立实现快速排查振幅公式 bug 的最强自检（含固定质量点回归区分“实现 bug”与
+“母系投影/依赖运动学换基 $\mathsf N(\xi)$”的方法，详见 `references/covariant-vs-helicity-check.md`）。
 
 ## 3. 配置：spec 与 `case.toml`
 
@@ -290,6 +291,7 @@ Eq.64 自己算（详见 `references/tfpwa-parity.md` §4）。
 | `K.contract` 失败 | `load_data` 返回 jnp、事例轴不对、0 当空 |
 | `emit` 报 `LookupError` | 该 chain 没有手写协变道函数；改用 `helicity_cascade` |
 | 张量形状对但数不对 | 道表顺序、`tree` 镜像、`ls` 逐节点 |
+| 协变与级联螺度逐道标定残差大 | 先查 `EPS_A`/四动量序/$W^n$/位垒半径；若单质量点联合回归残差 $\sim 10^{-14}$ 但随质量漂移，多为不同协变顶点约定间的换基 $\mathsf N(\xi)$（如母系投影），见 `references/covariant-vs-helicity-check.md` |
 | 拟合起点 `L` 巨大但能下降 | 归一化没做/做重、`coupling_init`（量级差大用 `balanced`） |
 | 多卡结果与单卡不同 | 分片沿错轴、`N % n_dev`、数组没加 `data_/mc_` 前缀 |
 | GPU0 100%、其余 0%、日志不动 | chief 侧有一次 `jit` 没走 dispatch（FD/计时/调试路径），collective 错位 |
@@ -309,6 +311,7 @@ Eq.64 自己算（详见 `references/tfpwa-parity.md` §4）。
 
 * `references/channels-and-config.md` — 选道、spec/case.toml 全字段、传播子表
 * `references/build-cache.md` — 四动量格式、`case.py build` 各环、产物与检查
+* `references/covariant-vs-helicity-check.md` — 协变张量 vs 级联螺度跨表象自检、固定质量点换基诊断、$\psi\to\phi f_2$ 母系投影与五道换基参考推导（张量缓存内核开发排错用）
 * `references/likelihood.md` — 接口契约、数学、dplex、验证器、agent pipeline
 * `references/gram-matrix-accel.md` — 质量宽度固定时的 $M$ 矩阵（Gram）+ Data 预融合加速、流式构建、契约适配与等价性门禁
 * `references/fit-and-multigpu.md` — 拟合驱动、分片、多进程协议、docker、性能口径
