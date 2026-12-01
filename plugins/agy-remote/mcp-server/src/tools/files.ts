@@ -26,7 +26,7 @@ export function registerFileTools(server: McpServer, ctx: ToolContext): void {
     },
     async (args) => {
       try {
-        const connection = await loadConnectionForCall(ctx)
+        const connection = await loadConnectionForCall(ctx, 'remote_read_file', args)
         const { result, notes } = await ctx.pool.readTextWindow(connection, {
           path: args.path,
           startLine: args.start_line,
@@ -70,7 +70,7 @@ export function registerFileTools(server: McpServer, ctx: ToolContext): void {
     },
     async (args) => {
       try {
-        const connection = await loadConnectionForCall(ctx)
+        const connection = await loadConnectionForCall(ctx, 'remote_write_file', args)
         const { result, notes } = await ctx.pool.writeText(connection, {
           path: args.path,
           content: args.content,
@@ -99,7 +99,7 @@ export function registerFileTools(server: McpServer, ctx: ToolContext): void {
     },
     async (args) => {
       try {
-        const connection = await loadConnectionForCall(ctx)
+        const connection = await loadConnectionForCall(ctx, 'remote_edit_file', args)
         const { result, notes } = await ctx.pool.editText(connection, {
           path: args.path,
           target: args.target,

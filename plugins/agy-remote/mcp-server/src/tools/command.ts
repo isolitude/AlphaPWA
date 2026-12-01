@@ -68,7 +68,7 @@ export function registerCommandTools(server: McpServer, ctx: ToolContext): void 
     },
     async (args) => {
       try {
-        const connection = await loadConnectionForCall(ctx)
+        const connection = await loadConnectionForCall(ctx, 'remote_run_command', args)
         const timeoutMs = args.timeout_ms ?? (args.is_daemon ? undefined : connection.timeoutMs)
         const outcome = await ctx.tasks.runCommand(connection, {
           command: args.command,

@@ -1,0 +1,26 @@
+{
+  "agy-remote-context": {
+    "PreToolUse": [
+      {
+        "matcher": "call_mcp_tool",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./hooks/pre-tool-use.ts",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "remote_.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./hooks/pre-tool-use.ts",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

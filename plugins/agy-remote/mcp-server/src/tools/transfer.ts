@@ -24,7 +24,7 @@ export function registerTransferTools(server: McpServer, ctx: ToolContext): void
     },
     async (args) => {
       try {
-        const connection = await loadConnectionForCall(ctx)
+        const connection = await loadConnectionForCall(ctx, 'remote_push', args)
         const localAbs = resolveLocalPath(connection.projectRoot, args.local_path)
         const { result, notes } = await ctx.pool.pushFile(connection, {
           localPath: localAbs,
@@ -54,7 +54,7 @@ export function registerTransferTools(server: McpServer, ctx: ToolContext): void
     },
     async (args) => {
       try {
-        const connection = await loadConnectionForCall(ctx)
+        const connection = await loadConnectionForCall(ctx, 'remote_pull', args)
         const localAbs = resolveLocalPath(connection.projectRoot, args.local_path)
         const { result, notes } = await ctx.pool.pullFile(connection, {
           remotePath: args.remote_path,

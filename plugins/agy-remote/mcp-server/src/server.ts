@@ -20,6 +20,7 @@ export interface CreateServerOptions {
   lockProjectRoot?: boolean
   poolOptions?: SshPoolOptions
   waitScriptPath?: string
+  hookContextDir?: string
 }
 
 export interface AgyRemoteRuntime {
@@ -74,6 +75,7 @@ export function createAgyRemoteRuntime(options: CreateServerOptions = {}): AgyRe
     pool,
     tasks,
     waitScriptPath,
+    hookContextDir: options.hookContextDir,
   }
 
   registerCommandTools(server, ctx)
