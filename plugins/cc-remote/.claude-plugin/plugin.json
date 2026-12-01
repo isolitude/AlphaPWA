@@ -1,0 +1,6 @@
+{
+  "name": "cc-remote",
+  "displayName": "CC Remote",
+  "version": "0.1.0",
+  "description": "Project-bound remote SSH tools for Claude Code (remote_bash, remote_read, remote_write, remote_edit, SFTP push/pull) configured by .dsh/config.yml, with zero-polling waits for long GPU jobs."
+}

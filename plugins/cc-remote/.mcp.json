@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "remote": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/mcp-server/src/index.ts",
+        "--project-dir",
+        "${CLAUDE_PROJECT_DIR}"
+      ],
+      "alwaysLoad": true
+    }
+  }
+}

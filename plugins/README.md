@@ -68,3 +68,14 @@ It reads exactly `<session cwd>/.dsh/config.yml` — the project the session run
 in, never a parent or child directory — and records a first-seen host key in
 `<session cwd>/.dsh/known_hosts.json`, so `hostKeyFingerprint` is optional.
 See [`dsh-remote/README.md`](dsh-remote/README.md).
+
+### `cc-remote` (`plugins/cc-remote/`)
+
+The same remote capability as a Claude Code plugin. Tool names and parameters follow Claude Code's built-in tools: `remote_bash` (Bash), `remote_read` (Read), `remote_write` (Write), `remote_edit` (Edit), `remote_task_output` / `remote_task_stop`, plus `remote_push` / `remote_pull`. The server is started per project with `--project-dir ${CLAUDE_PROJECT_DIR}`, so no hook is needed to find the workspace.
+
+```bash
+cd plugins/cc-remote && npm ci
+claude --plugin-dir /absolute/path/to/plugins/cc-remote
+```
+
+Configuration is the same `<project>/.dsh/config.yml` as `agy-remote`. See [`cc-remote/README.md`](cc-remote/README.md).
