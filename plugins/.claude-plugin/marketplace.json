@@ -1,0 +1,11 @@
+{
+  "name": "alpha-local",
+  "owner": { "name": "iso" },
+  "plugins": [
+    {
+      "name": "cc-remote",
+      "source": "./cc-remote",
+      "description": "Project-bound remote SSH tools for Claude Code"
+    }
+  ]
+}
