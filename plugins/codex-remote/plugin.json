@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "codex-remote",
+  "version": "0.1.0",
+  "description": "Project-bound SSH execution, Codex command sessions and patches, SFTP transfers, and completion waits.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Codex Remote",
+        "shortDescription": "Run commands and apply patches on your project's SSH server",
+        "category": "Productivity",
+        "capabilities": ["Read", "Write"]
+      }
+    }
+  }
+}

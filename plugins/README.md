@@ -4,6 +4,23 @@ This directory hosts agent host plugins packaged alongside AlphaPWA.
 
 ## Available Plugins
 
+### `codex-remote` (`plugins/codex-remote/`)
+
+Independent Codex plugin with `remote_exec_command`, `remote_write_stdin`, and
+`remote_apply_patch` aligned with Codex's built-in command sessions and patch
+format, plus SFTP `remote_push` / `remote_pull`. Uses the same project-local
+`.dsh/config.yml` and includes a `remote` skill for long-job completion waits.
+
+```bash
+cd plugins/codex-remote && npm ci
+codex plugin marketplace add /absolute/path/to/AlphaPWA/plugins
+codex plugin add codex-remote@alphapwa
+```
+
+Start a new session in the configured project. See
+[`codex-remote/README.md`](codex-remote/README.md) for explicit project binding,
+direct MCP setup, and testing.
+
 ### `agy-remote` (`plugins/agy-remote/`)
 
 Project-bound remote SSH command execution, file read/write/edit, SFTP file transfer (`remote_push` / `remote_pull`), and zero-polling reactive task waiting for remote GPU clusters.
