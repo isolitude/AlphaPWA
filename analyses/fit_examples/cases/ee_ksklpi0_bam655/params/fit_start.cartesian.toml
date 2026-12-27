@@ -1,0 +1,138 @@
+# 由 agent.likelihood.build.case 生成（不要手改；改 case.toml 后重跑 build）
+# 归一化坐标下的拟合起点：x[i] = [[free]][i].value
+# 张量按 [scale] 逐道缩放：T_i -> scale[i] * T_i
+basis = "cartesian"
+n_free = 18
+
+[scale]
+phi_1020 = [0.077566023396364953]
+phi_1680 = [0.077566023396364953]
+kst_892 = [0.077600520383767108, 0.077600520383767108]
+k2_1430 = [0.0084936609612714445, 0.0084936609612714445]
+kst_1680 = [0.077600520383767108, 0.077600520383767108]
+
+[[free]]
+i = 0
+arg_index = 2
+path = "couplings.phi_1020.u_kskl_phi_12.const"
+value = 0.14798757223361828
+error = 0.012892242714183849
+
+[[free]]
+i = 1
+arg_index = 3
+path = "couplings.phi_1020.u_kskl_phi_12.theta"
+value = -0.18619404114880625
+error = 0.012892242714183849
+
+[[free]]
+i = 2
+arg_index = 4
+path = "resonances.phi_1680.propagators.R.mass"
+value = 1.6799999999999999
+error = 0.084000000000000005
+
+[[free]]
+i = 3
+arg_index = 5
+path = "resonances.phi_1680.propagators.R.width"
+value = 0.14999999999999999
+error = 0.0074999999999999997
+
+[[free]]
+i = 4
+arg_index = 6
+path = "couplings.phi_1680.u_kskl_phi_12.const"
+value = 0.23767932552489038
+error = 0.012892242714183849
+
+[[free]]
+i = 5
+arg_index = 7
+path = "couplings.phi_1680.u_kskl_phi_12.theta"
+value = 0.0087795622303694244
+error = 0.012892242714183849
+
+[[free]]
+i = 6
+arg_index = 8
+path = "resonances.kst_892.propagators.R.mass"
+value = 0.89549999999999996
+error = 0.044775000000000002
+
+[[free]]
+i = 7
+arg_index = 9
+path = "resonances.kst_892.propagators.R.width"
+value = 0.047300000000000002
+error = 0.0023650000000000003
+
+[[free]]
+i = 8
+arg_index = 10
+path = "couplings.kst_892.u_kskl_k1_13.const"
+value = -0.19146490647262787
+error = 0.012886511521502443
+
+[[free]]
+i = 9
+arg_index = 11
+path = "couplings.kst_892.u_kskl_k1_13.theta"
+value = 0.14110185003872802
+error = 0.012886511521502443
+
+[[free]]
+i = 10
+arg_index = 12
+path = "resonances.k2_1430.propagators.R.mass"
+value = 1.4323999999999999
+error = 0.071620000000000003
+
+[[free]]
+i = 11
+arg_index = 13
+path = "resonances.k2_1430.propagators.R.width"
+value = 0.109
+error = 0.00545
+
+[[free]]
+i = 12
+arg_index = 14
+path = "couplings.k2_1430.u_kskl_k2_13.const"
+value = 0.31238746881098267
+error = 0.11773486186459539
+
+[[free]]
+i = 13
+arg_index = 15
+path = "couplings.k2_1430.u_kskl_k2_13.theta"
+value = -0.18180627678466862
+error = 0.11773486186459539
+
+[[free]]
+i = 14
+arg_index = 16
+path = "resonances.kst_1680.propagators.R.mass"
+value = 1.718
+error = 0.085900000000000004
+
+[[free]]
+i = 15
+arg_index = 17
+path = "resonances.kst_1680.propagators.R.width"
+value = 0.32200000000000001
+error = 0.0161
+
+[[free]]
+i = 16
+arg_index = 18
+path = "couplings.kst_1680.u_kskl_k1_13.const"
+value = 0.23472009605165545
+error = 0.012886511521502443
+
+[[free]]
+i = 17
+arg_index = 19
+path = "couplings.kst_1680.u_kskl_k1_13.theta"
+value = 0.038405976155091816
+error = 0.012886511521502443

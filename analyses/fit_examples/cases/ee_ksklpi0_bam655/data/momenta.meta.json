@@ -1,0 +1,46 @@
+{
+  "spec": "/home/nvidia/AlphaPWA/analyses/fit_examples/cases/ee_ksklpi0_bam655/specs/ee_ksklpi0_phi.toml",
+  "n": 20000,
+  "seed": 655,
+  "m0": 2.396,
+  "keys": [
+    "Ks",
+    "Kl",
+    "Pi0"
+  ],
+  "masses": [
+    0.497611,
+    0.497611,
+    0.1349768
+  ],
+  "layout": "x,y,z,E",
+  "generator": "tf_pwa.phasespace.generate_phsp",
+  "conservation_abs": 9.43689570931383e-16,
+  "conservation_rel": 8.957409017986122e-16,
+  "energy_rel": 2.9618265176746394e-08,
+  "onshell_max_abs": {
+    "Ks": 9.43689570931383e-16,
+    "Kl": 1.1102230246251565e-15,
+    "Pi0": 2.3869795029440866e-15
+  },
+  "two_body_min": {
+    "Ks+Kl": {
+      "min": 0.996051962265918,
+      "max": 2.2604834999793373,
+      "thr": 0.995222,
+      "margin": 0.0008299622659179162
+    },
+    "Ks+Pi0": {
+      "min": 0.6330487527610592,
+      "max": 1.897542341208485,
+      "thr": 0.6325878,
+      "margin": 0.0004609527610591746
+    },
+    "Kl+Pi0": {
+      "min": 0.6336487522770146,
+      "max": 1.8981624329962379,
+      "thr": 0.6325878,
+      "margin": 0.0010609522770145263
+    }
+  }
+}

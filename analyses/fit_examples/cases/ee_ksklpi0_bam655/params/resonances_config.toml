@@ -1,0 +1,82 @@
+# 由 agent.likelihood.build.case 自动生成（可手改：改完重跑
+# `case.py build <case> --only params --force` 会用 case.toml 覆盖回来）。
+#
+# 每个族一份 [resonances.<族>]：
+#   default  该族所有道默认乘哪几个传播子（顺序无关，乘法可交换）
+#   channels 逐道覆盖（未列出的道走 default）
+#   propagators.<id>.s  逐事例 s 用哪个**子系统**（= 该节点所有末态之和）
+#
+# 传播子参数是**拟合向量的一部分**：fixed = false 就是自由参数，
+# 它的初值同时写在 `free_params.toml` 的 resonances.* 行里（同一份值）。
+
+[resonances.phi_1020]
+spec = "ee_ksklpi0_phi"
+node = "phi"
+default = ["R"]
+
+[resonances.phi_1020.propagators.R]
+propagator_type = "BWR_tf"
+s = "phi"
+static = { l = 1, d = 0.0, m1 = 0.497611, m2 = 0.497611 }
+mass = { value = 1.019, fixed = true, error = 0.05095 }
+width = { value = 0.0042, fixed = true, error = 0.00021 }
+
+[resonances.phi_1680]
+spec = "ee_ksklpi0_phi"
+node = "phi"
+default = ["R"]
+
+[resonances.phi_1680.propagators.R]
+propagator_type = "BWR_tf"
+s = "phi"
+static = { l = 1, d = 0.0, m1 = 0.497611, m2 = 0.497611 }
+mass = { value = 1.68, fixed = false, error = 0.084 }
+width = { value = 0.15, fixed = false, error = 0.0075 }
+
+[resonances.kst_892]
+spec = "ee_ksklpi0_kstar"
+node = "kstar"
+default = ["R"]
+
+[resonances.kst_892.propagators.R]
+propagator_type = "BWR_tf"
+s = "kstar"
+static = { l = 1, d = 0.0, m1 = 0.497611, m2 = 0.1349768 }
+mass = { value = 0.8955, fixed = false, error = 0.044775 }
+width = { value = 0.0473, fixed = false, error = 0.002365 }
+
+# 共用耦合：跟随道 = 领头道（可选 sign/factor；跟随道在 free_params.toml 里没有行）
+[resonances.kst_892.tie]
+u_kskl_k1_23 = "u_kskl_k1_13"
+
+[resonances.k2_1430]
+spec = "ee_ksklpi0_k2star"
+node = "k2star"
+default = ["R"]
+
+[resonances.k2_1430.propagators.R]
+propagator_type = "BWR_tf"
+s = "k2star"
+static = { l = 2, d = 0.0, m1 = 0.497611, m2 = 0.1349768 }
+mass = { value = 1.4324, fixed = false, error = 0.07162 }
+width = { value = 0.109, fixed = false, error = 0.00545 }
+
+# 共用耦合：跟随道 = 领头道（可选 sign/factor；跟随道在 free_params.toml 里没有行）
+[resonances.k2_1430.tie]
+u_kskl_k2_23 = { lead = "u_kskl_k2_13", sign = -1 }
+
+[resonances.kst_1680]
+spec = "ee_ksklpi0_kstar"
+node = "kstar"
+default = ["R"]
+
+[resonances.kst_1680.propagators.R]
+propagator_type = "BWR_tf"
+s = "kstar"
+static = { l = 1, d = 0.0, m1 = 0.497611, m2 = 0.1349768 }
+mass = { value = 1.718, fixed = false, error = 0.0859 }
+width = { value = 0.322, fixed = false, error = 0.0161 }
+
+# 共用耦合：跟随道 = 领头道（可选 sign/factor；跟随道在 free_params.toml 里没有行）
+[resonances.kst_1680.tie]
+u_kskl_k1_23 = "u_kskl_k1_13"

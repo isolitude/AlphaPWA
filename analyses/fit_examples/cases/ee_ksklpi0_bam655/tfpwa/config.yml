@@ -1,0 +1,153 @@
+# Reference tf-pwa@dev configuration for BESIII BAM-00655 (JHEP 01 (2024) 180)
+# e+e- -> Ks Kl pi0 at sqrt(s) = 2.396 GeV
+#
+# Matches AlphaPWA case `analyses/fit_examples/cases/ee_ksklpi0_bam655/`
+# at Blatt-Weisskopf tensor barrier radius R = 1.0 fm (Q0 = 0.197321 GeV,
+# decay_d = 1 / 0.197321 = 5.067884310336964 GeV^-1).
+#
+# Requires GitHub `jiangyi15/tf-pwa@dev` (>= 0.2.3.dev254) for native
+# `add_covariant_term: true` (Chung PRD 48 Eq. 52 f^J_{|m|}(gamma) and
+# PRD 57 Eq. 64 W^n = m_A^n).
+#
+# Propagator convention:
+#   Paper JHEP Eqs. (4.7)-(4.8) use BWR with running-width barrier radius d = 0.0:
+#     BW(s) = 1 / (m0^2 - s - i * m0 * Gamma0 * (m0/sqrt(s)) * (q/q0)^(2l+1))
+#   `constrains.decay.decay_d` sets the angular-vertex barrier radius `HelicityDecay.d`
+#   (= 5.067884310336964 GeV^-1 for R = 1.0 fm). Note that `tf-pwa` ConfigLoader sets
+#   BOTH `dec.d` and `Particle.d` to `decay_d` (and `Particle.init_params()` resets any
+#   YAML `particle.<R>.d` to 3.0), so to reproduce Eqs. (4.7)-(4.8) in Python run:
+#     for p in amp.decay_group.resonances: p.d = 0.0
+#   after `cl.get_amplitude()`.
+#
+# Floating mass/width syntax:
+#   `tf-pwa` checks `"m" in float_cfg` and `"g" in float_cfg`, so use `float: mg`
+#   (and `float: ""` for fixed `phi_1020`). That yields 16 trainable vars:
+#   4 relative complex couplings (8) + 4 tied (mass, width) pairs (8).
+#
+# C-parity antisymmetry (Memo Eq. 16):
+#   - phi_1020 / phi_1680: phi -> [Ks, Kl] (l=1) is automatically C-odd under Ks <-> Kl.
+#   - kst_892 / kst_1680: inner swap kst_*_23 -> [Pi0, Kl] (l=1) gives exact (-1),
+#     so `var_equal` binds g_23 = +g_13 and (m, Gamma) across 13/23.
+#   - k2_1430 (l=2): both vertices are even (-1)^2 = +1 under daughter swap.
+#     `total` defaults to polar (r = _0r, phi = _0i), so exact g_23 = -g_13 is
+#     imposed by `from_trans` linear k=-1.0 on `_total_0r` and `var_equal` on `_total_0i`.
+#     (Matches AlphaPWA `tie = { u_kskl_k2_23 = { lead = "u_kskl_k2_13", sign = -1.0 } }`.)
+#
+# 4-momentum ordering: tf-pwa expects (E, px, py, pz) while AlphaPWA stores (px, py, pz, E).
+
+data:
+  dat_order: [Ks, Kl, Pi0]
+  data: [data.dat]
+  phsp: [phsp.dat]
+  nevt: 2000
+
+decay:
+  Y:
+    - [phi_1020, Pi0, {add_covariant_term: true}]
+    - [phi_1680, Pi0, {add_covariant_term: true}]
+    - [kst_892_13, Kl, {add_covariant_term: true}]
+    - [kst_892_23, Ks, {add_covariant_term: true}]
+    - [k2_1430_13, Kl, {add_covariant_term: true}]
+    - [k2_1430_23, Ks, {add_covariant_term: true}]
+    - [kst_1680_13, Kl, {add_covariant_term: true}]
+    - [kst_1680_23, Ks, {add_covariant_term: true}]
+  phi_1020: [Ks, Kl, {add_covariant_term: true}]
+  phi_1680: [Ks, Kl, {add_covariant_term: true}]
+  kst_892_13: [Ks, Pi0, {add_covariant_term: true}]
+  kst_892_23: [Pi0, Kl, {add_covariant_term: true}]
+  k2_1430_13: [Ks, Pi0, {add_covariant_term: true}]
+  k2_1430_23: [Kl, Pi0, {add_covariant_term: true}]
+  kst_1680_13: [Ks, Pi0, {add_covariant_term: true}]
+  kst_1680_23: [Pi0, Kl, {add_covariant_term: true}]
+
+particle:
+  $top:
+    Y:
+      J: 1
+      P: -1
+      spins: [-1, 1]
+      mass: 2.396
+  $finals:
+    Ks:
+      J: 0
+      P: -1
+      mass: 0.497611
+    Kl:
+      J: 0
+      P: -1
+      mass: 0.497611
+    Pi0:
+      J: 0
+      P: -1
+      mass: 0.1349768
+  phi_1020:
+    J: 1
+    P: -1
+    mass: 1.019
+    width: 0.0042
+    float: ""
+  phi_1680:
+    J: 1
+    P: -1
+    mass: 1.680
+    width: 0.150
+    float: mg
+  kst_892_13:
+    J: 1
+    P: -1
+    mass: 0.8955
+    width: 0.0473
+    float: mg
+  kst_892_23:
+    J: 1
+    P: -1
+    mass: 0.8955
+    width: 0.0473
+    float: mg
+  k2_1430_13:
+    J: 2
+    P: 1
+    mass: 1.4324
+    width: 0.109
+    float: mg
+  k2_1430_23:
+    J: 2
+    P: 1
+    mass: 1.4324
+    width: 0.109
+    float: mg
+  kst_1680_13:
+    J: 1
+    P: -1
+    mass: 1.718
+    width: 0.322
+    float: mg
+  kst_1680_23:
+    J: 1
+    P: -1
+    mass: 1.718
+    width: 0.322
+    float: mg
+
+constrains:
+  decay:
+    fix_chain_idx: 0
+    fix_chain_val: 1.0
+    decay_d: 5.067884310336964
+  var_equal:
+    - [kst_892_13_mass, kst_892_23_mass]
+    - [kst_892_13_width, kst_892_23_width]
+    - [k2_1430_13_mass, k2_1430_23_mass]
+    - [k2_1430_13_width, k2_1430_23_width]
+    - [kst_1680_13_mass, kst_1680_23_mass]
+    - [kst_1680_13_width, kst_1680_23_width]
+    - [Y->kst_892_13.Klkst_892_13->Ks.Pi0_total_0r, Y->kst_892_23.Kskst_892_23->Pi0.Kl_total_0r]
+    - [Y->kst_892_13.Klkst_892_13->Ks.Pi0_total_0i, Y->kst_892_23.Kskst_892_23->Pi0.Kl_total_0i]
+    - [Y->k2_1430_13.Klk2_1430_13->Ks.Pi0_total_0i, Y->k2_1430_23.Ksk2_1430_23->Kl.Pi0_total_0i]
+    - [Y->kst_1680_13.Klkst_1680_13->Ks.Pi0_total_0r, Y->kst_1680_23.Kskst_1680_23->Pi0.Kl_total_0r]
+    - [Y->kst_1680_13.Klkst_1680_13->Ks.Pi0_total_0i, Y->kst_1680_23.Kskst_1680_23->Pi0.Kl_total_0i]
+  from_trans:
+    Y->k2_1430_23.Ksk2_1430_23->Kl.Pi0_total_0r:
+      x: Y->k2_1430_13.Klk2_1430_13->Ks.Pi0_total_0r
+      model: linear
+      k: -1.0

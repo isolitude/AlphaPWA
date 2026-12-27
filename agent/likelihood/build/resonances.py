@@ -27,6 +27,7 @@
 """
 from __future__ import annotations
 
+import math
 import os
 
 try:
@@ -220,6 +221,66 @@ def load_config(case_dir):
     return raw
 
 
+def parse_tie(raw, family="", channels=None):
+    """解析 `[[family]].tie` -> `(tie_map, tie_factors)`。
+
+    兼容三种写法：
+      * `"跟随道" = "领头道"`                         -> 系数 `+1.0`
+      * `"跟随道" = { lead = "领头道", sign = -1.0 }` -> 也接受 `factor` 键
+      * `"跟随道" = ["领头道", -1.0]`                 -> 二元序列
+
+    规则：系数必须有限且非零；若给出 `channels`，两边道名都必须在其中；
+    不许自指，不许链式绑定。
+    """
+    tie = {}
+    factors = {}
+    for k, v in (raw or {}).items():
+        f = str(k)
+        if isinstance(v, str):
+            lead, fac = v, 1.0
+        elif isinstance(v, dict):
+            if "lead" not in v:
+                raise ResonanceError(
+                    "族 %s 的 tie[%r] 是 dict 时必须含 lead 字段（收到 %r）"
+                    % (family, f, v))
+            lead = str(v["lead"])
+            raw_fac = v.get("sign", v.get("factor", 1.0))
+            if isinstance(raw_fac, bool):
+                raise ResonanceError(
+                    "族 %s 的 tie[%r] 系数不能是 bool（收到 %r）"
+                    % (family, f, raw_fac))
+            fac = float(raw_fac)
+        elif isinstance(v, (list, tuple)) and len(v) == 2:
+            lead = str(v[0])
+            if isinstance(v[1], bool):
+                raise ResonanceError(
+                    "族 %s 的 tie[%r] 系数不能是 bool（收到 %r）"
+                    % (family, f, v[1]))
+            fac = float(v[1])
+        else:
+            raise ResonanceError(
+                "族 %s 的 tie[%r] 无法解析：%r（应为领头道名、"
+                "{ lead = \"...\", sign = -1 } 或 [\"...\", -1]）"
+                % (family, f, v))
+        if not math.isfinite(fac) or fac == 0.0:
+            raise ResonanceError(
+                "族 %s 的 tie[%r] 系数必须有限且非零（收到 %r）"
+                % (family, f, fac))
+        tie[f] = lead
+        factors[f] = fac
+    for f, lead in tie.items():
+        if channels is not None and (f not in channels or lead not in channels):
+            raise ResonanceError(
+                "族 %s 的 tie %s -> %s 点到了不存在的道（有 %s）"
+                % (family, f, lead, list(channels)))
+        if f == lead:
+            raise ResonanceError("族 %s 的 tie 把 %s 绑到自己" % (family, f))
+        if lead in tie:
+            raise ResonanceError("族 %s 的 tie 不许链式：%s -> %s -> %s"
+                                 % (family, f, lead, tie[lead]))
+    return tie, factors
+
+
 def family_spec(conf, family):
     """取某族的配置项，并把 `propagators` 规范化成**有序**的 `{id: {...}}`。
 
@@ -276,19 +337,21 @@ def family_spec(conf, family):
                 raise ResonanceError(
                     "族 %s 的道 %s 点到了不存在的传播子 %r（已定义：%s）"
                     % (family, ch, pid, list(props)))
-    tie = {str(k): str(v) for k, v in (ent.get("tie") or {}).items()}
-    for f, lead in tie.items():
-        if lead in tie:
-            raise ResonanceError("族 %s 的 tie 不许链式：%s -> %s -> %s"
-                                 % (family, f, lead, tie[lead]))
+    tie, tie_factors = parse_tie(ent.get("tie"), family=family)
     return {"spec": ent.get("spec"), "default": default, "propagators": props,
-            "channels": per_ch, "tie": tie}
+            "channels": per_ch, "tie": tie, "tie_factors": tie_factors}
 
 
 def family_tie(conf, family):
     """`{跟随道: 领头道}`（共用复耦合）；没配就是空 dict。"""
     ent = (conf.get("resonances") or {}).get(family) or {}
-    return {str(k): str(v) for k, v in (ent.get("tie") or {}).items()}
+    return parse_tie(ent.get("tie"), family=family)[0]
+
+
+def family_tie_factors(conf, family):
+    """`{跟随道: 实系数}`（共用复耦合的相对符号/比例）；没配就是空 dict。"""
+    ent = (conf.get("resonances") or {}).get(family) or {}
+    return parse_tie(ent.get("tie"), family=family)[1]
 
 
 def channels_of(fam_conf, channel_names):

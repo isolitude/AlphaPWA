@@ -155,11 +155,19 @@ def analytic_grad(c, x):
              + onp.einsum("e,ei->i", onp.full(c.n_mc, c.n_data / mean_m), u_m)
              / c.n_mc)
         v_by_fam[fam["name"]] = v
+        # 共用耦合（tie / tie_scale）：先把各道 v[ch_i] 按相对系数累加到领头耦合。
+        expand = (fam["expand"] if fam["expand"] is not None
+                  else tuple(range(len(fam["slots"]))))
+        tscale = (fam["tie_scale"] if fam.get("tie_scale") is not None
+                  else onp.ones(len(v), dtype=onp.float64))
+        v_own = onp.zeros(len(fam["slots"]), dtype=onp.complex128)
+        for ch_i, own_i in enumerate(expand):
+            v_own[own_i] += tscale[ch_i] * v[ch_i]
         for i, (ic, it) in enumerate(fam["slots"]):
             if ic in full_to_pos:
-                g[full_to_pos[ic]] = 2.0 * v[i].real
+                g[full_to_pos[ic]] = 2.0 * v_own[i].real
             if it in full_to_pos:
-                g[full_to_pos[it]] = -2.0 * v[i].imag
+                g[full_to_pos[it]] = -2.0 * v_own[i].imag
 
     # ---- 传播子参数 ----------------------------------------------------
     #
@@ -375,8 +383,12 @@ def check_basis_equivalence(case):
     with open(idx_path, "rb") as fh:
         index = _toml.load(fh)
 
+    seen = set()
     for fam in index.get("family", []):
         spec = fam.get("spec")
+        if spec in seen:
+            continue
+        seen.add(spec)
         cart_file = fam.get("cartesian_file")
         if not cart_file:
             print("  SKIP %-24s 没有 cartesian cache" % spec)
@@ -399,19 +411,43 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0] if __doc__ else "")
     ap.add_argument("--cases-root", default="",
                     help="case 目录的父目录（缺省 PWA_CASES_ROOT）")
-    CASES = _paths.cases_root(ap.parse_args(argv).cases_root)
+    ap.add_argument("--case", action="append", default=[],
+                    help="只跑指定 case（可多次传入；缺省跑默认列表）")
+    args = ap.parse_args(argv)
+    CASES = _paths.cases_root(args.cases_root)
     print("jax %s  x64=%s  devices=%s"
           % (jax.__version__, jax.config.jax_enable_x64, jax.devices()))
-    # 默认设置：n_data = n_mc = N（此时 §5.1 的退化恒等式成立）
-    for case in ("psi_omega_kk", "psi_pipipi0"):
-        check_case(case, "cartesian", 0, 0)
-    # 不重叠切片（§5.1 不成立，归一化项真的在动）
-    check_case("psi_kkpipi", "cartesian", 4000, 3000)
-    check_case("psi_kkpipi", "helicity_cascade", 4000, 3000)
-    check_case("psi_phi4pi", "helicity_cascade", 2000, 2000)
 
-    check_basis_equivalence("psi_kkpipi")
-    check_basis_equivalence("psi_pipipi0")
+    default_cases = (
+        # 默认设置：n_data = n_mc = N（此时 §5.1 的退化恒等式成立）
+        ("psi_omega_kk", "cartesian", 0, 0),
+        ("psi_pipipi0", "cartesian", 0, 0),
+        # 不重叠切片（§5.1 不成立，归一化项真的在动）
+        ("psi_kkpipi", "cartesian", 4000, 3000),
+        ("psi_kkpipi", "helicity_cascade", 4000, 3000),
+        ("psi_phi4pi", "helicity_cascade", 2000, 2000),
+        # BESIII BAM-00655：含 BWR_tf 与带符号 tie 耦合绑定
+        ("ee_ksklpi0_bam655", "cartesian", 0, 0),
+        ("ee_ksklpi0_bam655", "cartesian", 2000, 2000),
+        ("ee_ksklpi0_bam655", "helicity_cascade", 2000, 2000),
+    )
+    default_equiv = ("psi_kkpipi", "psi_pipipi0", "ee_ksklpi0_bam655")
+
+    wanted = set(args.case)
+    run_cases = ([row for row in default_cases if row[0] in wanted]
+                 if wanted else list(default_cases))
+    run_equiv = ([c for c in default_equiv if c in wanted]
+                 if wanted else list(default_equiv))
+    for name in args.case:
+        if all(row[0] != name for row in run_cases):
+            run_cases.append((name, "cartesian", 0, 0))
+        if name not in run_equiv:
+            run_equiv.append(name)
+
+    for case, basis, n_data, n_mc in run_cases:
+        check_case(case, basis, n_data, n_mc)
+    for case in run_equiv:
+        check_basis_equivalence(case)
 
     print("\n%s" % ("=> 全部通过" if not FAIL else "=> 失败：%s" % FAIL))
     return 0 if not FAIL else 1

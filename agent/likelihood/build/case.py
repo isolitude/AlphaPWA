@@ -254,7 +254,8 @@ def stage_tensors(case_dir, case, log, force=False, n_max=None, env=None):
                     if int(arr0.shape[1]) == want_n:
                         log("  %-24s %-17s %-9s 复用（n=%d）"
                             % (name, basis, fe["key"], want_n))
-                        report.append(_report_row(name, basis, fe, old[-1], arr0, None))
+                        report.append(_report_row(
+                        name, basis, fe, os.path.basename(old[-1]), arr0, None))
                         continue
                 cmd = [sys.executable, script, "--momenta", fe["path"],
                        "--out", odir]
@@ -403,6 +404,7 @@ def _make_resonance_config(case_dir, case):
             if p.get("s") is None:
                 p["s"] = p["node"]
 
+        tie_map, tie_factors = family_tie_spec(fam, list(info["channel_order"]))
         out[fam["name"]] = {
             "spec": fam["spec"],
             "node": node,
@@ -410,9 +412,19 @@ def _make_resonance_config(case_dir, case):
             "propagators": props,
             "channels": {k: list(v) for k, v in
                          (fam.get("channel_propagators") or {}).items()},
-            "tie": family_tie(fam, list(info["channel_order"])),
+            "tie": tie_map,
+            "tie_factors": tie_factors,
         }
     return out
+
+
+def family_tie_spec(fam, channels):
+    """`[[family]].tie` -> 校验后的 `(tie_map, tie_factors)`。"""
+    from agent.likelihood.build.resonances import ResonanceError, parse_tie
+    try:
+        return parse_tie(fam.get("tie"), family=fam["name"], channels=channels)
+    except ResonanceError as exc:
+        raise SystemExit(str(exc)) from None
 
 
 def family_tie(fam, channels):
@@ -420,18 +432,9 @@ def family_tie(fam, channels):
 
     共用耦合（tf-pwa 的 `var_equal`）：跟随道的振幅乘**领头道**的复耦合。
     规则：两边都是该 spec 的道名；领头道自己不能是跟随道（不许链式）。
+    带符号/系数写法 `{ lead = "领头道", sign = -1 }` 由 `family_tie_spec` 额外返回系数。
     """
-    tie = {str(k): str(v) for k, v in (fam.get("tie") or {}).items()}
-    for f, lead in tie.items():
-        if f not in channels or lead not in channels:
-            raise SystemExit("族 %s 的 tie %s -> %s 点到了不存在的道（有 %s）"
-                             % (fam["name"], f, lead, channels))
-        if lead in tie:
-            raise SystemExit("族 %s 的 tie 不许链式：%s -> %s -> %s"
-                             % (fam["name"], f, lead, tie[lead]))
-        if f == lead:
-            raise SystemExit("族 %s 的 tie 把 %s 绑到自己" % (fam["name"], f))
-    return tie
+    return family_tie_spec(fam, channels)[0]
 
 
 def _write_resonances(case_dir, conf, log):
@@ -478,10 +481,16 @@ def _write_resonances(case_dir, conf, log):
                                         ", ".join('"%s"' % x for x in ids)))
             L.append("")
         if ent.get("tie"):
-            L.append("# 共用耦合：跟随道 = 领头道（跟随道在 free_params.toml 里没有行）")
+            factors = ent.get("tie_factors") or {}
+            L.append("# 共用耦合：跟随道 = 领头道（可选 sign/factor；跟随道在 free_params.toml 里没有行）")
             L.append("[resonances.%s.tie]" % fam_name)
             for ch, lead in ent["tie"].items():
-                L.append('%s = "%s"' % (_toml_key(ch), lead))
+                fac = float(factors.get(ch, 1.0))
+                if fac == 1.0:
+                    L.append('%s = "%s"' % (_toml_key(ch), lead))
+                else:
+                    L.append('%s = { lead = "%s", sign = %.10g }'
+                             % (_toml_key(ch), lead, fac))
             L.append("")
     os.makedirs(os.path.dirname(rpath), exist_ok=True)
     with open(rpath, "w", encoding="utf-8") as fh:
@@ -959,12 +968,30 @@ def stage_readme(case_dir, case, log):
         with open(fp, "rb") as fh:
             pars = _toml.load(fh).get("data", [])
         n_fixed = sum(1 for p in pars if p.get("fixed"))
+        res_pars = [p for p in pars if str(p.get("path", "")).startswith("resonances.")]
+        res_free = sum(1 for p in res_pars if not p.get("fixed"))
+        res_fixed = len(res_pars) - res_free
+        if not res_pars:
+            res_note = "`params/resonances_config.toml`：未配置传播子参数。"
+        elif res_free == 0:
+            res_note = ("`params/resonances_config.toml`：只写传播子（%d 个传播子参数均冻结）。"
+                        % len(res_pars))
+        else:
+            res_note = ("`params/resonances_config.toml`：传播子配置（%d 项：%d 项自由、%d 项冻结）。"
+                        % (len(res_pars), res_free, res_fixed))
+        c_scale = case["case"].get("coupling_scale", "-")
+        c_init = case["case"].get("coupling_init", "uniform")
+        if c_init == "balanced":
+            init_note = ("初值是 `coupling_scale = %s`、`coupling_init = \"balanced\"` "
+                         "下的**随机相位**，不是拟合结果。" % c_scale)
+        else:
+            init_note = ("初值是 `coupling_scale = %s` 下的**随机相位**，不是拟合结果。"
+                         % c_scale)
         L += ["## 参数表", "",
               "`params/free_params.toml`：%d 项，其中 %d 项冻结。"
               % (len(pars), n_fixed),
-              "初值是 `coupling_scale = %s` 下的**随机相位**，不是拟合结果。"
-              % case["case"].get("coupling_scale", "-"),
-              "", "`params/resonances_config.toml`：只写传播子（质量/宽度先冻结）。",
+              init_note,
+              "", res_note,
               ""]
 
     # ---- 似然测试结果

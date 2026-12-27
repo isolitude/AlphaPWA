@@ -328,21 +328,44 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0] if __doc__ else "")
     ap.add_argument("--cases-root", default="",
                     help="case 目录的父目录（缺省 PWA_CASES_ROOT）")
-    CASES = _paths.cases_root(ap.parse_args(argv).cases_root)
+    ap.add_argument("--case", action="append", default=[],
+                    help="只跑指定 case（可多次传入；缺省跑默认列表）")
+    args = ap.parse_args(argv)
+    CASES = _paths.cases_root(args.cases_root)
     print("jax %s  x64=%s" % (__import__("jax").__version__,
                               __import__("jax").config.jax_enable_x64))
-    for case, basis in (("psi_pipipi0", "cartesian"),
-                        ("psi_kkpipi", "cartesian"),
-                        ("psi_kkpipi", "helicity_cascade"),
-                        ("psi_phi4pi", "helicity_cascade"),
-                        ("psi_omega_kk", "cartesian"),
-                        ("psi_kkpi0", "cartesian")):
-        check_case(case, basis)
+    default_cases = (
+        ("psi_pipipi0", "cartesian"),
+        ("psi_kkpipi", "cartesian"),
+        ("psi_kkpipi", "helicity_cascade"),
+        ("psi_phi4pi", "helicity_cascade"),
+        ("psi_omega_kk", "cartesian"),
+        ("psi_kkpi0", "cartesian"),
+        ("ee_ksklpi0_bam655", "cartesian"),
+        ("ee_ksklpi0_bam655", "helicity_cascade"),
+    )
     # `psi_phif_4k` 配置了 13 条高斯先验中心（真正动到先验）；
-    # `psi_kkpipi` 没有任何中心（先验必须恒为 0）。
-    for case, basis in (("psi_phif_4k", "cartesian"),
-                        ("psi_phif_4k", "helicity_cascade"),
-                        ("psi_kkpipi", "cartesian")):
+    # `psi_kkpipi`、`ee_ksklpi0_bam655` 没有任何中心（先验必须恒为 0）。
+    default_prior = (
+        ("psi_phif_4k", "cartesian"),
+        ("psi_phif_4k", "helicity_cascade"),
+        ("psi_kkpipi", "cartesian"),
+        ("ee_ksklpi0_bam655", "cartesian"),
+    )
+    wanted = set(args.case)
+    run_cases = ([row for row in default_cases if row[0] in wanted]
+                 if wanted else list(default_cases))
+    run_prior = ([row for row in default_prior if row[0] in wanted]
+                 if wanted else list(default_prior))
+    for name in args.case:
+        if all(row[0] != name for row in run_cases):
+            run_cases.append((name, "cartesian"))
+        if all(row[0] != name for row in run_prior):
+            run_prior.append((name, "cartesian"))
+
+    for case, basis in run_cases:
+        check_case(case, basis)
+    for case, basis in run_prior:
         check_prior(case, basis)
 
     print("\n%s" % ("=> 全部通过" if not FAIL else "=> 失败：%s" % FAIL))

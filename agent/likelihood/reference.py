@@ -303,16 +303,19 @@ class Case:
                     "%s 有 %d 个道，但 spec 里 %d 个 [[channel]] —— "
                     "改了 spec 却没重跑 case.py build --only tensors"
                     % (src, arr.shape[0], n_ch))
-            # ---- 共用耦合（`case.toml` 的 `tie = {跟随道 = "领头道"}`）----
-            # tf-pwa 的 `var_equal`：K* 的 `_l`/`_r` 两棵树乘**同一个** g。
+            # ---- 共用耦合（`case.toml` 的 `tie`：字符串或 `{ lead, sign/factor }`）----
+            # tf-pwa 的 `var_equal` / `from_trans`：跟随道乘领头道的复耦合 × sign。
             # 跟随道在参数表里没有行；`expand[i]` = 道 i 用第几个**独立**耦合。
-            tie = {str(k): str(v) for k, v in (fam.get("tie") or {}).items()}
+            from agent.likelihood.build.resonances import ResonanceError, parse_tie
+            try:
+                tie, tie_factors = parse_tie(
+                    fam.get("tie"), family=fam["name"], channels=chans)
+            except ResonanceError as exc:
+                raise SystemExit(str(exc)) from None
             owners = [ch for ch in chans if ch not in tie]
-            for f, lead in tie.items():
-                if f not in chans or lead not in owners:
-                    raise SystemExit("族 %s 的 tie %s -> %s 不合法（道表 %s）"
-                                     % (fam["name"], f, lead, chans))
             expand = tuple(owners.index(tie.get(ch, ch)) for ch in chans)
+            tie_scale = tuple(1.0 if ch not in tie else float(tie_factors[ch])
+                              for ch in chans)
             # 耦合下标：按道名对齐，缺一个就报错（不能靠顺序猜）
             slots = []
             for ch in owners:
@@ -341,8 +344,10 @@ class Case:
             rec = {
                 "name": fam["name"], "channels": chans, "slots": slots,
                 "coup_slice": coup_slice,
-                # 道 -> 独立耦合的下标；None = 没有共用（恒等映射）
+                # 道 -> 独立耦合的下标与相对符号；None = 没有共用 / 全为 +1
                 "expand": None if not tie else expand,
+                "tie_scale": None if (not tie or all(v == 1.0 for v in tie_scale))
+                             else np.asarray(tie_scale, dtype=onp.float64),
                 # 每个独立耦合的**领头道**在张量里的下标（归一化因子取它的）
                 "owner_ch": tuple(chans.index(ch) for ch in owners),
                 "source": src, "tensor": arr, "n_ch": n_ch,
@@ -672,8 +677,10 @@ class Case:
             seg = full[sl]                       # 静态切片，tracing 期就折叠
             g = seg[0::2] + 1j * seg[1::2]       # 每个**独立**耦合一个
             if fam["expand"] is not None:
-                # 共用耦合：按道展开（静态下标，`g[[0,0,1,1,...]]`）
+                # 共用耦合：按道展开（静态下标，`g[[0,0,1,1,...]]`），有相对符号时再乘系数
                 g = g[np.asarray(fam["expand"])]
+                if fam.get("tie_scale") is not None:
+                    g = g * fam["tie_scale"]
             out.append(g)
         return out
 

@@ -1,0 +1,68 @@
+# BESIII BAM-00655 (JHEP 01 (2024) 180): e+e- -> Ks Kl pi0 at sqrt(s) = 2.396 GeV
+# Nominal 5-resonance solution (Memo Table 11 / JHEP Tables 2-3):
+#   phi(1020) pi0       1--   M=1.019,  Gamma=0.0042  (fixed to PDG)
+#   phi(1680) pi0       1--   M=1.680,  Gamma=0.150
+#   K*(892)0 Kbar0+c.c. 1-    M=0.8955, Gamma=0.0473  (C-parity tied 13/23)
+#   K2*(1430)0 Kbar0+cc 2+    M=1.4324, Gamma=0.109   (C-parity signed tie: g_23=-g_13)
+#   K*(1680)0 Kbar0+cc  1-    M=1.718,  Gamma=0.322   (C-parity tied 13/23)
+#
+# Propagator: BWR_tf with d=0.0 reproduces JHEP Eqs. (4.7)-(4.8) identically:
+#   BW(s) = 1 / (m0^2 - s - i * sqrt(s) * Gamma(s))
+#         = 1 / (m0^2 - s - i * m0 * Gamma0 * (m0/sqrt(s)) * (p/p0)^(2l+1))
+
+[case]
+name = "ee_ksklpi0_bam655"
+title = "BESIII BAM-00655 (JHEP 01 (2024) 180): e+e- -> Ks Kl pi0 @ 2.396 GeV"
+n_events = 20000
+seed = 655
+coupling_scale = 0.1
+coupling_init = "balanced"
+
+[[family]]
+name = "phi_1020"
+spec = "ee_ksklpi0_phi"
+resonance = "phi_1020"
+propagator = "BWR_tf"
+mass = 1.019
+width = 0.0042
+propagator_fixed = { mass = true, width = true }
+static = { l = 1, d = 0.0, m1 = 0.497611, m2 = 0.497611 }
+
+[[family]]
+name = "phi_1680"
+spec = "ee_ksklpi0_phi"
+resonance = "phi_1680"
+propagator = "BWR_tf"
+mass = 1.680
+width = 0.150
+static = { l = 1, d = 0.0, m1 = 0.497611, m2 = 0.497611 }
+
+[[family]]
+name = "kst_892"
+spec = "ee_ksklpi0_kstar"
+resonance = "Kstar_892"
+propagator = "BWR_tf"
+mass = 0.8955
+width = 0.0473
+static = { l = 1, d = 0.0, m1 = 0.497611, m2 = 0.1349768 }
+tie = { u_kskl_k1_23 = "u_kskl_k1_13" }
+
+[[family]]
+name = "k2_1430"
+spec = "ee_ksklpi0_k2star"
+resonance = "K2star_1430"
+propagator = "BWR_tf"
+mass = 1.4324
+width = 0.109
+static = { l = 2, d = 0.0, m1 = 0.497611, m2 = 0.1349768 }
+tie = { u_kskl_k2_23 = { lead = "u_kskl_k2_13", sign = -1.0 } }
+
+[[family]]
+name = "kst_1680"
+spec = "ee_ksklpi0_kstar"
+resonance = "Kstar_1680"
+propagator = "BWR_tf"
+mass = 1.718
+width = 0.322
+static = { l = 1, d = 0.0, m1 = 0.497611, m2 = 0.1349768 }
+tie = { u_kskl_k1_23 = "u_kskl_k1_13" }

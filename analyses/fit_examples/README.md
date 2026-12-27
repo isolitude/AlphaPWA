@@ -1,8 +1,8 @@
 # AlphaPWA Likelihood Fit Examples
 
-本目录提供 6 个端到端单衰变道分波分析拟合示例（case），覆盖不同的衰变拓扑、传播子线形、电荷共轭 / 置换结构以及多设备 JAX 并行评估与拟合。
+本目录提供 7 个端到端单衰变道分波分析拟合示例（case），覆盖不同的衰变拓扑、传播子线形、电荷共轭 / 置换结构以及多设备 JAX 并行评估与拟合。
 
-## 包含的 6 个物理 Case
+## 包含的 7 个物理 Case
 
 | Case | 过程 | 共振 / 线形特点 | 末态四动量键 |
 |---|---|---|---|
@@ -12,6 +12,7 @@
 | `psi_omega_kk` | $\psi(2S) \to \omega f_2 \to (\pi^+\pi^-\pi^0)(K^+K^-)$ | $\omega$ 三体节点 + 占位张量树 | `Kp, Km, Pi0, Pip, Pim` |
 | `psi_phi4pi` | $\psi(2S) \to \phi f_J \to (K^+K^-)(4\pi)$ | 六粒子子分支（$\sigma\sigma, \rho\rho, f_2\sigma$） | `Kp, Km, Pip, Pim, Pip2, Pim2` |
 | `psi_phif_4k` | $\psi(2S) \to \phi f_J \to (K^+K^-)(K^+K^-)$ | 7 族耦合模型、`flatte980` / `flatte1270` / 双传播子与罚项 | `Kp, Km, Pip, Pim` |
+| `ee_ksklpi0_bam655` | $e^+e^- \to \phi\pi^0 + \phi'\pi^0 + (K^*/K_2^*/K^{*\prime})\bar{K}^0$ | BESIII BAM-00655、`BWR_tf` 跑动宽度 + $C$ 宇称带符号 `tie` | `Ks, Kl, Pi0` |
 
 > 说明：为保持仓库精简，各 case 仅随仓库附带元数据与参考结构（`case.toml`、`specs/*.toml`、`params/*.toml`、`data/*.meta.json`、`baselines/*.json`、`tensors/index.toml`、`tensors/report.json`、`likelihood.py`、`notes/`）。运行拟合前需先准备或生成四动量数据 `data/momenta.npz` 并构建张量缓存 `tensors/*.npz`。
 

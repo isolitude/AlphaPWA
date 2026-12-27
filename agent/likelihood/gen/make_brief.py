@@ -49,7 +49,8 @@ except ModuleNotFoundError:                                # python < 3.11
     import tomli as _toml
 
 from agent.likelihood.build.resonances import (  # noqa: E402
-    channels_of, family_spec, family_tie, load_config, node_leaves, spec_trees)
+    channels_of, family_spec, family_tie, family_tie_factors,
+    load_config, node_leaves, spec_trees)
 
 
 # ------------------------------------------------------------------ 小工具
@@ -238,6 +239,7 @@ def build_brief(case_dir):
     for fam, spec, chans, ent, base, base_c in fam_rows:
         fname = fam["name"]
         tie = family_tie(conf, fname)
+        tie_fac = family_tie_factors(conf, fname)
         any_tie = any_tie or bool(tie)
         w("### 族 `%s`（spec `%s`，%d 条道%s）"
           % (fname, _spec_stem(spec), len(chans),
@@ -247,19 +249,30 @@ def build_brief(case_dir):
         w("|---|---|---|")
         for i, ch in enumerate(chans):
             if ch in tie:
-                w("| %d | `%s` | **共用** 道 `%s` 的耦合（本道在参数表里没有行） |"
-                  % (i, ch, tie[ch]))
+                fac = float(tie_fac.get(ch, 1.0))
+                if fac == 1.0:
+                    w("| %d | `%s` | **共用** 道 `%s` 的耦合（本道在参数表里没有行） |"
+                      % (i, ch, tie[ch]))
+                else:
+                    w("| %d | `%s` | **共用** 道 `%s` 的耦合 × (%.6g)（本道在参数表里没有行） |"
+                      % (i, ch, tie[ch], fac))
             else:
                 w("| %d | `%s` | `couplings.%s.%s.const` / `.theta` |"
                   % (i, ch, fname, ch))
         w("")
         if tie:
-            w("⚠️ **共用耦合**（tf-pwa 的 `var_equal`）：上表标「共用」的道乘的是领头道的")
-            w("**同一个**复耦合 `g`，不是各自一个。这一族的振幅是")
+            w("⚠️ **共用耦合**（tf-pwa 的 `var_equal` / `from_trans`）：上表标「共用」的道乘的是领头道的")
+            w("**同一个**复耦合 `g`（可带相对符号/实系数），不是各自一个。这一族的振幅是")
             w("")
             w("```")
             for f, lead in tie.items():
-                w("g[%s] · (V[%s] + V[%s])" % (lead, lead, f))
+                fac = float(tie_fac.get(f, 1.0))
+                if fac == 1.0:
+                    w("g[%s] · (V[%s] + V[%s])" % (lead, lead, f))
+                elif fac == -1.0:
+                    w("g[%s] · (V[%s] - V[%s])" % (lead, lead, f))
+                else:
+                    w("g[%s] · (V[%s] + (%.6g) · V[%s])" % (lead, lead, fac, f))
             w("```")
             w("")
             w("其中每个 `V` 有**自己的**传播子与 s（见 §4）。归一化因子见 §6。")

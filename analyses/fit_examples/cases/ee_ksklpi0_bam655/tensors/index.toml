@@ -1,0 +1,155 @@
+# 由 agent.likelihood.build.case 生成：实测事实（形状/文件名/dtype）。不要手改。
+# 人手写的输入在 case.toml。
+
+# 一个 case 可以有多份 cache：data / mc / truth 用不同四动量文件时，
+# 每份文件一套张量。`[[family]]` 里记的是**主 source**（含 data 的那份）
+# 的文件名（向后兼容）；完整的映射见文件末尾的 [[cache]]。
+
+[case]
+name = "ee_ksklpi0_bam655"
+p4_mode = "split"
+
+[[family]]
+name = "phi_1020"
+spec = "ee_ksklpi0_phi"
+cartesian_file = "ee_ksklpi0_phi_kk.npy"
+cartesian_shape = [1, 20000, 3]
+cartesian_dtype = "float64"
+cartesian_max = 17.48438632
+helicity_cascade_file = "ee_ksklpi0_phi_hel.npy"
+helicity_cascade_shape = [1, 20000, 3]
+helicity_cascade_dtype = "complex128"
+helicity_cascade_max = 3.087725709
+calibration_cart_to_casc = [[0, 5.65685424949]]
+calibration_max_rel = 1.511247e-13
+
+[[family]]
+name = "phi_1680"
+spec = "ee_ksklpi0_phi"
+cartesian_file = "ee_ksklpi0_phi_kk.npy"
+cartesian_shape = [1, 20000, 3]
+cartesian_dtype = "float64"
+cartesian_max = 17.48438632
+helicity_cascade_file = "ee_ksklpi0_phi_hel.npy"
+helicity_cascade_shape = [1, 20000, 3]
+helicity_cascade_dtype = "complex128"
+helicity_cascade_max = 3.087725709
+calibration_cart_to_casc = [[0, 5.65685424949]]
+calibration_max_rel = 1.511247e-13
+
+[[family]]
+name = "kst_892"
+spec = "ee_ksklpi0_kstar"
+cartesian_file = "ee_ksklpi0_kstar_kk.npy"
+cartesian_shape = [2, 20000, 3]
+cartesian_dtype = "float64"
+cartesian_max = 17.48094968
+helicity_cascade_file = "ee_ksklpi0_kstar_hel.npy"
+helicity_cascade_shape = [2, 20000, 3]
+helicity_cascade_dtype = "complex128"
+helicity_cascade_max = 3.084194289
+calibration_cart_to_casc = [[0, 5.65685424949], [0, 5.65685424949]]
+calibration_max_rel = 4.424924e-14
+
+[[family]]
+name = "k2_1430"
+spec = "ee_ksklpi0_k2star"
+cartesian_file = "ee_ksklpi0_k2star_kk.npy"
+cartesian_shape = [2, 20000, 3]
+cartesian_dtype = "float64"
+cartesian_max = 207.0776403
+helicity_cascade_file = "ee_ksklpi0_k2star_hel.npy"
+helicity_cascade_shape = [2, 20000, 3]
+helicity_cascade_dtype = "complex128"
+helicity_cascade_max = 15.85107987
+calibration_cart_to_casc = [[0, 13.0639452948], [0, 13.0639452948]]
+calibration_max_rel = 1.166637e-14
+
+[[family]]
+name = "kst_1680"
+spec = "ee_ksklpi0_kstar"
+cartesian_file = "ee_ksklpi0_kstar_kk.npy"
+cartesian_shape = [2, 20000, 3]
+cartesian_dtype = "float64"
+cartesian_max = 17.48094968
+helicity_cascade_file = "ee_ksklpi0_kstar_hel.npy"
+helicity_cascade_shape = [2, 20000, 3]
+helicity_cascade_dtype = "complex128"
+helicity_cascade_max = 3.084194289
+calibration_cart_to_casc = [[0, 5.65685424949], [0, 5.65685424949]]
+calibration_max_rel = 4.424924e-14
+
+[[source]]
+role = "data"
+file = "data/momenta.npz"
+n = 20000
+
+[[source]]
+role = "mc"
+file = "data/momenta.npz"
+n = 20000
+
+[[source]]
+role = "truth"
+file = "data/momenta.npz"
+n = 20000
+
+[[cache]]
+spec = "ee_ksklpi0_phi"
+basis = "cartesian"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "ee_ksklpi0_phi/cartesian/ee_ksklpi0_phi_kk.npy"
+n = 20000
+shape = [1, 20000, 3]
+dtype = "float64"
+
+[[cache]]
+spec = "ee_ksklpi0_phi"
+basis = "helicity_cascade"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "ee_ksklpi0_phi/helicity_cascade/ee_ksklpi0_phi_hel.npy"
+n = 20000
+shape = [1, 20000, 3]
+dtype = "complex128"
+
+[[cache]]
+spec = "ee_ksklpi0_kstar"
+basis = "cartesian"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "ee_ksklpi0_kstar/cartesian/ee_ksklpi0_kstar_kk.npy"
+n = 20000
+shape = [2, 20000, 3]
+dtype = "float64"
+
+[[cache]]
+spec = "ee_ksklpi0_kstar"
+basis = "helicity_cascade"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "ee_ksklpi0_kstar/helicity_cascade/ee_ksklpi0_kstar_hel.npy"
+n = 20000
+shape = [2, 20000, 3]
+dtype = "complex128"
+
+[[cache]]
+spec = "ee_ksklpi0_k2star"
+basis = "cartesian"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "ee_ksklpi0_k2star/cartesian/ee_ksklpi0_k2star_kk.npy"
+n = 20000
+shape = [2, 20000, 3]
+dtype = "float64"
+
+[[cache]]
+spec = "ee_ksklpi0_k2star"
+basis = "helicity_cascade"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "ee_ksklpi0_k2star/helicity_cascade/ee_ksklpi0_k2star_hel.npy"
+n = 20000
+shape = [2, 20000, 3]
+dtype = "complex128"

@@ -1,0 +1,45 @@
+# BESIII BAM-00655 (JHEP 01 (2024) 180): e+e- -> K*(1-) Kbar0 + c.c. -> (K pi0) K
+# Benchmark energy sqrt(s) = 2.396 GeV
+
+[chain]
+name = "ee_ksklpi0_kstar"
+top = "Y"
+chain_name = "ee_ksklpi0_kstar"
+psi_mass = 2.396
+psi_from = "event"
+l_max = 2
+check_channels = true
+
+[input]
+keys = ["Ks", "Kl", "Pi0"]
+layout = "x,y,z,E"
+
+[particles]
+Y     = { J = 1, parity = -1, mass = 2.396, daughters = ["kstar", "Kl"] }
+kstar = { J = 1, parity = -1, mass = 0.8955, width = 0.0473, l = 1, daughters = ["Ks", "Pi0"] }
+Ks    = { J = 0, parity = -1, mass = 0.497611 }
+Kl    = { J = 0, parity = -1, mass = 0.497611 }
+Pi0   = { J = 0, parity = -1, mass = 0.1349768 }
+
+[[channel]]
+name = "u_kskl_k1_13"
+l = 1
+s = 1
+ls = { Y = [[1, 1]], kstar = [[1, 0]] }
+tree = { Y = ["kstar", "Kl"], kstar = ["Ks", "Pi0"] }
+
+[[channel]]
+name = "u_kskl_k1_23"
+l = 1
+s = 1
+ls = { Y = [[1, 1]], kstar = [[1, 0]] }
+tree = { Y = ["kstar", "Ks"], kstar = ["Pi0", "Kl"] }
+
+[[basis]]
+name = "cartesian"
+kernel = "covariant"
+
+[[basis]]
+name = "helicity_cascade"
+kernel = "helicity_cascade"
+wn = true
