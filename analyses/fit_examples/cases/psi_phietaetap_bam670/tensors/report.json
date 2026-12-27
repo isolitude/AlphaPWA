@@ -1,0 +1,202 @@
+[
+  {
+    "spec": "psi_phietaetap_v_etap",
+    "basis": "cartesian",
+    "key": "default",
+    "roles": [
+      "data",
+      "mc",
+      "truth"
+    ],
+    "file": "psi_phietaetap_v_etap_kk.npy",
+    "shape": [
+      1,
+      20000,
+      3
+    ],
+    "dtype": "float64",
+    "seconds": 2.36,
+    "finite": true,
+    "max": 177.70671160615902
+  },
+  {
+    "spec": "psi_phietaetap_v_etap",
+    "basis": "helicity_cascade",
+    "key": "default",
+    "roles": [
+      "data",
+      "mc",
+      "truth"
+    ],
+    "file": "psi_phietaetap_v_etap_hel.npy",
+    "shape": [
+      1,
+      20000,
+      3
+    ],
+    "dtype": "complex128",
+    "seconds": 3.5,
+    "finite": true,
+    "max": 10.875773803341643
+  },
+  {
+    "spec": "psi_phietaetap_h1_etap",
+    "basis": "cartesian",
+    "key": "default",
+    "roles": [
+      "data",
+      "mc",
+      "truth"
+    ],
+    "file": "psi_phietaetap_h1_etap_kk.npy",
+    "shape": [
+      4,
+      20000,
+      3
+    ],
+    "dtype": "float64",
+    "seconds": 3.21,
+    "finite": true,
+    "max": 203.50371394488764
+  },
+  {
+    "spec": "psi_phietaetap_h1_etap",
+    "basis": "helicity_cascade",
+    "key": "default",
+    "roles": [
+      "data",
+      "mc",
+      "truth"
+    ],
+    "file": "psi_phietaetap_h1_etap_hel.npy",
+    "shape": [
+      4,
+      20000,
+      3
+    ],
+    "dtype": "complex128",
+    "seconds": 4.98,
+    "finite": true,
+    "max": 9.539236591166592
+  },
+  {
+    "spec": "psi_phietaetap_v_eta",
+    "basis": "cartesian",
+    "key": "default",
+    "roles": [
+      "data",
+      "mc",
+      "truth"
+    ],
+    "file": "psi_phietaetap_v_eta_kk.npy",
+    "shape": [
+      1,
+      20000,
+      3
+    ],
+    "dtype": "float64",
+    "seconds": 2.33,
+    "finite": true,
+    "max": 204.49080058569214
+  },
+  {
+    "spec": "psi_phietaetap_v_eta",
+    "basis": "helicity_cascade",
+    "key": "default",
+    "roles": [
+      "data",
+      "mc",
+      "truth"
+    ],
+    "file": "psi_phietaetap_v_eta_hel.npy",
+    "shape": [
+      1,
+      20000,
+      3
+    ],
+    "dtype": "complex128",
+    "seconds": 3.64,
+    "finite": true,
+    "max": 12.300540774989374
+  },
+  {
+    "spec": "psi_phietaetap_h1_eta",
+    "basis": "cartesian",
+    "key": "default",
+    "roles": [
+      "data",
+      "mc",
+      "truth"
+    ],
+    "file": "psi_phietaetap_h1_eta_kk.npy",
+    "shape": [
+      4,
+      20000,
+      3
+    ],
+    "dtype": "float64",
+    "seconds": 3.24,
+    "finite": true,
+    "max": 209.25459597547345
+  },
+  {
+    "spec": "psi_phietaetap_h1_eta",
+    "basis": "helicity_cascade",
+    "key": "default",
+    "roles": [
+      "data",
+      "mc",
+      "truth"
+    ],
+    "file": "psi_phietaetap_h1_eta_hel.npy",
+    "shape": [
+      4,
+      20000,
+      3
+    ],
+    "dtype": "complex128",
+    "seconds": 4.88,
+    "finite": true,
+    "max": 8.925445358022314
+  },
+  {
+    "spec": "psi_phietaetap_phif0",
+    "basis": "cartesian",
+    "key": "default",
+    "roles": [
+      "data",
+      "mc",
+      "truth"
+    ],
+    "file": "psi_phietaetap_phif0_kk.npy",
+    "shape": [
+      2,
+      20000,
+      3
+    ],
+    "dtype": "float64",
+    "seconds": 2.33,
+    "finite": true,
+    "max": 30.700368035741704
+  },
+  {
+    "spec": "psi_phietaetap_phif0",
+    "basis": "helicity_cascade",
+    "key": "default",
+    "roles": [
+      "data",
+      "mc",
+      "truth"
+    ],
+    "file": "psi_phietaetap_phif0_hel.npy",
+    "shape": [
+      2,
+      20000,
+      3
+    ],
+    "dtype": "complex128",
+    "seconds": 3.67,
+    "finite": true,
+    "max": 4.621109452516814
+  }
+]

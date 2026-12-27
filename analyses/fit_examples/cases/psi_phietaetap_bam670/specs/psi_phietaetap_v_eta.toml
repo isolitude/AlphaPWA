@@ -1,0 +1,40 @@
+# BESIII BAM-00670 (PRL 134, 191901 (2025)):
+# psi(3686) -> V(1--) eta, V -> phi eta', phi -> K+ K-
+
+[chain]
+name = "psi_phietaetap_v_eta"
+top = "psi"
+chain_name = "psi_phietaetap_v_eta"
+psi_mass = 3.68610
+psi_from = "event"
+l_max = 2
+check_channels = true
+
+[input]
+keys = ["Kp", "Km", "Eta", "Etap"]
+layout = "x,y,z,E"
+
+[particles]
+psi  = { J = 1, parity = -1, mass = 3.68610, daughters = ["rv", "Eta"] }
+rv   = { J = 1, parity = -1, mass = 2.162, width = 0.100, daughters = ["phi", "Etap"] }
+phi  = { J = 1, parity = -1, mass = 1.019461, width = 0.004249, l = 1, daughters = ["Kp", "Km"] }
+Kp   = { J = 0, parity = -1, mass = 0.493677 }
+Km   = { J = 0, parity = -1, mass = 0.493677 }
+Eta  = { J = 0, parity = -1, mass = 0.547862 }
+Etap = { J = 0, parity = -1, mass = 0.95778 }
+
+[[channel]]
+name = "u_pee_v_eta"
+l = 1
+s = 1
+ls = { psi = [[1, 1]], rv = [[1, 1]], phi = [[1, 0]] }
+tree = { psi = ["rv", "Eta"], rv = ["phi", "Etap"], phi = ["Kp", "Km"] }
+
+[[basis]]
+name = "cartesian"
+kernel = "covariant"
+
+[[basis]]
+name = "helicity_cascade"
+kernel = "helicity_cascade"
+wn = true

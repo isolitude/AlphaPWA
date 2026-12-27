@@ -22,7 +22,9 @@ import numpy as np
 CASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO_ROOT = os.path.abspath(os.path.join(CASE_DIR, "..", "..", "..", ".."))
 ALPHA_PY = os.path.join(REPO_ROOT, ".venv", "bin", "python")
-TFPWA_PY = "/tmp/venv_tfpwa/bin/python"
+TFPWA_PY = os.environ.get(
+    "TFPWA_PYTHON", os.path.join(REPO_ROOT, ".venv_tfpwa", "bin", "python")
+)
 DECAY_D = 1.0 / 0.197321                  # 5.067884310336964 GeV^-1
 M_Y = 2.396
 M_KS, M_KL, M_PI0 = 0.497611, 0.497611, 0.1349768

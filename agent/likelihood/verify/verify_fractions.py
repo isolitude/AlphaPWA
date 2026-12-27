@@ -343,14 +343,17 @@ def main(argv=None):
         ("psi_kkpi0", "cartesian"),
         ("ee_ksklpi0_bam655", "cartesian"),
         ("ee_ksklpi0_bam655", "helicity_cascade"),
+        ("psi_phietaetap_bam670", "cartesian"),
+        ("psi_phietaetap_bam670", "helicity_cascade"),
     )
     # `psi_phif_4k` 配置了 13 条高斯先验中心（真正动到先验）；
-    # `psi_kkpipi`、`ee_ksklpi0_bam655` 没有任何中心（先验必须恒为 0）。
+    # `psi_kkpipi`、`ee_ksklpi0_bam655`、`psi_phietaetap_bam670` 没有任何中心（先验必须恒为 0）。
     default_prior = (
         ("psi_phif_4k", "cartesian"),
         ("psi_phif_4k", "helicity_cascade"),
         ("psi_kkpipi", "cartesian"),
         ("ee_ksklpi0_bam655", "cartesian"),
+        ("psi_phietaetap_bam670", "cartesian"),
     )
     wanted = set(args.case)
     run_cases = ([row for row in default_cases if row[0] in wanted]

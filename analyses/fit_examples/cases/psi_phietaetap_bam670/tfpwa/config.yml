@@ -1,0 +1,233 @@
+# Reference tf-pwa@dev configuration for BESIII BAM-00670 (PRL 134, 191901 (2025))
+# Matched to AlphaPWA tensor kernel barrier radius R = 1.0 fm:
+#   Q0 = 0.197321 GeV/c
+#   decay_d = 1.0 / 0.197321 = 5.067884310336964 GeV^-1
+# (For the paper's nominal barrier radius Q0 = sqrt(0.22/3) GeV/c, R ~= 0.7287 fm,
+#  see `config_paper_r073.yml` and `check_paper_formula_r073.py`.)
+#
+# Nominal 6-component solution (PRL Table I & Supplemental Table III):
+#   0) phi(2170) eta'  : 1-- -> phi eta,  M=2.162, G=0.100, BWR(l=1, d=0)
+#   1) X(2300) eta'    : 1+- -> phi eta,  M=2.316, G=0.089, BWR(l=0, d=0), 4 waves (SS/SD/DS/DD)
+#   2) phi(2170) eta   : 1-- -> phi eta', M=2.162, G=0.100, BWR(l=1, d=0)
+#   3) h1(1900) eta    : 1+- -> phi eta', M=1.911, G=0.149, BW (sub-threshold), 4 waves (SS/SD/DS/DD)
+#   4) X(2300) eta     : 1+- -> phi eta', M=2.316, G=0.089, BWR(l=0, d=0), 4 waves (SS/SD/DS/DD)
+#   5) PHSP (f0_NR)    : 0++ -> eta eta', model=one, 2 waves (S/D)
+#   + narrow phi(1020) -> K+ K- (M=1.019461, G=0.004249, BW fixed)
+#
+# Propagator & float conventions:
+#   - `constrains.decay.decay_d` sets BOTH `HelicityDecay.d` and `Particle.d`
+#     (= 5.067884310336964 GeV^-1), and `Particle.init_params()` resets any YAML
+#     `particle.<R>.d` to 3.0. In Python after `cl.get_amplitude()`, run
+#     `for p in amp.decay_group.resonances: p.d = 0.0` to match paper Memo
+#     Eqs. (11)-(12) (running width without centrifugal damping factor).
+#   - `float: mg` unlocks (mass, width) on the 5 resonant families (tied across the 4 LS
+#     chains of each 1+- resonance via `var_equal`), giving 16*2 - 2 + 5*2 = 40 trainable vars.
+
+data:
+  dat_order: [Kp, Km, Eta, Etap]
+  data: [data.dat]
+  phsp: [phsp.dat]
+  nevt: 2000
+
+decay:
+  psi:
+    - [phi2170_etap, Etap, {add_covariant_term: true}]
+    - [x2300_etap_SS, Etap, {add_covariant_term: true, l_list: [0]}]
+    - [x2300_etap_SD, Etap, {add_covariant_term: true, l_list: [0]}]
+    - [x2300_etap_DS, Etap, {add_covariant_term: true, l_list: [2]}]
+    - [x2300_etap_DD, Etap, {add_covariant_term: true, l_list: [2]}]
+    - [phi2170_eta, Eta, {add_covariant_term: true}]
+    - [h1_1900_eta_SS, Eta, {add_covariant_term: true, l_list: [0]}]
+    - [h1_1900_eta_SD, Eta, {add_covariant_term: true, l_list: [0]}]
+    - [h1_1900_eta_DS, Eta, {add_covariant_term: true, l_list: [2]}]
+    - [h1_1900_eta_DD, Eta, {add_covariant_term: true, l_list: [2]}]
+    - [x2300_eta_SS, Eta, {add_covariant_term: true, l_list: [0]}]
+    - [x2300_eta_SD, Eta, {add_covariant_term: true, l_list: [0]}]
+    - [x2300_eta_DS, Eta, {add_covariant_term: true, l_list: [2]}]
+    - [x2300_eta_DD, Eta, {add_covariant_term: true, l_list: [2]}]
+    - [phi, f0_nr_S, {add_covariant_term: true, l_list: [0]}]
+    - [phi, f0_nr_D, {add_covariant_term: true, l_list: [2]}]
+  phi2170_etap: [phi, Eta, {add_covariant_term: true}]
+  x2300_etap_SS: [phi, Eta, {add_covariant_term: true, l_list: [0]}]
+  x2300_etap_SD: [phi, Eta, {add_covariant_term: true, l_list: [2]}]
+  x2300_etap_DS: [phi, Eta, {add_covariant_term: true, l_list: [0]}]
+  x2300_etap_DD: [phi, Eta, {add_covariant_term: true, l_list: [2]}]
+  phi2170_eta: [phi, Etap, {add_covariant_term: true}]
+  h1_1900_eta_SS: [phi, Etap, {add_covariant_term: true, l_list: [0]}]
+  h1_1900_eta_SD: [phi, Etap, {add_covariant_term: true, l_list: [2]}]
+  h1_1900_eta_DS: [phi, Etap, {add_covariant_term: true, l_list: [0]}]
+  h1_1900_eta_DD: [phi, Etap, {add_covariant_term: true, l_list: [2]}]
+  x2300_eta_SS: [phi, Etap, {add_covariant_term: true, l_list: [0]}]
+  x2300_eta_SD: [phi, Etap, {add_covariant_term: true, l_list: [2]}]
+  x2300_eta_DS: [phi, Etap, {add_covariant_term: true, l_list: [0]}]
+  x2300_eta_DD: [phi, Etap, {add_covariant_term: true, l_list: [2]}]
+  phi: [Kp, Km, {add_covariant_term: true}]
+  f0_nr_S: [Eta, Etap, {add_covariant_term: true}]
+  f0_nr_D: [Eta, Etap, {add_covariant_term: true}]
+
+particle:
+  $top:
+    psi:
+      J: 1
+      P: -1
+      spins: [-1, 1]
+      mass: 3.68610
+  $finals:
+    Kp:
+      J: 0
+      P: -1
+      mass: 0.493677
+    Km:
+      J: 0
+      P: -1
+      mass: 0.493677
+    Eta:
+      J: 0
+      P: -1
+      mass: 0.547862
+    Etap:
+      J: 0
+      P: -1
+      mass: 0.95778
+  phi:
+    J: 1
+    P: -1
+    mass: 1.019461
+    width: 0.004249
+    model: BW
+    float: ""
+  phi2170_etap:
+    J: 1
+    P: -1
+    mass: 2.162
+    width: 0.100
+    model: BWR
+    bw_l: 1
+    float: mg
+  x2300_etap_SS:
+    J: 1
+    P: 1
+    mass: 2.316
+    width: 0.089
+    model: BWR
+    bw_l: 0
+    float: mg
+  x2300_etap_SD:
+    J: 1
+    P: 1
+    mass: 2.316
+    width: 0.089
+    model: BWR
+    bw_l: 0
+    float: mg
+  x2300_etap_DS:
+    J: 1
+    P: 1
+    mass: 2.316
+    width: 0.089
+    model: BWR
+    bw_l: 0
+    float: mg
+  x2300_etap_DD:
+    J: 1
+    P: 1
+    mass: 2.316
+    width: 0.089
+    model: BWR
+    bw_l: 0
+    float: mg
+  phi2170_eta:
+    J: 1
+    P: -1
+    mass: 2.162
+    width: 0.100
+    model: BWR
+    bw_l: 1
+    float: mg
+  h1_1900_eta_SS:
+    J: 1
+    P: 1
+    mass: 1.911
+    width: 0.149
+    model: BW
+    float: mg
+  h1_1900_eta_SD:
+    J: 1
+    P: 1
+    mass: 1.911
+    width: 0.149
+    model: BW
+    float: mg
+  h1_1900_eta_DS:
+    J: 1
+    P: 1
+    mass: 1.911
+    width: 0.149
+    model: BW
+    float: mg
+  h1_1900_eta_DD:
+    J: 1
+    P: 1
+    mass: 1.911
+    width: 0.149
+    model: BW
+    float: mg
+  x2300_eta_SS:
+    J: 1
+    P: 1
+    mass: 2.316
+    width: 0.089
+    model: BWR
+    bw_l: 0
+    float: mg
+  x2300_eta_SD:
+    J: 1
+    P: 1
+    mass: 2.316
+    width: 0.089
+    model: BWR
+    bw_l: 0
+    float: mg
+  x2300_eta_DS:
+    J: 1
+    P: 1
+    mass: 2.316
+    width: 0.089
+    model: BWR
+    bw_l: 0
+    float: mg
+  x2300_eta_DD:
+    J: 1
+    P: 1
+    mass: 2.316
+    width: 0.089
+    model: BWR
+    bw_l: 0
+    float: mg
+  f0_nr_S:
+    J: 0
+    P: 1
+    mass: 2.0
+    width: 1.0
+    model: one
+    float: ""
+  f0_nr_D:
+    J: 0
+    P: 1
+    mass: 2.0
+    width: 1.0
+    model: one
+    float: ""
+
+constrains:
+  decay:
+    fix_chain_idx: 0
+    fix_chain_val: 1.0
+    decay_d: 5.067884310336964
+  var_equal:
+    - [x2300_etap_SS_mass, x2300_etap_SD_mass, x2300_etap_DS_mass, x2300_etap_DD_mass]
+    - [x2300_etap_SS_width, x2300_etap_SD_width, x2300_etap_DS_width, x2300_etap_DD_width]
+    - [h1_1900_eta_SS_mass, h1_1900_eta_SD_mass, h1_1900_eta_DS_mass, h1_1900_eta_DD_mass]
+    - [h1_1900_eta_SS_width, h1_1900_eta_SD_width, h1_1900_eta_DS_width, h1_1900_eta_DD_width]
+    - [x2300_eta_SS_mass, x2300_eta_SD_mass, x2300_eta_DS_mass, x2300_eta_DD_mass]
+    - [x2300_eta_SS_width, x2300_eta_SD_width, x2300_eta_DS_width, x2300_eta_DD_width]

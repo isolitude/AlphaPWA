@@ -1,0 +1,118 @@
+# 由 agent.likelihood.build.case 自动生成（可手改：改完重跑
+# `case.py build <case> --only params --force` 会用 case.toml 覆盖回来）。
+#
+# 每个族一份 [resonances.<族>]：
+#   default  该族所有道默认乘哪几个传播子（顺序无关，乘法可交换）
+#   channels 逐道覆盖（未列出的道走 default）
+#   propagators.<id>.s  逐事例 s 用哪个**子系统**（= 该节点所有末态之和）
+#
+# 传播子参数是**拟合向量的一部分**：fixed = false 就是自由参数，
+# 它的初值同时写在 `free_params.toml` 的 resonances.* 行里（同一份值）。
+
+[resonances.phi_2170_etap]
+spec = "psi_phietaetap_v_etap"
+node = "rv"
+default = ["R", "phi"]
+
+[resonances.phi_2170_etap.propagators.R]
+propagator_type = "BWR_tf_s2"
+s = "rv"
+s2 = "phi"
+static = { l = 1, d = 0.0, m1_ref = 1.019461, m2 = 0.547862 }
+mass = { value = 2.162, fixed = false, error = 0.1081 }
+width = { value = 0.1, fixed = false, error = 0.005 }
+
+[resonances.phi_2170_etap.propagators.phi]
+propagator_type = "BW"
+s = "phi"
+mass = { value = 1.019461, fixed = true, error = 0.050973 }
+width = { value = 0.004249, fixed = true, error = 0.00021245 }
+
+[resonances.x_2300_etap]
+spec = "psi_phietaetap_h1_etap"
+node = "h1"
+default = ["R", "phi"]
+
+[resonances.x_2300_etap.propagators.R]
+propagator_type = "BWR_tf_s2"
+s = "h1"
+s2 = "phi"
+static = { l = 0, d = 0.0, m1_ref = 1.019461, m2 = 0.547862 }
+mass = { value = 2.316, fixed = false, error = 0.1158 }
+width = { value = 0.089, fixed = false, error = 0.00445 }
+
+[resonances.x_2300_etap.propagators.phi]
+propagator_type = "BW"
+s = "phi"
+mass = { value = 1.019461, fixed = true, error = 0.050973 }
+width = { value = 0.004249, fixed = true, error = 0.00021245 }
+
+[resonances.phi_2170_eta]
+spec = "psi_phietaetap_v_eta"
+node = "rv"
+default = ["R", "phi"]
+
+[resonances.phi_2170_eta.propagators.R]
+propagator_type = "BWR_tf_s2"
+s = "rv"
+s2 = "phi"
+static = { l = 1, d = 0.0, m1_ref = 1.019461, m2 = 0.95778 }
+mass = { value = 2.162, fixed = false, error = 0.1081 }
+width = { value = 0.1, fixed = false, error = 0.005 }
+
+[resonances.phi_2170_eta.propagators.phi]
+propagator_type = "BW"
+s = "phi"
+mass = { value = 1.019461, fixed = true, error = 0.050973 }
+width = { value = 0.004249, fixed = true, error = 0.00021245 }
+
+[resonances.h1_1900_eta]
+spec = "psi_phietaetap_h1_eta"
+node = "h1"
+default = ["R", "phi"]
+
+[resonances.h1_1900_eta.propagators.R]
+propagator_type = "BW"
+s = "h1"
+mass = { value = 1.911, fixed = false, error = 0.09555 }
+width = { value = 0.149, fixed = false, error = 0.00745 }
+
+[resonances.h1_1900_eta.propagators.phi]
+propagator_type = "BW"
+s = "phi"
+mass = { value = 1.019461, fixed = true, error = 0.050973 }
+width = { value = 0.004249, fixed = true, error = 0.00021245 }
+
+[resonances.x_2300_eta]
+spec = "psi_phietaetap_h1_eta"
+node = "h1"
+default = ["R", "phi"]
+
+[resonances.x_2300_eta.propagators.R]
+propagator_type = "BWR_tf_s2"
+s = "h1"
+s2 = "phi"
+static = { l = 0, d = 0.0, m1_ref = 1.019461, m2 = 0.95778 }
+mass = { value = 2.316, fixed = false, error = 0.1158 }
+width = { value = 0.089, fixed = false, error = 0.00445 }
+
+[resonances.x_2300_eta.propagators.phi]
+propagator_type = "BW"
+s = "phi"
+mass = { value = 1.019461, fixed = true, error = 0.050973 }
+width = { value = 0.004249, fixed = true, error = 0.00021245 }
+
+[resonances.phsp]
+spec = "psi_phietaetap_phif0"
+node = "f0"
+default = ["R", "phi"]
+
+[resonances.phsp.propagators.R]
+propagator_type = "none"
+s = "f0"
+
+[resonances.phsp.propagators.phi]
+propagator_type = "BW"
+s = "phi"
+mass = { value = 1.019461, fixed = true, error = 0.050973 }
+width = { value = 0.004249, fixed = true, error = 0.00021245 }

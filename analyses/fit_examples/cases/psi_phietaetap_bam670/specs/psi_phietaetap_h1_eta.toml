@@ -1,0 +1,61 @@
+# BESIII BAM-00670 (PRL 134, 191901 (2025)):
+# psi(3686) -> h1(1+-) eta, h1 -> phi eta', phi -> K+ K- (SS/SD/DS/DD)
+
+[chain]
+name = "psi_phietaetap_h1_eta"
+top = "psi"
+chain_name = "psi_phietaetap_h1_eta"
+psi_mass = 3.68610
+psi_from = "event"
+l_max = 4
+check_channels = false
+
+[input]
+keys = ["Kp", "Km", "Eta", "Etap"]
+layout = "x,y,z,E"
+
+[particles]
+psi  = { J = 1, parity = -1, mass = 3.68610, daughters = ["h1", "Eta"] }
+h1   = { J = 1, parity = 1, mass = 2.316, width = 0.089, daughters = ["phi", "Etap"] }
+phi  = { J = 1, parity = -1, mass = 1.019461, width = 0.004249, l = 1, daughters = ["Kp", "Km"] }
+Kp   = { J = 0, parity = -1, mass = 0.493677 }
+Km   = { J = 0, parity = -1, mass = 0.493677 }
+Eta  = { J = 0, parity = -1, mass = 0.547862 }
+Etap = { J = 0, parity = -1, mass = 0.95778 }
+
+[[channel]]
+name = "u_pee_h1_SS_eta"
+l = 0
+s = 1
+ls = { psi = [[0, 1]], h1 = [[0, 1]], phi = [[1, 0]] }
+tree = { psi = ["h1", "Eta"], h1 = ["phi", "Etap"], phi = ["Kp", "Km"] }
+
+[[channel]]
+name = "u_pee_h1_SD_eta"
+l = 0
+s = 1
+ls = { psi = [[0, 1]], h1 = [[2, 1]], phi = [[1, 0]] }
+tree = { psi = ["h1", "Eta"], h1 = ["phi", "Etap"], phi = ["Kp", "Km"] }
+
+[[channel]]
+name = "u_pee_h1_DS_eta"
+l = 2
+s = 1
+ls = { psi = [[2, 1]], h1 = [[0, 1]], phi = [[1, 0]] }
+tree = { psi = ["h1", "Eta"], h1 = ["phi", "Etap"], phi = ["Kp", "Km"] }
+
+[[channel]]
+name = "u_pee_h1_DD_eta"
+l = 2
+s = 1
+ls = { psi = [[2, 1]], h1 = [[2, 1]], phi = [[1, 0]] }
+tree = { psi = ["h1", "Eta"], h1 = ["phi", "Etap"], phi = ["Kp", "Km"] }
+
+[[basis]]
+name = "cartesian"
+kernel = "covariant"
+
+[[basis]]
+name = "helicity_cascade"
+kernel = "helicity_cascade"
+wn = true

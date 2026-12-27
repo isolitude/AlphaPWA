@@ -1,0 +1,126 @@
+# BESIII BAM-00670 (Phys. Rev. Lett. 134, 191901 (2025)):
+#   psi(3686) -> phi eta eta' (phi -> K+ K-)
+# Nominal 6-component solution (PRL Table I & Supplemental Table III):
+#   0) phi(2170) eta'  1-- -> phi eta   M=2.162, G=0.100  BWR_tf_s2 (l=1, d=0)  1 ch
+#   1) X(2300) eta'    1+- -> phi eta   M=2.316, G=0.089  BWR_tf_s2 (l=0, d=0)  4 ch (SS/SD/DS/DD)
+#   2) phi(2170) eta   1-- -> phi eta'  M=2.162, G=0.100  BWR_tf_s2 (l=1, d=0)  1 ch
+#   3) h1(1900) eta    1+- -> phi eta'  M=1.911, G=0.149  BW (sub-threshold)    4 ch (SS/SD/DS/DD)
+#   4) X(2300) eta     1+- -> phi eta'  M=2.316, G=0.089  BWR_tf_s2 (l=0, d=0)  4 ch (SS/SD/DS/DD)
+#   5) PHSP (f0_NR)    0++ -> eta eta'  non-resonant      none                  2 ch (S/D)
+# All 6 families multiply the fixed narrow phi(1020) -> K+ K- BW (M=1.019461, G=0.004249).
+
+[case]
+name = "psi_phietaetap_bam670"
+title = "BESIII BAM-00670 (PRL 134, 191901 (2025)): ψ(3686) → φηη'"
+n_events = 20000
+seed = 670
+coupling_scale = 0.1
+coupling_init = "balanced"
+
+[[family]]
+name = "phi_2170_etap"
+spec = "psi_phietaetap_v_etap"
+resonance = "phi_2170_etap"
+node = "rv"
+propagator = "BWR_tf_s2"
+s2 = "phi"
+mass = 2.162
+width = 0.100
+static = { l = 1, d = 0.0, m1_ref = 1.019461, m2 = 0.547862 }
+
+[[family.aux_propagator]]
+id = "phi"
+type = "BW"
+node = "phi"
+mass = 1.019461
+width = 0.004249
+fixed = { mass = true, width = true }
+
+[[family]]
+name = "x_2300_etap"
+spec = "psi_phietaetap_h1_etap"
+resonance = "X_2300_etap"
+node = "h1"
+propagator = "BWR_tf_s2"
+s2 = "phi"
+mass = 2.316
+width = 0.089
+static = { l = 0, d = 0.0, m1_ref = 1.019461, m2 = 0.547862 }
+
+[[family.aux_propagator]]
+id = "phi"
+type = "BW"
+node = "phi"
+mass = 1.019461
+width = 0.004249
+fixed = { mass = true, width = true }
+
+[[family]]
+name = "phi_2170_eta"
+spec = "psi_phietaetap_v_eta"
+resonance = "phi_2170_eta"
+node = "rv"
+propagator = "BWR_tf_s2"
+s2 = "phi"
+mass = 2.162
+width = 0.100
+static = { l = 1, d = 0.0, m1_ref = 1.019461, m2 = 0.95778 }
+
+[[family.aux_propagator]]
+id = "phi"
+type = "BW"
+node = "phi"
+mass = 1.019461
+width = 0.004249
+fixed = { mass = true, width = true }
+
+[[family]]
+name = "h1_1900_eta"
+spec = "psi_phietaetap_h1_eta"
+resonance = "h1_1900_eta"
+node = "h1"
+propagator = "BW"
+mass = 1.911
+width = 0.149
+
+[[family.aux_propagator]]
+id = "phi"
+type = "BW"
+node = "phi"
+mass = 1.019461
+width = 0.004249
+fixed = { mass = true, width = true }
+
+[[family]]
+name = "x_2300_eta"
+spec = "psi_phietaetap_h1_eta"
+resonance = "X_2300_eta"
+node = "h1"
+propagator = "BWR_tf_s2"
+s2 = "phi"
+mass = 2.316
+width = 0.089
+static = { l = 0, d = 0.0, m1_ref = 1.019461, m2 = 0.95778 }
+
+[[family.aux_propagator]]
+id = "phi"
+type = "BW"
+node = "phi"
+mass = 1.019461
+width = 0.004249
+fixed = { mass = true, width = true }
+
+[[family]]
+name = "phsp"
+spec = "psi_phietaetap_phif0"
+resonance = "f0_nr"
+node = "f0"
+propagator = "none"
+
+[[family.aux_propagator]]
+id = "phi"
+type = "BW"
+node = "phi"
+mass = 1.019461
+width = 0.004249
+fixed = { mass = true, width = true }

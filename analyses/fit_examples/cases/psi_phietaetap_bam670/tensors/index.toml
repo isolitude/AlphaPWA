@@ -1,0 +1,209 @@
+# 由 agent.likelihood.build.case 生成：实测事实（形状/文件名/dtype）。不要手改。
+# 人手写的输入在 case.toml。
+
+# 一个 case 可以有多份 cache：data / mc / truth 用不同四动量文件时，
+# 每份文件一套张量。`[[family]]` 里记的是**主 source**（含 data 的那份）
+# 的文件名（向后兼容）；完整的映射见文件末尾的 [[cache]]。
+
+[case]
+name = "psi_phietaetap_bam670"
+p4_mode = "split"
+
+[[family]]
+name = "phi_2170_etap"
+spec = "psi_phietaetap_v_etap"
+cartesian_file = "psi_phietaetap_v_etap_kk.npy"
+cartesian_shape = [1, 20000, 3]
+cartesian_dtype = "float64"
+cartesian_max = 177.7067116
+helicity_cascade_file = "psi_phietaetap_v_etap_hel.npy"
+helicity_cascade_shape = [1, 20000, 3]
+helicity_cascade_dtype = "complex128"
+helicity_cascade_max = 10.8757738
+calibration_cart_to_casc = [[-16, 0]]
+calibration_max_rel = 1.092092e-13
+
+[[family]]
+name = "x_2300_etap"
+spec = "psi_phietaetap_h1_etap"
+cartesian_file = "psi_phietaetap_h1_etap_kk.npy"
+cartesian_shape = [4, 20000, 3]
+cartesian_dtype = "float64"
+cartesian_max = 203.5037139
+helicity_cascade_file = "psi_phietaetap_h1_etap_hel.npy"
+helicity_cascade_shape = [4, 20000, 3]
+helicity_cascade_dtype = "complex128"
+helicity_cascade_max = 9.539236591
+calibration_cart_to_casc = [[6, -3.02556230559e-19], [11.313708499, 9.66131046393e-18], [11.313708499, -6.36904091357e-18], [21.3333333333, 1.18731599752e-17]]
+calibration_max_rel = 1.450174e-14
+
+[[family]]
+name = "phi_2170_eta"
+spec = "psi_phietaetap_v_eta"
+cartesian_file = "psi_phietaetap_v_eta_kk.npy"
+cartesian_shape = [1, 20000, 3]
+cartesian_dtype = "float64"
+cartesian_max = 204.4908006
+helicity_cascade_file = "psi_phietaetap_v_eta_hel.npy"
+helicity_cascade_shape = [1, 20000, 3]
+helicity_cascade_dtype = "complex128"
+helicity_cascade_max = 12.30054077
+calibration_cart_to_casc = [[-16, 0]]
+calibration_max_rel = 1.761476e-13
+
+[[family]]
+name = "h1_1900_eta"
+spec = "psi_phietaetap_h1_eta"
+cartesian_file = "psi_phietaetap_h1_eta_kk.npy"
+cartesian_shape = [4, 20000, 3]
+cartesian_dtype = "float64"
+cartesian_max = 209.254596
+helicity_cascade_file = "psi_phietaetap_h1_eta_hel.npy"
+helicity_cascade_shape = [4, 20000, 3]
+helicity_cascade_dtype = "complex128"
+helicity_cascade_max = 8.925445358
+calibration_cart_to_casc = [[6, 4.54325070329e-18], [11.313708499, -7.22367581712e-18], [11.313708499, 4.22538112825e-18], [21.3333333333, -3.0909212444e-18]]
+calibration_max_rel = 2.401903e-14
+
+[[family]]
+name = "x_2300_eta"
+spec = "psi_phietaetap_h1_eta"
+cartesian_file = "psi_phietaetap_h1_eta_kk.npy"
+cartesian_shape = [4, 20000, 3]
+cartesian_dtype = "float64"
+cartesian_max = 209.254596
+helicity_cascade_file = "psi_phietaetap_h1_eta_hel.npy"
+helicity_cascade_shape = [4, 20000, 3]
+helicity_cascade_dtype = "complex128"
+helicity_cascade_max = 8.925445358
+calibration_cart_to_casc = [[6, 4.54325070329e-18], [11.313708499, -7.22367581712e-18], [11.313708499, 4.22538112825e-18], [21.3333333333, -3.0909212444e-18]]
+calibration_max_rel = 2.401903e-14
+
+[[family]]
+name = "phsp"
+spec = "psi_phietaetap_phif0"
+cartesian_file = "psi_phietaetap_phif0_kk.npy"
+cartesian_shape = [2, 20000, 3]
+cartesian_dtype = "float64"
+cartesian_max = 30.70036804
+helicity_cascade_file = "psi_phietaetap_phif0_hel.npy"
+helicity_cascade_shape = [2, 20000, 3]
+helicity_cascade_dtype = "complex128"
+helicity_cascade_max = 4.621109453
+calibration_cart_to_casc = [[3.46410161514, -2.85592391301e-18], [6.53197264742, -2.62013703269e-18]]
+calibration_max_rel = 9.092181e-15
+
+[[source]]
+role = "data"
+file = "data/momenta.npz"
+n = 20000
+
+[[source]]
+role = "mc"
+file = "data/momenta.npz"
+n = 20000
+
+[[source]]
+role = "truth"
+file = "data/momenta.npz"
+n = 20000
+
+[[cache]]
+spec = "psi_phietaetap_v_etap"
+basis = "cartesian"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "psi_phietaetap_v_etap/cartesian/psi_phietaetap_v_etap_kk.npy"
+n = 20000
+shape = [1, 20000, 3]
+dtype = "float64"
+
+[[cache]]
+spec = "psi_phietaetap_v_etap"
+basis = "helicity_cascade"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "psi_phietaetap_v_etap/helicity_cascade/psi_phietaetap_v_etap_hel.npy"
+n = 20000
+shape = [1, 20000, 3]
+dtype = "complex128"
+
+[[cache]]
+spec = "psi_phietaetap_h1_etap"
+basis = "cartesian"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "psi_phietaetap_h1_etap/cartesian/psi_phietaetap_h1_etap_kk.npy"
+n = 20000
+shape = [4, 20000, 3]
+dtype = "float64"
+
+[[cache]]
+spec = "psi_phietaetap_h1_etap"
+basis = "helicity_cascade"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "psi_phietaetap_h1_etap/helicity_cascade/psi_phietaetap_h1_etap_hel.npy"
+n = 20000
+shape = [4, 20000, 3]
+dtype = "complex128"
+
+[[cache]]
+spec = "psi_phietaetap_v_eta"
+basis = "cartesian"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "psi_phietaetap_v_eta/cartesian/psi_phietaetap_v_eta_kk.npy"
+n = 20000
+shape = [1, 20000, 3]
+dtype = "float64"
+
+[[cache]]
+spec = "psi_phietaetap_v_eta"
+basis = "helicity_cascade"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "psi_phietaetap_v_eta/helicity_cascade/psi_phietaetap_v_eta_hel.npy"
+n = 20000
+shape = [1, 20000, 3]
+dtype = "complex128"
+
+[[cache]]
+spec = "psi_phietaetap_h1_eta"
+basis = "cartesian"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "psi_phietaetap_h1_eta/cartesian/psi_phietaetap_h1_eta_kk.npy"
+n = 20000
+shape = [4, 20000, 3]
+dtype = "float64"
+
+[[cache]]
+spec = "psi_phietaetap_h1_eta"
+basis = "helicity_cascade"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "psi_phietaetap_h1_eta/helicity_cascade/psi_phietaetap_h1_eta_hel.npy"
+n = 20000
+shape = [4, 20000, 3]
+dtype = "complex128"
+
+[[cache]]
+spec = "psi_phietaetap_phif0"
+basis = "cartesian"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "psi_phietaetap_phif0/cartesian/psi_phietaetap_phif0_kk.npy"
+n = 20000
+shape = [2, 20000, 3]
+dtype = "float64"
+
+[[cache]]
+spec = "psi_phietaetap_phif0"
+basis = "helicity_cascade"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "psi_phietaetap_phif0/helicity_cascade/psi_phietaetap_phif0_hel.npy"
+n = 20000
+shape = [2, 20000, 3]
+dtype = "complex128"

@@ -1,0 +1,307 @@
+# 由 agent.likelihood.build.case 生成（不要手改；改 case.toml 后重跑 build）
+# 归一化坐标下的拟合起点：x[i] = [[free]][i].value
+# 张量按 [scale] 逐道缩放：T_i -> scale[i] * T_i
+basis = "cartesian"
+n_free = 42
+
+[scale]
+phi_2170_etap = [0.010768536403157914]
+x_2300_etap = [0.3773976918329745, 0.072970934053487008, 0.067395288497655359, 0.013223446863156437]
+phi_2170_eta = [0.009220127023184331]
+h1_1900_eta = [0.37712877112367937, 0.068105183483990861, 0.071958932266568812, 0.013194785032947187]
+x_2300_eta = [0.37712877112367937, 0.068105183483990861, 0.071958932266568812, 0.013194785032947187]
+phsp = [0.37677654856742537, 0.06413014786207985]
+
+[[free]]
+i = 0
+arg_index = 0
+path = "resonances.phi_2170_etap.propagators.R.mass"
+value = 2.1619999999999999
+error = 0.1081
+
+[[free]]
+i = 1
+arg_index = 1
+path = "resonances.phi_2170_etap.propagators.R.width"
+value = 0.10000000000000001
+error = 0.005000000000000001
+
+[[free]]
+i = 2
+arg_index = 4
+path = "couplings.phi_2170_etap.u_pee_v_etap.const"
+value = -0.15827137914819325
+error = 0.09286313037923577
+
+[[free]]
+i = 3
+arg_index = 5
+path = "couplings.phi_2170_etap.u_pee_v_etap.theta"
+value = -0.36735564585633984
+error = 0.09286313037923577
+
+[[free]]
+i = 4
+arg_index = 6
+path = "resonances.x_2300_etap.propagators.R.mass"
+value = 2.3159999999999998
+error = 0.1158
+
+[[free]]
+i = 5
+arg_index = 7
+path = "resonances.x_2300_etap.propagators.R.width"
+value = 0.088999999999999996
+error = 0.00445
+
+[[free]]
+i = 6
+arg_index = 10
+path = "couplings.x_2300_etap.u_pee_h1_SS_etap.const"
+value = -0.078098345146800738
+error = 0.0026497247376981088
+
+[[free]]
+i = 7
+arg_index = 11
+path = "couplings.x_2300_etap.u_pee_h1_SS_etap.theta"
+value = -0.23216513193270685
+error = 0.0026497247376981088
+
+[[free]]
+i = 8
+arg_index = 12
+path = "couplings.x_2300_etap.u_pee_h1_SD_etap.const"
+value = -0.29012493288283181
+error = 0.013704086606141145
+
+[[free]]
+i = 9
+arg_index = 13
+path = "couplings.x_2300_etap.u_pee_h1_SD_etap.theta"
+value = -0.17018991835470137
+error = 0.013704086606141145
+
+[[free]]
+i = 10
+arg_index = 14
+path = "couplings.x_2300_etap.u_pee_h1_DS_etap.const"
+value = 0.2637535010610278
+error = 0.014837832470066351
+
+[[free]]
+i = 11
+arg_index = 15
+path = "couplings.x_2300_etap.u_pee_h1_DS_etap.theta"
+value = -0.20873709700936674
+error = 0.014837832470066351
+
+[[free]]
+i = 12
+arg_index = 16
+path = "couplings.x_2300_etap.u_pee_h1_DD_etap.const"
+value = -0.36610254065500752
+error = 0.075623247882988048
+
+[[free]]
+i = 13
+arg_index = 17
+path = "couplings.x_2300_etap.u_pee_h1_DD_etap.theta"
+value = 0.28160657495747765
+error = 0.075623247882988048
+
+[[free]]
+i = 14
+arg_index = 18
+path = "resonances.phi_2170_eta.propagators.R.mass"
+value = 2.1619999999999999
+error = 0.1081
+
+[[free]]
+i = 15
+arg_index = 19
+path = "resonances.phi_2170_eta.propagators.R.width"
+value = 0.10000000000000001
+error = 0.005000000000000001
+
+[[free]]
+i = 16
+arg_index = 22
+path = "couplings.phi_2170_eta.u_pee_v_eta.const"
+value = 0.0015175706968979994
+error = 0.10845837562600441
+
+[[free]]
+i = 17
+arg_index = 23
+path = "couplings.phi_2170_eta.u_pee_v_eta.theta"
+value = 0.39999712121361597
+error = 0.10845837562600441
+
+[[free]]
+i = 18
+arg_index = 24
+path = "resonances.h1_1900_eta.propagators.R.mass"
+value = 1.911
+error = 0.09555000000000001
+
+[[free]]
+i = 19
+arg_index = 25
+path = "resonances.h1_1900_eta.propagators.R.width"
+value = 0.14899999999999999
+error = 0.00745
+
+[[free]]
+i = 20
+arg_index = 28
+path = "couplings.h1_1900_eta.u_pee_h1_SS_eta.const"
+value = -0.24106799799327974
+error = 0.0026516141874310885
+
+[[free]]
+i = 21
+arg_index = 29
+path = "couplings.h1_1900_eta.u_pee_h1_SS_eta.theta"
+value = 0.04343063830422101
+error = 0.0026516141874310885
+
+[[free]]
+i = 22
+arg_index = 30
+path = "couplings.h1_1900_eta.u_pee_h1_SD_eta.const"
+value = 0.33523406638677899
+error = 0.014683170191224358
+
+[[free]]
+i = 23
+arg_index = 31
+path = "couplings.h1_1900_eta.u_pee_h1_SD_eta.theta"
+value = 0.027481006597871727
+error = 0.014683170191224358
+
+[[free]]
+i = 24
+arg_index = 32
+path = "couplings.h1_1900_eta.u_pee_h1_DS_eta.const"
+value = -0.27062308570147603
+error = 0.013896815426548333
+
+[[free]]
+i = 25
+arg_index = 33
+path = "couplings.h1_1900_eta.u_pee_h1_DS_eta.theta"
+value = 0.19975042046328564
+error = 0.013896815426548333
+
+[[free]]
+i = 26
+arg_index = 34
+path = "couplings.h1_1900_eta.u_pee_h1_DD_eta.const"
+value = 0.036127438338045791
+error = 0.075787517379253586
+
+[[free]]
+i = 27
+arg_index = 35
+path = "couplings.h1_1900_eta.u_pee_h1_DD_eta.theta"
+value = 0.46046513606620054
+error = 0.075787517379253586
+
+[[free]]
+i = 28
+arg_index = 36
+path = "resonances.x_2300_eta.propagators.R.mass"
+value = 2.3159999999999998
+error = 0.1158
+
+[[free]]
+i = 29
+arg_index = 37
+path = "resonances.x_2300_eta.propagators.R.width"
+value = 0.088999999999999996
+error = 0.00445
+
+[[free]]
+i = 30
+arg_index = 40
+path = "couplings.x_2300_eta.u_pee_h1_SS_eta.const"
+value = 0.24491249252927452
+error = 0.0026516141874310885
+
+[[free]]
+i = 31
+arg_index = 41
+path = "couplings.x_2300_eta.u_pee_h1_SS_eta.theta"
+value = -0.0042274109213582163
+error = 0.0026516141874310885
+
+[[free]]
+i = 32
+arg_index = 42
+path = "couplings.x_2300_eta.u_pee_h1_SD_eta.const"
+value = -0.33096354634471348
+error = 0.014683170191224358
+
+[[free]]
+i = 33
+arg_index = 43
+path = "couplings.x_2300_eta.u_pee_h1_SD_eta.theta"
+value = -0.060001799812824788
+error = 0.014683170191224358
+
+[[free]]
+i = 34
+arg_index = 44
+path = "couplings.x_2300_eta.u_pee_h1_DS_eta.const"
+value = -0.3041986302013176
+error = 0.013896815426548333
+
+[[free]]
+i = 35
+arg_index = 45
+path = "couplings.x_2300_eta.u_pee_h1_DS_eta.theta"
+value = 0.14352797070080053
+error = 0.013896815426548333
+
+[[free]]
+i = 36
+arg_index = 46
+path = "couplings.x_2300_eta.u_pee_h1_DD_eta.const"
+value = -0.3905332991572868
+error = 0.075787517379253586
+
+[[free]]
+i = 37
+arg_index = 47
+path = "couplings.x_2300_eta.u_pee_h1_DD_eta.theta"
+value = 0.24661118300405407
+error = 0.075787517379253586
+
+[[free]]
+i = 38
+arg_index = 50
+path = "couplings.phsp.u_pee_phif0_01.const"
+value = -0.16533049275173181
+error = 0.0026540929996895675
+
+[[free]]
+i = 39
+arg_index = 51
+path = "couplings.phsp.u_pee_phif0_01.theta"
+value = 0.08548008140992322
+error = 0.0026540929996895675
+
+[[free]]
+i = 40
+arg_index = 52
+path = "couplings.phsp.u_pee_phif0_21.const"
+value = 0.10159536258023429
+error = 0.015593290103597279
+
+[[free]]
+i = 41
+arg_index = 53
+path = "couplings.phsp.u_pee_phif0_21.theta"
+value = 0.23451675585426468
+error = 0.015593290103597279

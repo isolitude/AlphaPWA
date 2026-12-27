@@ -2,7 +2,7 @@
 
 本目录保存 `analyses/fit_examples` 的批处理生成配置：
 
-- [llm_config_likelihood.toml](llm_config_likelihood.toml)：7 个物理 case（`psi_pipipi0`、`psi_kkpi0`、`psi_kkpipi`、`psi_omega_kk`、`psi_phi4pi`、`psi_phif_4k`、`ee_ksklpi0_bam655`）的 agent stage 定义与 Prompt 校验 stage。
+- [llm_config_likelihood.toml](llm_config_likelihood.toml)：8 个物理 case（`psi_pipipi0`、`psi_kkpi0`、`psi_kkpipi`、`psi_omega_kk`、`psi_phi4pi`、`psi_phif_4k`、`ee_ksklpi0_bam655`、`psi_phietaetap_bam670`）的 agent stage 定义与 Prompt 校验 stage。
 - `fragments/`：由确定性脚本渲染生成的各 case 简报与完整 Prompt（`prompt_<case>.md`）。
 
 ## 运行流程（在仓库根目录执行）

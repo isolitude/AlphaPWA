@@ -430,8 +430,12 @@ def main(argv=None):
         ("ee_ksklpi0_bam655", "cartesian", 0, 0),
         ("ee_ksklpi0_bam655", "cartesian", 2000, 2000),
         ("ee_ksklpi0_bam655", "helicity_cascade", 2000, 2000),
+        # BESIII BAM-00670：psi(3686) -> phi eta eta'，深度 3 级联 + BWR_tf_s2 + 辅助 phi 传播子
+        ("psi_phietaetap_bam670", "cartesian", 0, 0),
+        ("psi_phietaetap_bam670", "cartesian", 2000, 2000),
+        ("psi_phietaetap_bam670", "helicity_cascade", 2000, 2000),
     )
-    default_equiv = ("psi_kkpipi", "psi_pipipi0", "ee_ksklpi0_bam655")
+    default_equiv = ("psi_kkpipi", "psi_pipipi0", "ee_ksklpi0_bam655", "psi_phietaetap_bam670")
 
     wanted = set(args.case)
     run_cases = ([row for row in default_cases if row[0] in wanted]
