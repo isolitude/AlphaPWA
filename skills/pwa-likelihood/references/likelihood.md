@@ -24,7 +24,8 @@ def likelihood(args, data) -> 标量
 | 其余（`scale_<族>`、`prior_center`…） | 常数 | 复制到每张卡 |
 
 同一前缀下共有一个事例轴，长度是**全局**事例数；事例轴放后面：
-实张量 `(n_ch, N, 2)`，复张量 dplex `(2, n_ch, N, 2)`，逐事例标量 `(N,)`。
+实张量 `(n_ch, N, K)`，复张量 dplex `(2, n_ch, N, K)`，逐事例标量 `(N,)`
+（经典 `1-- → 标量末态` 时 `K = 2`；`jacob_wick` 开自旋时 `K` 为投影后母粒子槽位与全部末态开自旋轴展平宽度，见简报 §7）。
 `N_data` 从形状取，不要另存整数（分片后形状仍是全局长度，整数会被当成单卡）。
 
 ## 2. 数学（必须逐条对上）
@@ -33,7 +34,7 @@ def likelihood(args, data) -> 标量
 V_i(e,k) = [Π_{j∈props(i)} f_j(s_j(e))] · W_i(e,k)      # 先逐道乘线形
 A_R(e,k) = Σ_{i∈R} (g_i · scale_R[i]) · V_i(e,k)        # 逐族，道相干
 A(e,k)   = Σ_R A_R(e,k)                                 # 族间相干
-I(e)     = Σ_{k∈transverse} |A(e,k)|²
+I(e)     = Σ_{k∈active} |A(e,k)|²                       # 经典横向槽位，或投影展平后的全部 K 槽位
 L        = -Σ_{e∈data} log I(e) + N_data · log(⟨I⟩_mc)
 ```
 
@@ -89,9 +90,9 @@ from agent.likelihood.formulas import propagators
 ## 6. 三个从公式推不出来的约定
 
 1. **`0` = 全部**，不是“空”；超总数截断。
-2. **横向槽位**：`cartesian` 取 `(0,1)`=(x,y)；`helicity_cascade` 取
-   `(0,2)`=(λ=+1,−1)。在 `load_data` 里**先切列**再算：
-   `t = t[:, :, keep]`，不要“算 3 列再取 2 列”（白算 1/3，XLA 不会收窄）。
+2. **外自旋投影与展平**：经典 `1-- → 标量` 时 `cartesian` 取 `(0,1)`=(x,y)、`helicity_cascade` 取
+   `(0,2)`=(λ=+1,−1)；`jacob_wick` 开自旋 / `0-` / 半整数案例按简报 §7 切片母粒子轴并 `reshape(n_ch, m, K)`。
+   在 `load_data` 里**先切片展平**再算，不要“算 3 列再取 2 列”（白算 1/3，XLA 不会收窄）。
 3. **x64 显式打开**：`jax.config.update("jax_enable_x64", True)`；只设环境变量
    可能被静默降成 float32。
 

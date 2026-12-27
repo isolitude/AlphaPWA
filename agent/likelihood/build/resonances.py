@@ -67,7 +67,9 @@ def spec_trees(spec_path):
     layout = (inp.get("layout") or "x,y,z,E").replace(" ", "")
     parts = {}
     for nm, p in (raw.get("particles") or {}).items():
-        parts[nm] = {"J": int(p.get("J", 0)),
+        _j = float(p.get("J", 0))
+        parts[nm] = {"J": int(_j) if _j.is_integer() else _j,
+                     "parity": (int(p["parity"]) if p.get("parity") is not None else None),
                      "mass": float(p.get("mass", 0.0)),
                      "daughters": list(p["daughters"]) if p.get("daughters") else []}
     chans, order = {}, []

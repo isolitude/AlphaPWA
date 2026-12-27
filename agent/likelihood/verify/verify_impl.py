@@ -495,7 +495,7 @@ def contract_checks(rep, mod, case_dir, basis, n_data, n_mc, shard=True):
 
 
 # ------------------------------------------------------------------ D0. 默认切法
-def default_slicing_checks(rep, mod, case_dir):
+def default_slicing_checks(rep, mod, case_dir, basis="cartesian"):
     r"""`n_data=0, n_mc=0` 的语义 —— 一条**从不被执行**的契约。
 
     这件事是本轮远程测试抓出来的：基准是用 `--n-data 2000 --n-mc 2000` 存的，
@@ -512,14 +512,14 @@ def default_slicing_checks(rep, mod, case_dir):
     `n_data=0` 表示**用全部**事例，`n_mc=0` 同上。
     """
     try:
-        c = Bound(mod, case_dir, "cartesian", 0, 0)
+        c = Bound(mod, case_dir, basis, 0, 0)
     except Exception as exc:                                      # noqa: BLE001
         rep.check("A.base", "default slicing", False,
                   "n_data=0 时构造失败：%s: %s" % (type(exc).__name__, exc))
         return
     # 参考实现：0 -> 全部
     from agent.likelihood import reference as _ref
-    cr = _ref.Case(case_dir, "cartesian", n_data=0, n_mc=0)
+    cr = _ref.Case(case_dir, basis, n_data=0, n_mc=0)
     rep.check("A.base", "default n_data", int(c.n_data) == int(cr.n_data),
               "%d vs 参考 %d（0 必须表示「全部」）" % (c.n_data, cr.n_data))
     rep.check("A.base", "default n_mc", int(c.n_mc) == int(cr.n_mc),
@@ -712,7 +712,7 @@ def main(argv=None):
                             shard=not args.no_shard)
 
     print("\n--- default slicing (n_data=0 表示全部)")
-    default_slicing_checks(rep, mod, case_dir)
+    default_slicing_checks(rep, mod, case_dir, bases[0] if bases else "cartesian")
 
     print("\n--- 不标定（math.md §4.1：标定属于 cache 构建期）")
     no_calibration_checks(rep, mod, case_dir, bls)

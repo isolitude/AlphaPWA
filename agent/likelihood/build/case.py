@@ -67,6 +67,18 @@ from agent.likelihood.formulas.propagators import static_required as _prop_stati
 from agent.likelihood.formulas.propagators import needs_s2 as _prop_needs_s2   # noqa: E402
 # 四动量来源（data/mc/truth 各自一个文件）与 cache 路径的唯一约定
 from agent.likelihood.build import p4 as _p4               # noqa: E402
+from agent.likelihood import spin as _spin                 # noqa: E402
+
+
+def _momenta_python():
+    """选择运行 `make_momenta.py` 的 Python 解释器（优先当前环境，否则 `.venv_tfpwa`）。"""
+    import importlib.util
+    if importlib.util.find_spec("tf_pwa") is not None:
+        return sys.executable
+    cand = os.environ.get("TFPWA_PYTHON") or os.path.join(_ROOT, ".venv_tfpwa", "bin", "python")
+    if os.path.isfile(cand) and os.access(cand, os.X_OK):
+        return cand
+    return sys.executable
 
 
 # ------------------------------------------------------------------ 读配置
@@ -170,7 +182,8 @@ def stage_momenta(case_dir, case, log, force=False):
                 log("  !! 声明 n=%d，盘上是 %d —— 要按新事例数重造请加 --force"
                     % (fe["n"], have))
             continue
-        cmd = [sys.executable, os.path.join(_HERE, "make_momenta.py"),
+        mom_py = _momenta_python()
+        cmd = [mom_py, os.path.join(_HERE, "make_momenta.py"),
                "--spec", spec0, "--n", str(fe["n"]), "--seed", str(fe["seed"]),
                "--out", npz]
         t0 = time.time()
@@ -183,19 +196,16 @@ def stage_momenta(case_dir, case, log, force=False):
                 # 这是**环境**问题，不是配置问题。给出可以直接粘贴的命令，
                 # 而不是让人对着 traceback 猜要挂哪个镜像。
                 raise SystemExit(
-                    "四动量生成需要 tf_pwa，当前解释器里没有：\n%s\n\n"
+                    "四动量生成需要 tf_pwa，解释器 %s 里没有：\n%s\n\n"
                     "两条路：\n"
-                    "  1) 用 tf-pwa docker 批量造（无需 GPU）：\n"
-                    "     case.py jobs <case> --out jobs.json\n"
-                    "     docker run --rm -v $PWD:/work -v $PWD/tmp/tf-pwa:/src:ro \\\n"
-                    "       -e PYTHONPATH=/src -e TF_CPP_MIN_LOG_LEVEL=3 \\\n"
-                    "       tf-pwa-check:latest python /work/gen_phsp_tfpwa.py "
-                    "--jobs /work/jobs.json\n"
+                    "  1) 在仓库根目录创建持久化 .venv_tfpwa（或设 TFPWA_PYTHON）：\n"
+                    "     python3 -m venv .venv_tfpwa && .venv_tfpwa/bin/pip install -U pip wheel \"git+https://github.com/jiangyi15/tf-pwa.git@dev\"\n"
                     "  2) 已经有四动量的话，从现成 npz 切/取：\n"
                     "     make_momenta.py --spec <spec> --n <N> --from-npz <src.npz> "
                     "--out <dst.npz>\n"
                     "（`agent/likelihood/build/gen_phsp_tfpwa.py` 是零依赖版，按 jobs.json 批量生成。）"
-                    % err)
+                    % (mom_py, err))
+            raise SystemExit("四动量生成失败 %s\n%s" % (npz, err))
         log("  %.1fs" % (time.time() - t0))
     return out_paths
 
@@ -534,18 +544,22 @@ def _balanced_magnitudes(case_dir, case, fam, channels):
     """
     pl = _p4.plan(case_dir, case)
     out = None
+    found = 0
     for basis in BASES:
         d = _p4.tensor_dir(case_dir, fam["spec"], basis, pl["primary"], pl)
         got = sorted(glob.glob(os.path.join(d, "*.npy")))
         if not got:
-            raise SystemExit("coupling_init = \"balanced\" 要先有 %s 的 %s cache（先跑 --only tensors）"
-                             % (fam["spec"], basis))
+            continue
         a = onp.load(got[-1], mmap_mode="r")
         if a.shape[0] != len(channels):
             raise SystemExit("%s 有 %d 道，spec 有 %d 道" % (got[-1], a.shape[0], len(channels)))
-        m = onp.mean(onp.sqrt(onp.sum(onp.abs(onp.asarray(a)) ** 2, axis=-1)), axis=1)
+        m = onp.mean(_spin.tensor_magnitude(onp.asarray(a)), axis=1)
         out = m if out is None else out * m
-    return onp.sqrt(onp.where(out > 0, out, 1.0))
+        found += 1
+    if not found:
+        raise SystemExit("coupling_init = \"balanced\" 要先有 %s 的张量 cache（先跑 --only tensors）"
+                         % fam["spec"])
+    return onp.where(out > 0, out ** (1.0 / found), 1.0)
 
 
 def stage_params(case_dir, case, log, seed=None, force=False):
@@ -718,10 +732,19 @@ def stage_calibrate(case_dir, case, log):
         import numpy as onp
         T = onp.load(pc)
         C = onp.load(ph)
-        EPS = onp.array([[1 / onp.sqrt(2), -1j / onp.sqrt(2), 0],
-                         [0, 0, 1],
-                         [-1 / onp.sqrt(2), -1j / onp.sqrt(2), 0]])
-        W = onp.einsum("lm,iem->iel", EPS, T.astype(onp.complex128))
+        if T.ndim == 3 and T.shape[-1] == 3 and C.shape == T.shape:
+            EPS = onp.array([[1 / onp.sqrt(2), -1j / onp.sqrt(2), 0],
+                             [0, 0, 1],
+                             [-1 / onp.sqrt(2), -1j / onp.sqrt(2), 0]])
+            W = onp.einsum("lm,iem->iel", EPS, T.astype(onp.complex128))
+        elif (T.shape[:2] == C.shape[:2]
+              and int(onp.prod(T.shape[2:] or (1,))) == 1
+              and int(onp.prod(C.shape[2:] or (1,))) == 1):
+            W = T.reshape(C.shape).astype(onp.complex128)
+        else:
+            log("  %-12s 跳过跨表象标定（外自旋形状 %s vs %s 不适用 1-- EPS_A 恒等变换）"
+                % (fam["name"], T.shape, C.shape))
+            continue
         cs, worst = [], 0.0
         for i in range(W.shape[0]):
             c = onp.vdot(C[i], W[i]) / max(abs(onp.vdot(C[i], C[i])), 1e-300)
@@ -924,13 +947,36 @@ def stage_readme(case_dir, case, log):
                         t["dtype"], t["max"], sec))
         bases_here = sorted({t["basis"] for t in rep})
         L.append("")
-        if len(bases_here) == 2:
+        csec = case.get("case") or {}
+        all_rank3_vec = all(len(t["shape"]) == 3 and t["shape"][2] == 3 for t in rep)
+        pol_cfg = csec.get("polarization")
+        mspins_cfg = csec.get("mother_spins")
+        if (len(bases_here) == 2 and all_rank3_vec
+                and pol_cfg in (None, "ee_transverse") and mspins_cfg is None):
             L += ["槽位语义是**承重约定**：协变侧末轴 = `(x, y, z)`，"
                   "级联侧末轴 = `(λ=+1, 0, -1)`。横向强度取 `(x,y)` 与 `(±1)`，"
                   "两边由 `W = EPS_A · T` 联系。", ""]
         else:
-            L += ["本 case 只有 `%s` 一份 cache（spec 未声明另一个 `[[basis]]`），"
-                  "因此没有跨表象比较。" % bases_here[0], ""]
+            pol_desc = ("`mother_spins = %s`" % (list(mspins_cfg),)
+                        if mspins_cfg is not None
+                        else "`polarization = %r`" % (pol_cfg or "auto"))
+            extra = ""
+            if rep:
+                t0 = rep[0]
+                t0_dir = _p4.tensor_dir(case_dir, t0.get("spec") or t0.get("family"),
+                                        t0["basis"], t0.get("key", pl["primary"]), pl)
+                sc = _spin.load_sidecar(os.path.join(t0_dir, t0["file"]))
+                if sc and sc.get("axes"):
+                    ax_txt = " × ".join(
+                        "%s%s" % (ax.get("particle") or ax.get("quantity"), ax.get("slots"))
+                        for ax in sc["axes"])
+                    extra = "外自旋轴（`%s`）：%s；" % (sc.get("spin_basis", "-"), ax_txt)
+            if len(bases_here) == 1:
+                L += ["本 case 只有 `%s` 一份 cache（%s初态极化：%s）。"
+                      % (bases_here[0], extra, pol_desc), ""]
+            else:
+                L += ["本 case 含 %s 缓存（%s初态极化：%s）。"
+                      % (", ".join("`%s`" % b for b in bases_here), extra, pol_desc), ""]
 
         idx = os.path.join(case_dir, "tensors", "index.toml")
         if os.path.exists(idx):
@@ -1077,7 +1123,9 @@ def emit_jobs(case_dirs, out, log):
             raw = _toml.load(fh)
         keys = raw["input"]["keys"]
         layout = raw["input"].get("layout", "x,y,z,E")
-        m0 = float(raw["chain"].get("psi_mass", 3.686))
+        top_nm = raw["chain"]["top"]
+        default_m0 = (raw.get("particles", {}).get(top_nm) or {}).get("mass", 3.686)
+        m0 = float(raw["chain"].get("psi_mass", default_m0))
         masses = []
         for k in keys:
             p = raw["particles"].get(k, {})

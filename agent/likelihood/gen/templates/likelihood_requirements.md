@@ -37,8 +37,9 @@ def likelihood(args, data) -> 标量
 | 其余（`scale_<族>`、`prior_center`…） | 常数 | 复制到每张卡 |
 
 * 同一前缀下的所有数组必须有一个**共同的事例轴长度**（驱动据此找事例轴）。
-  事例轴放在后面：实张量 `(n_ch, N, 2)`，复张量（dplex）`(2, n_ch, N, 2)`，
-  逐事例标量 `(N,)`。
+  事例轴放在后面：实张量 `(n_ch, N, K)`，复张量（dplex）`(2, n_ch, N, K)`，
+  逐事例标量 `(N,)`（经典 `1-- → 标量末态` 时 `K = 2`；Jacob–Wick 开自旋时 `K`
+  是投影母粒子槽位与全部末态开自旋轴展平后的宽度，见简报 §7）。
 * `N_data` 从数组形状取（`intensity(args, data, "data_").shape[0]`），
   不要另存一个 Python 整数 —— 形状在 jit 里是静态的，分片下也是全局长度。
 
@@ -59,7 +60,7 @@ R1 的判据是 AST 扫描**真的读文件的地方**（注释里提到文件�
 V_i(e,k) = [Π_{j∈props(i)} f_j(s_j(e))] · W_i(e,k)     # 先逐道乘线形
 A_R(e,k) = Σ_{i∈R} (g_i · scale_R[i]) · V_i(e,k)       # 逐族，道相干
 A(e,k)   = Σ_R A_R(e,k)                                # 族间相干
-I(e)     = Σ_{k∈transverse} |A(e,k)|²
+I(e)     = Σ_{k∈active} |A(e,k)|²                      # 经典 1-- 横向槽位，或投影展平后的全部 K 槽位
 L        = -Σ_{e∈data} log I(e) + N_data · log(⟨I⟩_mc)
 ```
 
@@ -102,12 +103,14 @@ ex8_phif0_980 = [0.0123, 0.0456]        # 逐道一个实数
    0 的数组、`L` 直接 nan。不截断时切片 `t[:, :20000]` 在只有 5000 事例时
    **不报错**、静默给 5000 个，而 `N_data` 若另存成 20000 就让 `L` 差 7 倍
    （这也是 §2 要求 `N_data` 从形状取的原因）。
-2. **横向槽位**：`cartesian` 取 `(0,1)` = (x,y)；`helicity_cascade` 取
-   `(0,2)` = (λ=+1,−1)。⚠️ **在 `load_data` 里就把用不到的那一列切掉**：
+2. **外自旋投影与展平（槽位宽度 `K`）**：
+   * 经典 `1-- → 标量末态`（无 `.npy.json` sidecar）：`cartesian` 取 `(0,1)` = (x,y)；`helicity_cascade` 取 `(0,2)` = (λ=+1,−1)（`K = 2`）。
+   * Jacob–Wick 开自旋 / `0-` / 半整数自旋（`<chain>_spin.npy`）：按简报 §7 对母粒子轴 `axis=2` 切片（如 `unpolarized` 全留、`ee_transverse` 取 `[0, 2]`），再把剩余外自旋轴 `reshape(n_ch, m, K)` 展平到末尾一维。
+   * ⚠️ **在 `load_data` 里就完成切片与展平**：
 
    ```python
-   keep = [0, 2] if basis == "helicity_cascade" else [0, 1]
-   t = t[:, sl][..., keep]                 # 不是先算 3 列再 amp[:, keep]
+   keep = [0, 2] if basis == "helicity_cascade" else [0, 1]  # 经典 1-- 示例；开自旋照简报 §7 写死
+   t = t[:, sl][:, :, keep].reshape(t.shape[0], -1, K)       # 不是先算 3 列再 amp[:, keep]
    ```
 
    写成"einsum 照 3 列算、最后取 2 列"数学上完全对，**但白算 1/3**，XLA 不会

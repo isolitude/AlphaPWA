@@ -48,7 +48,7 @@ $PWA_PY -m agent.likelihood.verify.verify_impl cases/{{CASE}}/likelihood.py case
 ```
 
 可选（更快的内循环）：加 `--basis cartesian --no-shard`（只跑一个基、跳过 2 设备
-分片对拍）。但**最终那一次必须是完整跑**（两个基、含分片对拍，写进 `logs/verify.txt`）。
+分片对拍）。但**最终那一次必须是完整跑**（对盘上全部已有基、含分片对拍，写进 `logs/verify.txt`；`verify_impl` 会自动跳过没有缓存的基，单基 `jacob_wick` 案例通过判据为 `38/38`）。
 
 ## 交付
 

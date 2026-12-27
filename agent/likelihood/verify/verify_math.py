@@ -53,14 +53,16 @@ def rel(a, b):
 
 
 def slots(c):
-    """横向槽位在 **`Case` 已装载张量** 里的下标。
+    """槽位在 **`Case` 已装载张量** 里的下标。
 
-    `Case._slice_roles` 装载时就把末轴切到横向两列（cartesian 的 (x,y)、
-    级联的 (λ=±1)），此时下标是 (0,1)；原 3 列布局才用 `*_TRANSVERSE`
-    的原始下标。按实际宽度判断，两种布局都对。
+    `Case._slice_roles` 装载时已完成母粒子自旋投影并将全部剩余外自旋轴展平为
+    最后一维 `K`（`spin_sliced=True`），此时取全部 `0..K-1`；
+    旧布局才按 `*_TRANSVERSE` 取原始下标。
     """
-    keep = tuple(LK.HEL_TRANSVERSE) if c.is_complex else tuple(LK.CART_TRANSVERSE)
     width = onp.shape(c.families[0]["t_data"])[-1]
+    if getattr(c, "spin_sliced", False):
+        return tuple(range(width))
+    keep = tuple(LK.HEL_TRANSVERSE) if c.is_complex else tuple(LK.CART_TRANSVERSE)
     return tuple(range(width)) if width == len(keep) else keep
 
 
@@ -398,6 +400,9 @@ def check_basis_equivalence(case):
             print("  SKIP %-24s 缺 %s" % (spec, os.path.basename(tc_path)))
             continue
         T = onp.load(tc_path)                       # (n_ch, N, 3) real
+        if T.ndim != 3 or T.shape[-1] != 3:
+            print("  SKIP %-24s 非 1-- 三分量笛卡尔张量 %s" % (spec, T.shape))
+            continue
         W_pred = onp.einsum("lm,iem->iel", EPS_A, onp.asarray(T, dtype=onp.complex128))
         I_xy = onp.sum(onp.abs(T[:, :, list(LK.CART_TRANSVERSE)]) ** 2, axis=-1)
         I_hl = onp.sum(onp.abs(W_pred[:, :, list(LK.HEL_TRANSVERSE)]) ** 2, axis=-1)
@@ -442,9 +447,16 @@ def main(argv=None):
                  if wanted else list(default_cases))
     run_equiv = ([c for c in default_equiv if c in wanted]
                  if wanted else list(default_equiv))
+    def _avail_basis(case_name):
+        import glob as _glob
+        for b in ("cartesian", "helicity_cascade"):
+            if _glob.glob(os.path.join(CASES, case_name, "tensors", "*", b, "*.npy")):
+                return b
+        return "cartesian"
+
     for name in args.case:
         if all(row[0] != name for row in run_cases):
-            run_cases.append((name, "cartesian", 0, 0))
+            run_cases.append((name, _avail_basis(name), 0, 0))
         if name not in run_equiv:
             run_equiv.append(name)
 

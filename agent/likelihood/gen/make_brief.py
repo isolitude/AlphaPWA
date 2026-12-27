@@ -51,6 +51,7 @@ except ModuleNotFoundError:                                # python < 3.11
 from agent.likelihood.build.resonances import (  # noqa: E402
     channels_of, family_spec, family_tie, family_tie_factors,
     load_config, node_leaves, spec_trees)
+from agent.likelihood import spin as _spin  # noqa: E402
 
 
 # ------------------------------------------------------------------ 小工具
@@ -278,14 +279,26 @@ def build_brief(case_dir):
             w("其中每个 `V` 有**自己的**传播子与 s（见 §4）。归一化因子见 §6。")
             w("")
         if ent:
-            w("* cartesian：`%s`，shape=`%s`，dtype=`%s`"
-              % (ent.get("cartesian_file"), ent.get("cartesian_shape"),
-                 ent.get("cartesian_dtype")))
+            if ent.get("cartesian_file"):
+                w("* cartesian：`%s`，shape=`%s`，dtype=`%s`"
+                  % (ent.get("cartesian_file"), ent.get("cartesian_shape"),
+                     ent.get("cartesian_dtype")))
+            else:
+                w("* cartesian：**没有这份 cache**（本 case 未声明 cartesian 表象）")
             if base_c:
                 w("* helicity_cascade：`%s`，shape=`%s`，dtype=`%s`"
                   % (ent.get("helicity_cascade_file"),
                      ent.get("helicity_cascade_shape"),
                      ent.get("helicity_cascade_dtype")))
+                rel_hc, _ = _tensor_file(case_dir, index, spec, "helicity_cascade")
+                sc_hc = _spin.load_sidecar(os.path.join(case_dir, rel_hc)) if rel_hc else None
+                if sc_hc and sc_hc.get("axes"):
+                    ax_desc = " × ".join(
+                        "%s%s" % (ax.get("particle") or ax.get("quantity"), ax.get("slots"))
+                        for ax in sc_hc["axes"])
+                    w("* 外自旋轴（`%s`）：%s（`%s.json` 仅供生成期参考，运行时不要读）"
+                      % (sc_hc.get("spin_basis", "-"), ax_desc,
+                         ent.get("helicity_cascade_file")))
             else:
                 w("* helicity_cascade：**没有这份 cache**（本 case 只能跑 ")
                 w("  cartesian；这是设计如此，不是缺产物）")
@@ -451,21 +464,88 @@ def build_brief(case_dir):
     # ------------------------------------------------ 7. 似然
     w("## 7. 要实现的式子")
     w("")
-    w("```")
-    w("V_i(e,k) = [prod_{j in props(i)} f_j(s_j(e))] * W_i(e,k)     # 先逐道乘线形")
-    w("A_R(e,k) = sum_{i in R} g_i * V_i(e,k)                       # 道相干，逐族")
-    w("A(e,k)   = sum_R A_R(e,k)                                    # 族间相干")
-    w("I(e)     = sum_{k in transverse} |A(e,k)|^2")
-    w("L        = -sum_{e in data} log I(e) + N_data * log( <I>_mc )")
-    w("```")
-    w("")
-    w("横向槽位（**承重**，写错不报错只是算错）：")
-    w("")
-    w("| basis | 末轴含义 | 取哪些槽位 | 张量 dtype |")
-    w("|---|---|---|---|")
-    w("| `cartesian` | 洛伦兹指标 (x,y,z) | `(0, 1)` = (x,y) | float64 |")
-    w("| `helicity_cascade` | 螺旋度槽位 (λ=+1,0,-1) | `(0, 2)` = (+1,−1) | complex128 |")
-    w("")
+    # 解析各表象的外自旋布局（判断是经典 1-- 三分量横向布局还是通用开自旋布局）
+    spin_layouts = {}
+    if fam_rows:
+        _fam0, spec_first, _chs0, ent0, _bc0, _bh0 = fam_rows[0]
+        _info_first = spec_trees(os.path.join(case_dir, "specs", _spec_stem(spec_first) + ".toml"))
+        for _b in ("cartesian", "helicity_cascade"):
+            if _b not in starts:
+                continue
+            _rel, _fname = _tensor_file(case_dir, index, spec_first, _b)
+            if not _rel:
+                continue
+            _shape = (ent0.get(_b + "_shape") if ent0 else None)
+            if _shape is None:
+                _p_arr = os.path.join(case_dir, _rel)
+                if os.path.exists(_p_arr):
+                    _shape = list(onp.load(_p_arr, mmap_mode="r").shape)
+            if _shape is None:
+                continue
+            _sc = _spin.load_sidecar(os.path.join(case_dir, _rel))
+            _dtype = ((ent0.get(_b + "_dtype") if ent0 else None)
+                      or ("complex128" if _b == "helicity_cascade" else "float64"))
+            spin_layouts[_b] = (
+                _spin.resolve_spin_layout(
+                    csec, _info_first, _b, _shape, sidecar=_sc, source=_rel),
+                _dtype,
+            )
+
+    is_legacy_ee = (
+        bool(spin_layouts)
+        and all((not ly["has_sidecar"]) and ly["mode"] == "ee_transverse"
+                and ly["component_shape"] == (3,)
+                for ly, _dt in spin_layouts.values())
+    )
+
+    if is_legacy_ee:
+        w("```")
+        w("V_i(e,k) = [prod_{j in props(i)} f_j(s_j(e))] * W_i(e,k)     # 先逐道乘线形")
+        w("A_R(e,k) = sum_{i in R} g_i * V_i(e,k)                       # 道相干，逐族")
+        w("A(e,k)   = sum_R A_R(e,k)                                    # 族间相干")
+        w("I(e)     = sum_{k in transverse} |A(e,k)|^2")
+        w("L        = -sum_{e in data} log I(e) + N_data * log( <I>_mc )")
+        w("```")
+        w("")
+        w("横向槽位（**承重**，写错不报错只是算错）：")
+        w("")
+        w("| basis | 末轴含义 | 取哪些槽位 | 张量 dtype |")
+        w("|---|---|---|---|")
+        w("| `cartesian` | 洛伦兹指标 (x,y,z) | `(0, 1)` = (x,y) | float64 |")
+        w("| `helicity_cascade` | 螺旋度槽位 (λ=+1,0,-1) | `(0, 2)` = (+1,−1) | complex128 |")
+        w("")
+    else:
+        w("```")
+        w("V_i(e,k) = [prod_{j in props(i)} f_j(s_j(e))] * W_i(e,k)     # 先逐道乘线形")
+        w("A_R(e,k) = sum_{i in R} g_i * V_i(e,k)                       # 道相干，逐族")
+        w("A(e,k)   = sum_R A_R(e,k)                                    # 族间相干")
+        w("I(e)     = sum_{k=0..K-1} |A(e,k)|^2                         # 对投影后的全部外自旋槽位求和")
+        w("L        = -sum_{e in data} log I(e) + N_data * log( <I>_mc )")
+        w("```")
+        w("")
+        w("外自旋投影与展平（**写死在 `load_data` 里**，运行时不要读 `.npy.json`）：")
+        w("")
+        w("| basis | 原始外自旋形状 | 初态极化 | 母粒子轴切片 (`axis=2`) | 展平宽度 `K` | dtype |")
+        w("|---|---|---|---|---|---|")
+        for _b, (ly, _dt) in spin_layouts.items():
+            _keep_txt = ("全部保留" if ly["keep_axis2"] is None
+                         else "`%s`（%s）" % (list(ly["keep_axis2"]), list(ly["active_mother"])))
+            w("| `%s` | `%s` | `%s` | %s | `%d` | %s |"
+              % (_b, list(ly["component_shape"]), ly["mode"], _keep_txt, ly["k"], _dt))
+        w("")
+        w("`load_data` 中的切片与展平示例：")
+        w("")
+        w("```python")
+        for _b, (ly, _dt) in spin_layouts.items():
+            w("# basis == %r" % _b)
+            if ly["keep_axis2"] is not None:
+                w("t = t[:, sl][:, :, %s]" % list(ly["keep_axis2"]))
+            else:
+                w("t = t[:, sl]")
+            if ly["needs_reshape"]:
+                w("t = t.reshape(t.shape[0], t.shape[1], %d)" % ly["k"])
+        w("```")
+        w("")
     w("⚠️ `I` 必须取 `|A|^2`（`re²+im²`），**不是** `Re(A)²`：耦合是复数，")
     w("纯实耦合时两者恰好相等，于是这个 bug 会被掩盖到用上复相位为止。")
     w("")

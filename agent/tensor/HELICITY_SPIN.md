@@ -98,7 +98,13 @@ amplitude = HC.chain_amplitude(
 
 ## 与拟合端的接口范围
 
-新缓存需由似然显式接入全部外线自旋轴。现有 `agent.likelihood.reference` 仍按 $e^+e^-\to\psi$ 的约定截取两个横向槽位，不能直接加载这个外线自旋张量。新增模式目前完成振幅缓存生成；通用 likelihood 的自旋元数据接入、论文的全部共振和非共振线形、CP 共轭数据联合拟合及效率参数化属于后续分析接入。
+`agent/likelihood`（`spin.py`、`reference.py`、`build/case.py`、`build/resonances.py`、`gen/make_brief.py`、`verify/*`、`fit.py`）已支持读取 `<chain>_spin.npy` 及其 `.npy.json` sidecar 元数据，并可在 `case.toml` 的 `[case]` 段配置初态极化：
+
+- `polarization = "ee_transverse"`（顶层 $1^{--}$ 默认）：对母粒子自旋轴 `axis=2` 取 `[0, 2]`（$m = \pm 1$），对应正负电子对撞束流 $z$ 轴横向极化；
+- `polarization = "unpolarized"`（其余 $J_{\text{top}}$ 如 $0^-$、$1/2^+$ 默认）：保留全部母粒子自旋槽位；
+- `mother_spins = [...]`：显式指定保留的母粒子自旋投影子集（与 `polarization` 二选一）。
+
+`normalize_scale` 仍在投影前原始张量上计算；投影后的母粒子槽位与全部末态开自旋轴在 `load_data` 中展平为单一末尾指标 `K`（`(n_ch, N, K)`），后续相干求和、非相干模方和、解析梯度与多卡分片无需改动。单基 `jacob_wick` 案例在 `verify_impl` 中自动跳过无缓存的 `cartesian` 基（判据为 `38/38`）。`agent/likelihood/verify/verify_open_spin.py` 端到端覆盖 $0^-$（$D^0\to K_S^0\pi^+\pi^-$）、$1/2^+$（$\Lambda_c^+\to p K^-\pi^+$）和 $1^{--}$ 横向极化重子末态（$\psi(3686)\to p\bar p\pi^0$）三种拓扑并与原生 `tf-pwa@dev` 对拍。
 
 共同 canonical spin 基与论文式 (1) 的共同螺旋度基是不同表象。本实现已验证 SU(2) 双覆盖、两费米子单态、阈值三链重耦合、极化 $\Lambda$ 的解析角分布，以及三链干涉在整体旋转和 boost 下的不变性；尚未与作者的完整振幅代码做逐事例对拍，因此示例不能视为论文拟合结果的复现。
 

@@ -76,7 +76,10 @@ kernel = "covariant"
 [[basis]]
 name   = "helicity_cascade"
 kernel = "helicity_cascade"
-wn     = true                  # 乘 Chung Eq.64 的 W^n；默认 false
+wn     = true                  # 旧 chung 模式乘 Chung Eq.64 的 W^n；默认 false
+# 或启用 Jacob–Wick（支持半整数自旋、开外自旋、0- 母粒子与固定螺旋度分析器，要求 wn=false）：
+# formalism          = "jacob_wick"
+# add_covariant_term = false   # 整数自旋 LS 顶点可设 true，同时开启 Chung f 与 W^n
 ```
 
 ## 4. `case.toml` 字段表
@@ -89,6 +92,9 @@ n_events = 20000               # 单文件布局下 tf-pwa 造多少事例
 seed = 2
 coupling_scale = 0.1           # 耦合初值量级
 coupling_init = "uniform"      # "balanced"：按张量量级配平（差 8 个数量级时用）
+# 初态极化（可选，二选一；缺省时 1-- 为 ee_transverse，其余为 unpolarized）：
+# polarization = "ee_transverse"   # 或 "unpolarized"
+# mother_spins = [-1, 1]           # 显式指定保留的母粒子自旋投影槽位
 
 # 可选：多来源四动量（data / mc / truth 各一份文件）
 [[p4]]
@@ -171,7 +177,7 @@ likelihood 里实现，关了就一行都不要写。
 | basis | 产物 | 能出什么 | 限制 |
 |---|---|---|---|
 | `cartesian` / kernel `covariant` | 实张量 | 有手写 `chains/<chain>/<channel>.py` 的链 | 缺函数 = `LookupError`；置换族通常没有 |
-| `helicity_cascade` | 复张量（dplex） | 任意树深、逐节点 `(l,s)`、W^n | 没有 omega 的“同树”限制 |
+| `helicity_cascade` | 复张量（dplex） | 任意树深、逐节点 `(l,s)`、`W^n`；`formalism = "jacob_wick"` 支持半整数自旋、开外自旋与 $0^-$ 母粒子 | 没有 omega 的“同树”限制；`jacob_wick` 要求带自旋/中间态粒子有正质量且每波每顶点单一 `(l,s)` |
 | `helicity` / kernel `helicity` | 复张量 | `EPS_A ∘ covariant` | 与 cartesian 同源，不算独立实现 |
 | `omega` | 复张量 | 旧内核 | 树深 ≤ 2 且所有道同一棵树；违反时 spec 直接拒绝 |
 

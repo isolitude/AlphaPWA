@@ -59,6 +59,8 @@ from agent.likelihood.formulas.propagators import bounds as prop_bounds      # n
 from agent.likelihood.formulas.propagators import evaluate as prop_evaluate  # noqa: E402
 from agent.likelihood.formulas.propagators import required as _prop_required # noqa: E402
 from agent.likelihood.build import p4 as _p4                                # noqa: E402
+from agent.likelihood.build.resonances import spec_trees as _spec_trees      # noqa: E402
+from agent.likelihood import spin as _spin                                   # noqa: E402
 
 try:
     import tomllib as _toml
@@ -295,14 +297,20 @@ class Case:
             src = _cache_path(case_dir, self.index, fam["spec"], basis,
                               self.p4["primary"])
             arr = onp.load(src)
-            if arr.ndim != 3:
-                raise SystemExit("%s 的 rank=%d，期望 3 (n_ch, N, k)"
+            if arr.ndim < 3:
+                raise SystemExit("%s 的 rank=%d，期望 >= 3 (n_ch, N, *spin_axes)"
                                  % (src, arr.ndim))
             if arr.shape[0] != n_ch:
                 raise SystemExit(
                     "%s 有 %d 个道，但 spec 里 %d 个 [[channel]] —— "
                     "改了 spec 却没重跑 case.py build --only tensors"
                     % (src, arr.shape[0], n_ch))
+            spec_info = _spec_trees(os.path.join(case_dir, "specs",
+                                                 _spec_stem(fam["spec"]) + ".toml"))
+            sidecar = _spin.load_sidecar(src)
+            spin_layout = _spin.resolve_spin_layout(
+                self.case.get("case") or {}, spec_info, basis, arr.shape,
+                sidecar=sidecar, source=src)
             # ---- 共用耦合（`case.toml` 的 `tie`：字符串或 `{ lead, sign/factor }`）----
             # tf-pwa 的 `var_equal` / `from_trans`：跟随道乘领头道的复耦合 × sign。
             # 跟随道在参数表里没有行；`expand[i]` = 道 i 用第几个**独立**耦合。
@@ -351,17 +359,24 @@ class Case:
                 # 每个独立耦合的**领头道**在张量里的下标（归一化因子取它的）
                 "owner_ch": tuple(chans.index(ch) for ch in owners),
                 "source": src, "tensor": arr, "n_ch": n_ch,
-                "k": arr.shape[-1], "is_complex": bool(onp.iscomplexobj(arr)),
+                "raw_shape": tuple(arr.shape), "spin_layout": spin_layout,
+                "k": spin_layout["k"], "is_complex": bool(onp.iscomplexobj(arr)),
                 "meta": fam,
             }
             self.families.append(rec)
 
-        # 所有族必须共享同一套槽位语义（复/实）
+        # 所有族必须共享同一套槽位语义（复/实）与外自旋基/轴顺序
         kinds = {f["is_complex"] for f in self.families}
         if len(kinds) != 1:
             raise SystemExit("同一个 case 里混了实数与复数 cache：%s"
                              % [(f["name"], f["is_complex"]) for f in self.families])
         self.is_complex = kinds.pop()
+        sigs = {f["spin_layout"]["signature"] for f in self.families}
+        if len(sigs) != 1:
+            raise SystemExit(
+                "同一个 case 各族的外自旋基或末态自旋轴顺序不一致，无法相干求和：%s"
+                % [(f["name"], f["spin_layout"]["signature"]) for f in self.families])
+        self.spin_sliced = True
 
         # ---- 份额约束（`kk_dis` 的 C_frac = 1000·(f_total - 1.1)²）----
         # `case.toml` 的 [case] 段：
@@ -430,23 +445,28 @@ class Case:
         loaded = {}
         raw = {}
 
-        def _norm(spec, key, path, n_ch, share=None):
-            """读 + 归一化一份 cache；同一 (spec, key, share) 只做一次。
+        def _norm(spec, key, path, n_ch, spin_layout, share=None):
+            """读 + 归一化一份 cache；同一 (spec, key, keep, k, share) 只做一次。
 
             `share[i]` = 道 i 的归一化因子取第几道的（共用耦合时 = 领头道）。
             共用一个 g 的两棵树**必须**用同一个因子：`g·(s₁T₁R₁ + s₂T₂R₂)`
             在 s₁ ≠ s₂ 时就不再是原来那个模型（只差一个整体常数才能被 g 吸收）。
             """
-            k = (spec, key, share)
+            k = (spec, key, spin_layout["keep_axis2"], spin_layout["k"], share)
             if k in loaded:
                 return loaded[k]
             if path not in raw:
                 raw[path] = onp.load(path)
             a = raw[path]
-            if a.ndim != 3 or a.shape[0] != n_ch:
+            if a.ndim < 3 or a.shape[0] != n_ch:
                 raise SystemExit("%s 的形状 %s 与 %d 个道不符"
                                  % (path, a.shape, n_ch))
-            pk = (spec, self.p4["primary"], share)
+            if tuple(a.shape[2:]) != spin_layout["component_shape"]:
+                raise SystemExit("%s 的外自旋形状 %s 与主 source %s 不符"
+                                 % (path, tuple(a.shape[2:]),
+                                    spin_layout["component_shape"]))
+            pk = (spec, self.p4["primary"], spin_layout["keep_axis2"],
+                  spin_layout["k"], share)
             if key == self.p4["primary"]:
                 sc = (normalize_scale(a) if self.normalize
                       else onp.ones(a.shape[0]))
@@ -460,18 +480,14 @@ class Case:
                 if pk not in loaded:
                     _norm(spec, self.p4["primary"],
                           _cache_path(self.dir, self.index, spec, self.basis,
-                                      self.p4["primary"]), n_ch, share)
+                                      self.p4["primary"]), n_ch, spin_layout, share)
                 sc = loaded[pk]["scale"]
-            arr = (a * sc[:, None, None].astype(a.dtype) if self.normalize else a)
-            # ---- 只留**用得到**的横向槽位 ----
-            # 协变 cache 存 3 个末轴 (x,y,z)，似然只取 (x,y)；级联 cache 存
-            # (λ=+1,0,-1)，只取 (±1)。留着那一列会让**一次 einsum 白算 1/3**
-            # （实测 `psi_phif_4k` 120 万事例：step 124.3 → 83.5 ms，-33%）。
-            # 在**进 jit 之前**切掉，而不是在似然里 `amp[:, (0,1)]`：
-            # 后者的 einsum 仍然按 3 列算，XLA 不会替你收窄。
-            keep = HEL_TRANSVERSE if self.is_complex else CART_TRANSVERSE
-            if arr.shape[-1] > max(keep):
-                arr = arr[..., list(keep)]
+            arr = _spin.scale_raw_tensor(a, sc) if self.normalize else a
+            # ---- 投影母粒子自旋轴并展平剩余外自旋轴到单一末尾指标 K ----
+            # 协变 cache 存 (x,y,z) 投影到 (x,y)；旧级联 cache 存 (λ=-1,0,+1)
+            # 投影到 (±1)；Jacob–Wick 开自旋 cache 按 polarization / mother_spins
+            # 投影母粒子轴并保留全部末态自旋轴，reshape 成 (n_ch, N, K)。
+            arr = _spin.project_and_flatten(arr, spin_layout)
             loaded[k] = {"arr": arr, "scale": sc, "n": int(a.shape[1])}
             return loaded[k]
 
@@ -479,7 +495,8 @@ class Case:
             spec, n_ch = fam["meta"]["spec"], fam["n_ch"]
             share = (None if fam["expand"] is None
                      else tuple(fam["owner_ch"][j] for j in fam["expand"]))
-            ent = _norm(spec, self.p4["primary"], fam["source"], n_ch, share)
+            ent = _norm(spec, self.p4["primary"], fam["source"], n_ch,
+                        fam["spin_layout"], share)
             fam["tensor"] = ent["arr"]
             if self.normalize:
                 # 振幅：`A = g_raw · T`。归一化后张量是 `T·s`
@@ -502,7 +519,8 @@ class Case:
             for role, lay in self.p4_layout.items():
                 path = _cache_path(self.dir, self.index, spec, self.basis,
                                    lay["key"])
-                src_ent = _norm(spec, lay["key"], path, n_ch, share)
+                src_ent = _norm(spec, lay["key"], path, n_ch,
+                                fam["spin_layout"], share)
                 if lay["stop"] > src_ent["n"]:
                     raise SystemExit(
                         "role=%s 要事例 [%d,%d)，但 %s 只有 %d 个 —— "
@@ -831,27 +849,13 @@ def _intensity(amp, is_complex):
 
 
 def _tensor_magnitude(arr):
-    """逐 (道, 事例) 的张量模长 —— 与 `kk_dis` 的 `_cached_tensor_magnitude` 同定义。
-
-    cartesian `(n_ch, N, k)` 实 -> sqrt(sum_k T_k^2)
-    helicity  `(n_ch, N, k)` 复 -> sqrt(sum_k (Re^2 + Im^2))
-    """
-    if onp.iscomplexobj(arr):
-        return onp.sqrt(onp.sum(arr.real ** 2 + arr.imag ** 2, axis=-1))
-    return onp.sqrt(onp.sum(arr ** 2, axis=-1))
+    """逐 (道, 事例) 的张量模长（支持任意 `ndim >= 3` 开自旋张量）。"""
+    return _spin.tensor_magnitude(arr)
 
 
 def normalize_scale(arr):
-    """每道一个归一化因子 `1/mean_e(|T_c(e)|)`，对**整份张量**取平均。
-
-    `kk_dis` 用的是 `mc_` 段（它 data/mc 是两个独立文件）。这里每族只有
-    一份张量，取全份更稳：归一化因子于是成为产物的**固有属性**，不随
-    `--n-data/--n-mc` 变，同一份 cache 永远给同一个因子。
-
-    模长恒为 0 的道（整道为零）没有自然量级，因子取 1（不除零）。
-    """
-    m = onp.mean(_tensor_magnitude(arr), axis=1)      # (n_ch,)
-    return onp.where(m > 0, 1.0 / onp.where(m > 0, m, 1.0), 1.0)
+    """每道一个归一化因子 `1/mean_e(|T_c(e)|)`，在投影前原始张量上计算。"""
+    return _spin.normalize_scale(arr)
 
 
 def fractions(c, x, prefix=None):

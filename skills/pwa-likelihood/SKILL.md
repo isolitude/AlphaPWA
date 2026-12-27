@@ -77,7 +77,7 @@ $PY -c "import jax; print(jax.__version__, jax.devices())"
 | basis | 适用 | 限制 |
 |---|---|---|
 | `cartesian`（kernel `covariant`） | 有手写协变道函数 `agent/tensor/chains/<chain>/<channel>.py` 的链 | 没有道函数就 `LookupError`；置换族通常没有 |
-| `helicity_cascade` | 通用，任意树深、逐节点 `(l,s)`、W^n | 产物是复数（dplex 两实数） |
+| `helicity_cascade` | 通用，任意树深、逐节点 `(l,s)`、`W^n`；设 `formalism = "jacob_wick"` 支持半整数自旋、开外自旋与 $0^-$ 母粒子 | 产物是复数（dplex 两实数）；`jacob_wick` 输出 `<chain>_spin.npy` + `.npy.json`，在 `load_data` 中按简报投影展平为 `(n_ch, N, K)` |
 | `omega` | 旧内核 | 树深 ≤ 2 且**所有道共用同一棵树**，否则静默错（spec 会拒绝） |
 
 新 case 默认出 `cartesian` + `helicity_cascade` 两份；同一顶点约定下两者只差逐道常数 $k_a$，
@@ -89,7 +89,7 @@ $PY -c "import jax; print(jax.__version__, jax.devices())"
 * **spec**（`agent/tensor/specs/*.toml` 或 `<case>/specs/`）：`[chain]` +
   `[input]` + `[particles.*]` + `[[channel]]` + `[[basis]]`。
   字段表见 `references/channels-and-config.md` §3。
-* **case.toml**（人手写，生成器只读不写）：`[case]` +
+* **case.toml**（人手写，生成器只读不写）：`[case]`（可选 `polarization = "ee_transverse" | "unpolarized"` 或 `mother_spins = [...]`）+
   可选 `[[p4]]`（data/mc/truth 各一份文件）+ `[[family]]`。
   字段表与传播子目录见 `references/channels-and-config.md` §4–§5。
 
@@ -157,8 +157,8 @@ agent 的判据就是自己跑 `verify_impl` 直到 PASS，并把输出写进
 * **R2 用公式函数**：`dplex.BW`、`propagators.*`，不要自己 `evaluate("BW")`。
 * **R3 只属于这个 case**：不 import 别的 case。
 * 振幅：先逐道乘线形，再逐族对道相干求和，最后族间相干：
-  `I(e) = Σ_k |Σ_R Σ_i g_i·scale_R[i]·f_i·W_i|²`，取横向槽位
-  （cartesian `(0,1)`；helicity `(0,2)`）。
+  `I(e) = Σ_k |Σ_R Σ_i g_i·scale_R[i]·f_i·W_i|²`。经典 `1-- → 标量` 取横向槽位
+  （cartesian `(0,1)`；helicity `(0,2)`）；`jacob_wick` 开自旋 / `0-` / 半整数案例按简报 §7 投影母粒子轴并展平为 `K` 列。
 * `g_i·scale` 的 `scale` 来自 `fit_start.<basis>.toml` 的 `[scale]`，
   **不要自己算 1/mean|T|、不要换 x0**。
 * `n_data=0`/`n_mc=0` = 全部；超过总数截断。单文件切分：

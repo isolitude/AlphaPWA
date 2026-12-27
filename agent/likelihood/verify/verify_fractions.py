@@ -55,11 +55,14 @@ def reference_fractions(c, x, prefix="t_data"):
     """
     cpls = [onp.asarray(g) for g in c.unpack(x)]
     prop = c.prop_eval(x, prefix) if getattr(c, "prop", None) else {}
-    # 横向槽位：`Case` 装载时已把末轴切到两列，此时取全部列；
-    # 原 3 列布局才用 `*_TRANSVERSE` 的原始下标。
-    keep = list(LK.HEL_TRANSVERSE if c.is_complex else LK.CART_TRANSVERSE)
+    # 槽位：`Case` 装载时已完成母粒子投影并展平为 `K` 列（`spin_sliced=True`），
+    # 此时取全部列；旧 3 列布局才用 `*_TRANSVERSE` 的原始下标。
     width = onp.shape(c.families[0][prefix])[-1]
-    K = list(range(width)) if width == len(keep) else keep
+    if getattr(c, "spin_sliced", False):
+        K = list(range(width))
+    else:
+        keep = list(LK.HEL_TRANSVERSE if c.is_complex else LK.CART_TRANSVERSE)
+        K = list(range(width)) if width == len(keep) else keep
 
     # 逐族振幅：A_R(e,k) = sum_i g_i f_i W_i
     per_family = []
@@ -360,11 +363,19 @@ def main(argv=None):
                  if wanted else list(default_cases))
     run_prior = ([row for row in default_prior if row[0] in wanted]
                  if wanted else list(default_prior))
+    def _avail_basis(case_name):
+        import glob as _glob
+        for b in ("cartesian", "helicity_cascade"):
+            if _glob.glob(os.path.join(CASES, case_name, "tensors", "*", b, "*.npy")):
+                return b
+        return "cartesian"
+
     for name in args.case:
+        ab = _avail_basis(name)
         if all(row[0] != name for row in run_cases):
-            run_cases.append((name, "cartesian"))
+            run_cases.append((name, ab))
         if all(row[0] != name for row in run_prior):
-            run_prior.append((name, "cartesian"))
+            run_prior.append((name, ab))
 
     for case, basis in run_cases:
         check_case(case, basis)

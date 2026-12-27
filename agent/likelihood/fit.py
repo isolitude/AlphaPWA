@@ -129,7 +129,9 @@ def place_data(data, mesh):
         if role is not None and n_dev > 1:
             n = sizes[role]
             axes = [i for i, d in enumerate(arr.shape) if d == n]
-            axis = axes[-1]                       # 事例轴在后（前面是 dplex/道轴）
+            axis = ((arr.ndim - 2)
+                    if (len(axes) > 1 and arr.ndim in (3, 4) and arr.shape[-2] == n)
+                    else axes[-1])                # 事例轴在后（前面是 dplex/道轴）
             if n % n_dev == 0:
                 parts = [None] * arr.ndim
                 parts[axis] = "event"
@@ -219,8 +221,8 @@ def main(argv=None):
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("case_dir")
     ap.add_argument("--impl", default="", help="缺省 <case_dir>/likelihood.py")
-    ap.add_argument("--basis", default="cartesian",
-                    choices=("cartesian", "helicity_cascade"))
+    ap.add_argument("--basis", default="auto",
+                    choices=("auto", "cartesian", "helicity_cascade"))
     ap.add_argument("--n-data", type=int, default=0, help="0 = 全部")
     ap.add_argument("--n-mc", type=int, default=0, help="0 = 全部")
     ap.add_argument("--x0", default="", help="起点 .npy（缺省 impl.initial_args）")
@@ -254,6 +256,16 @@ def main(argv=None):
             print(msg, flush=True)
 
     case_dir = os.path.abspath(args.case_dir)
+    if args.basis == "auto":
+        import glob as _glob
+        if (os.path.exists(os.path.join(case_dir, "params", "fit_start.cartesian.toml"))
+                or _glob.glob(os.path.join(case_dir, "tensors", "*", "cartesian", "*.npy"))):
+            args.basis = "cartesian"
+        elif (os.path.exists(os.path.join(case_dir, "params", "fit_start.helicity_cascade.toml"))
+              or _glob.glob(os.path.join(case_dir, "tensors", "*", "helicity_cascade", "*.npy"))):
+            args.basis = "helicity_cascade"
+        else:
+            args.basis = "cartesian"
     impl = load_impl(args.impl or os.path.join(case_dir, "likelihood.py"))
     # 在 CPU 上读：生成代码里若有 jnp 调用，也不会先把全量数据落到 GPU0
     try:
