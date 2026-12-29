@@ -1,0 +1,63 @@
+# BESIII BAM-00913: J/psi(1--) -> Lambda(1810)(1/2+) + Sigmabar0(1/2-), Lambda(1810) -> Lambda(1/2+) + eta(0-)
+# Barrier radius: R_paper = 0.73 fm => d = 0.73 / 0.197321 = 3.6995555465459834 GeV^-1
+
+[chain]
+name = "jpsi_lam1810"
+top = "Jpsi"
+l_max = 3
+check_channels = true
+psi_from = "event"
+
+[input]
+keys = ["Lam", "Sigmabar", "Eta"]
+layout = "x,y,z,E"
+
+[particles.Jpsi]
+J = 1
+mass = 3.096900
+parity = -1
+daughters = ["lam1810", "Sigmabar"]
+barrier_radius = 3.6995555465459834
+barrier_no_q0 = true
+barrier_factor_norm = false
+
+[particles.lam1810]
+J = 0.5
+mass = 1.8815
+parity = 1
+daughters = ["Lam", "Eta"]
+barrier_radius = 3.6995555465459834
+barrier_no_q0 = true
+barrier_factor_norm = false
+
+[particles.Lam]
+J = 0.5
+mass = 1.115683
+parity = 1
+
+[particles.Sigmabar]
+J = 0.5
+mass = 1.192642
+parity = -1
+
+[particles.Eta]
+J = 0
+mass = 0.547862
+parity = -1
+
+[[channel]]
+name = "lam1810_l0s1"
+l = 0
+s = 1
+ls = { Jpsi = [[0, 1]], lam1810 = [[1, 0.5]] }
+
+[[channel]]
+name = "lam1810_l2s1"
+l = 2
+s = 1
+ls = { Jpsi = [[2, 1]], lam1810 = [[1, 0.5]] }
+
+[[basis]]
+name = "helicity_cascade"
+kernel = "helicity_cascade"
+formalism = "jacob_wick"

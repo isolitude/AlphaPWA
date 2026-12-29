@@ -1,0 +1,46 @@
+[
+  {
+    "spec": "jpsi_lam1670",
+    "basis": "helicity_cascade",
+    "key": "default",
+    "roles": [
+      "data",
+      "mc",
+      "truth"
+    ],
+    "file": "jpsi_lam1670_spin.npy",
+    "shape": [
+      2,
+      20000,
+      3,
+      2,
+      2
+    ],
+    "dtype": "complex128",
+    "seconds": 3.92,
+    "finite": true,
+    "max": 0.12258454760344088
+  },
+  {
+    "spec": "jpsi_lam1810",
+    "basis": "helicity_cascade",
+    "key": "default",
+    "roles": [
+      "data",
+      "mc",
+      "truth"
+    ],
+    "file": "jpsi_lam1810_spin.npy",
+    "shape": [
+      2,
+      20000,
+      3,
+      2,
+      2
+    ],
+    "dtype": "complex128",
+    "seconds": 3.76,
+    "finite": true,
+    "max": 0.09406011620167218
+  }
+]

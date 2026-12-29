@@ -1,0 +1,93 @@
+# 由 agent.likelihood.build.case 生成（不要手改；改 case.toml 后重跑 build）
+# 归一化坐标下的拟合起点：x[i] = [[free]][i].value
+# 张量按 [scale] 逐道缩放：T_i -> scale[i] * T_i
+basis = "helicity_cascade"
+n_free = 12
+
+[scale]
+lam1670 = [6.5316017154936361, 6.5316017154936361]
+lam1810 = [7.3669062923898885, 225.00330099839209]
+
+[[free]]
+i = 0
+arg_index = 0
+path = "resonances.lam1670.propagators.R.mass"
+value = 1.6688000000000001
+error = 0.083440000000000014
+
+[[free]]
+i = 1
+arg_index = 1
+path = "resonances.lam1670.propagators.R.width"
+value = 0.052699999999999997
+error = 0.0026350000000000002
+
+[[free]]
+i = 2
+arg_index = 2
+path = "couplings.lam1670.lam1670_l1s0.const"
+value = 0.18022635454772323
+error = 0.00030620360626946877
+
+[[free]]
+i = 3
+arg_index = 3
+path = "couplings.lam1670.lam1670_l1s0.theta"
+value = 0.08670906023270214
+error = 0.00030620360626946877
+
+[[free]]
+i = 4
+arg_index = 4
+path = "couplings.lam1670.lam1670_l1s1.const"
+value = 0.065805394144524229
+error = 0.00030620360626946877
+
+[[free]]
+i = 5
+arg_index = 5
+path = "couplings.lam1670.lam1670_l1s1.theta"
+value = 0.18886410485183208
+error = 0.00030620360626946877
+
+[[free]]
+i = 6
+arg_index = 6
+path = "resonances.lam1810.propagators.R.mass"
+value = 1.8815
+error = 0.094075000000000006
+
+[[free]]
+i = 7
+arg_index = 7
+path = "resonances.lam1810.propagators.R.width"
+value = 0.082400000000000001
+error = 0.0041200000000000004
+
+[[free]]
+i = 8
+arg_index = 8
+path = "couplings.lam1810.lam1810_l0s1.const"
+value = 0.10233729714318714
+error = 0.00027148438172289858
+
+[[free]]
+i = 9
+arg_index = 9
+path = "couplings.lam1810.lam1810_l0s1.theta"
+value = -0.17183444827340941
+error = 0.00027148438172289858
+
+[[free]]
+i = 10
+arg_index = 10
+path = "couplings.lam1810.lam1810_l2s1.const"
+value = 0.038103021518722642
+error = 8.8887584809890961e-06
+
+[[free]]
+i = 11
+arg_index = 11
+path = "couplings.lam1810.lam1810_l2s1.theta"
+value = 0.19633685275857857
+error = 8.8887584809890961e-06

@@ -177,7 +177,11 @@ _FORBIDDEN = [
     ("baseline", "读基准文件（不许凑数）"),
     ("verify_impl", "依赖验证脚本"),
 ]
-_CROSS_IMPORT = re.compile(r"^\s*(?:from|import)\s+(psi_\w*|likelihood_\w+)")
+_CROSS_IMPORT = re.compile(
+    r"^\s*(?:from\s+(?:\.+|\S*\b(?:cases|psi_\w+|ee_\w+|jpsi_\w+))\S*\s+import\s+\S+"
+    r"|(?:from|import)\s+(?:psi_\w*|ee_\w*|jpsi_\w*|likelihood_\w+))",
+    re.M,
+)
 
 #: 这些调用名算"读文件"。用 ast 只看**真的读**的地方：注释与 docstring 里
 #: 提到 `case.toml` 是允许的（本仓库的注释风格就会提），而 `open("case.toml")`
@@ -219,7 +223,7 @@ def static_checks(rep, path, reference_paths=()):
         rep.check("rules", "no %s" % pat.rstrip("/"), pat not in by_pat, why)
     hit = _CROSS_IMPORT.search(code)
     rep.check("rules", "no cross-case import", hit is None,
-              "" if hit is None else "import 了 %r（R3）" % hit.group(1))
+              "" if hit is None else "import 了 %r（R3）" % hit.group(0).strip())
     rep.check("rules", "uses jax", ("import jax" in src) or ("from jax" in src),
               "必须走 jax，否则没有梯度")
     rep.check("rules", "no markdown fences", "```" not in src, "文件里不能有 ``` 围栏")
@@ -652,6 +656,7 @@ def main(argv=None):
     if not args.no_static:
         refs = sorted(set(
             _glob.glob(os.path.join(_paths.REFERENCE_TEMPLATES, "*.py"))
+            + _glob.glob(os.path.join(case_dir, "likelihood_*.py"))
             + [_paths.REFERENCE_IMPL]
         ))
         static_checks(rep, impl_path, [r for r in refs if r and os.path.exists(r)])

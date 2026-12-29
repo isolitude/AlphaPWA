@@ -1,0 +1,107 @@
+# Reference tf-pwa@dev configuration for BESIII BAM-00913
+# J/psi -> eta Lambda Sigma0bar + c.c. (Phys. Rev. D, DOI: 10.1103/njqp-5kg6, 2026-07-07)
+#
+# Matched to AlphaPWA `jacob_wick` tensor cache at the paper's exact barrier radius:
+#   R_paper = 0.73 fm, hbar*c = 0.197321 GeV*fm
+#   decay_d = 0.73 / 0.197321 = 3.6995555465459834 GeV^-1
+#
+# Nominal 2-resonance solution (PRD Table II / Memo Table 4):
+#   0-1) Lambda(1670) (J^P = 1/2-, M = 1.6688 GeV, Gamma = 0.0527 GeV, BW, floating):
+#        J/psi(1-) -> Lambda(1670)(1/2-) + Sigmabar(1/2-) : (L,S) = (1,0), (1,1)
+#        Lambda(1670)(1/2-) -> Lambda(1/2+) + Eta(0-)     : (L,S) = (0,1/2)
+#   2-3) Lambda(1810) (J^P = 1/2+, M = 1.8815 GeV, Gamma = 0.0824 GeV, BW, floating):
+#        J/psi(1-) -> Lambda(1810)(1/2+) + Sigmabar(1/2-) : (L,S) = (0,1), (2,1)
+#        Lambda(1810)(1/2+) -> Lambda(1/2+) + Eta(0-)     : (L,S) = (1,1/2)
+#
+# Implementation conventions:
+#   - `no_q0: true` matches `barrier_no_q0 = true` in AlphaPWA specs so that floating
+#     resonance mass gradients (dL/dm0) match exact tf-pwa ConfigLoader at non-stationary
+#     points (for fixed m0, `no_q0: true` differs from paper Eq. (2) `q^l B'_l(q,q0,d)`
+#     only by an event-independent constant per channel; see `config_paper_r073.yml`).
+#   - `add_covariant_term: false` (half-integer spins; paper Eq. (2) uses pure Jacob-Wick LS).
+#   - `center_mass: true`, `align_ref: center_mass`, `r_boost: true`, `random_z: false`,
+#     `cp_trans: false` align open external spins (Lam, Sigmabar) to `canonical_top_rest`.
+#   - `float: mg` unlocks (mass, width) on both resonances (tied across the 2 LS chains
+#     per resonance via `var_equal`), giving 4*2 - 2 + 2*2 = 10 trainable vars.
+
+data:
+  dat_order: [Lam, Sigmabar, Eta]
+  data: [data.dat]
+  phsp: [phsp.dat]
+  nevt: 2000
+  center_mass: true
+  align_ref: center_mass
+  r_boost: true
+  random_z: false
+  cp_trans: false
+
+decay:
+  Jpsi:
+    - [lam1670_l1s0, Sigmabar, {ls_list: [[1, 0]], no_q0: true, barrier_factor_norm: false, add_covariant_term: false}]
+    - [lam1670_l1s1, Sigmabar, {ls_list: [[1, 1]], no_q0: true, barrier_factor_norm: false, add_covariant_term: false}]
+    - [lam1810_l0s1, Sigmabar, {ls_list: [[0, 1]], no_q0: true, barrier_factor_norm: false, add_covariant_term: false}]
+    - [lam1810_l2s1, Sigmabar, {ls_list: [[2, 1]], no_q0: true, barrier_factor_norm: false, add_covariant_term: false}]
+  lam1670_l1s0: [Lam, Eta, {ls_list: [[0, 0.5]], no_q0: true, barrier_factor_norm: false, add_covariant_term: false}]
+  lam1670_l1s1: [Lam, Eta, {ls_list: [[0, 0.5]], no_q0: true, barrier_factor_norm: false, add_covariant_term: false}]
+  lam1810_l0s1: [Lam, Eta, {ls_list: [[1, 0.5]], no_q0: true, barrier_factor_norm: false, add_covariant_term: false}]
+  lam1810_l2s1: [Lam, Eta, {ls_list: [[1, 0.5]], no_q0: true, barrier_factor_norm: false, add_covariant_term: false}]
+
+particle:
+  $top:
+    Jpsi:
+      J: 1
+      P: -1
+      spins: [-1, 1]
+      mass: 3.096900
+  $finals:
+    Lam:
+      J: 0.5
+      P: 1
+      mass: 1.115683
+    Sigmabar:
+      J: 0.5
+      P: -1
+      mass: 1.192642
+    Eta:
+      J: 0
+      P: -1
+      mass: 0.547862
+  lam1670_l1s0:
+    J: 0.5
+    P: -1
+    mass: 1.6688
+    width: 0.0527
+    model: BW
+    float: mg
+  lam1670_l1s1:
+    J: 0.5
+    P: -1
+    mass: 1.6688
+    width: 0.0527
+    model: BW
+    float: mg
+  lam1810_l0s1:
+    J: 0.5
+    P: 1
+    mass: 1.8815
+    width: 0.0824
+    model: BW
+    float: mg
+  lam1810_l2s1:
+    J: 0.5
+    P: 1
+    mass: 1.8815
+    width: 0.0824
+    model: BW
+    float: mg
+
+constrains:
+  decay:
+    fix_chain_idx: 0
+    fix_chain_val: 1.0
+    decay_d: 3.6995555465459834
+  var_equal:
+    - [lam1670_l1s0_mass, lam1670_l1s1_mass]
+    - [lam1670_l1s0_width, lam1670_l1s1_width]
+    - [lam1810_l0s1_mass, lam1810_l2s1_mass]
+    - [lam1810_l0s1_width, lam1810_l2s1_width]

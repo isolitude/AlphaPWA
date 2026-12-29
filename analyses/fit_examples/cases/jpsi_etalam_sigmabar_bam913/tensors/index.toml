@@ -1,0 +1,61 @@
+# 由 agent.likelihood.build.case 生成：实测事实（形状/文件名/dtype）。不要手改。
+# 人手写的输入在 case.toml。
+
+# 一个 case 可以有多份 cache：data / mc / truth 用不同四动量文件时，
+# 每份文件一套张量。`[[family]]` 里记的是**主 source**（含 data 的那份）
+# 的文件名（向后兼容）；完整的映射见文件末尾的 [[cache]]。
+
+[case]
+name = "jpsi_etalam_sigmabar_bam913"
+p4_mode = "split"
+
+[[family]]
+name = "lam1670"
+spec = "jpsi_lam1670"
+helicity_cascade_file = "jpsi_lam1670_spin.npy"
+helicity_cascade_shape = [2, 20000, 3, 2, 2]
+helicity_cascade_dtype = "complex128"
+helicity_cascade_max = 0.1225845476
+
+[[family]]
+name = "lam1810"
+spec = "jpsi_lam1810"
+helicity_cascade_file = "jpsi_lam1810_spin.npy"
+helicity_cascade_shape = [2, 20000, 3, 2, 2]
+helicity_cascade_dtype = "complex128"
+helicity_cascade_max = 0.0940601162
+
+[[source]]
+role = "data"
+file = "data/momenta.npz"
+n = 20000
+
+[[source]]
+role = "mc"
+file = "data/momenta.npz"
+n = 20000
+
+[[source]]
+role = "truth"
+file = "data/momenta.npz"
+n = 20000
+
+[[cache]]
+spec = "jpsi_lam1670"
+basis = "helicity_cascade"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "jpsi_lam1670/helicity_cascade/jpsi_lam1670_spin.npy"
+n = 20000
+shape = [2, 20000, 3, 2, 2]
+dtype = "complex128"
+
+[[cache]]
+spec = "jpsi_lam1810"
+basis = "helicity_cascade"
+key = "default"
+roles = ["data", "mc", "truth"]
+file = "jpsi_lam1810/helicity_cascade/jpsi_lam1810_spin.npy"
+n = 20000
+shape = [2, 20000, 3, 2, 2]
+dtype = "complex128"

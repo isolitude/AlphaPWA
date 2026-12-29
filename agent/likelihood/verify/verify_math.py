@@ -439,6 +439,9 @@ def main(argv=None):
         ("psi_phietaetap_bam670", "cartesian", 0, 0),
         ("psi_phietaetap_bam670", "cartesian", 2000, 2000),
         ("psi_phietaetap_bam670", "helicity_cascade", 2000, 2000),
+        # BESIII BAM-00913：J/psi -> eta Lambda Sigmabar0，半整数自旋开外自旋（jacob_wick 单基，K=8）
+        ("jpsi_etalam_sigmabar_bam913", "helicity_cascade", 0, 0),
+        ("jpsi_etalam_sigmabar_bam913", "helicity_cascade", 2000, 2000),
     )
     default_equiv = ("psi_kkpipi", "psi_pipipi0", "ee_ksklpi0_bam655", "psi_phietaetap_bam670")
 

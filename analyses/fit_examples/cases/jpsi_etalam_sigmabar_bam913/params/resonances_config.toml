@@ -1,0 +1,32 @@
+# 由 agent.likelihood.build.case 自动生成（可手改：改完重跑
+# `case.py build <case> --only params --force` 会用 case.toml 覆盖回来）。
+#
+# 每个族一份 [resonances.<族>]：
+#   default  该族所有道默认乘哪几个传播子（顺序无关，乘法可交换）
+#   channels 逐道覆盖（未列出的道走 default）
+#   propagators.<id>.s  逐事例 s 用哪个**子系统**（= 该节点所有末态之和）
+#
+# 传播子参数是**拟合向量的一部分**：fixed = false 就是自由参数，
+# 它的初值同时写在 `free_params.toml` 的 resonances.* 行里（同一份值）。
+
+[resonances.lam1670]
+spec = "jpsi_lam1670"
+node = "lam1670"
+default = ["R"]
+
+[resonances.lam1670.propagators.R]
+propagator_type = "BW"
+s = "lam1670"
+mass = { value = 1.6688, fixed = false, error = 0.08344 }
+width = { value = 0.0527, fixed = false, error = 0.002635 }
+
+[resonances.lam1810]
+spec = "jpsi_lam1810"
+node = "lam1810"
+default = ["R"]
+
+[resonances.lam1810.propagators.R]
+propagator_type = "BW"
+s = "lam1810"
+mass = { value = 1.8815, fixed = false, error = 0.094075 }
+width = { value = 0.0824, fixed = false, error = 0.00412 }

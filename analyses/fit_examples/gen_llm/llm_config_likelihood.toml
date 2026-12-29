@@ -1,4 +1,4 @@
-# 八个 case 的 per-case likelihood：LLM 生成 + 数值对拍（batch agent 版本）
+# 九个 case 的 per-case likelihood：LLM 生成 + 数值对拍（batch agent 版本）
 #
 # 生成工具在 `agent/likelihood/`（随包发布）；本文件只属于这个分析目录：
 # 它列出本分析的 case，路径相对 workdir（= analyses/fit_examples）。
@@ -192,3 +192,23 @@ output_type = "python"
 output.all = {"type" = "file", "path" = "cases/psi_phietaetap_bam670/likelihood.py"}
 output.test_result = {"type" = "file", "path" = "cases/psi_phietaetap_bam670/logs/verify.txt"}
 output.transcript = {"type" = "file", "path" = "gen_llm/llm_logs/generate_psi_phietaetap_bam670_transcript.json"}
+
+# ---------------------------------------------------------------- BESIII BAM-00913
+# 第九个 case：J/psi -> eta Lambda Sigmabar0 (PRD 2026, DOI: 10.1103/njqp-5kg6)，
+# 半整数自旋开外自旋（jacob_wick 单基，e+e- 横向极化 K=8），Lambda(1670) & Lambda(1810) 浮动 BW。
+[stages.generate_jpsi_etalam_sigmabar_bam913]
+kind = "agent"
+system_prompt = {"type" = "file", "path" = "../../agent/likelihood/gen/prompts/likelihood_system.txt"}
+prompt = {"type" = "file", "path" = "gen_llm/fragments/prompt_jpsi_etalam_sigmabar_bam913.md"}
+tools = ["read", "write", "shell", "task"]
+max_turns = 40
+cwd = "."
+workspace_root = "."
+cache = false
+finish_on_message = false
+on_max_turns = "error"
+require_approval = false
+output_type = "python"
+output.all = {"type" = "file", "path" = "cases/jpsi_etalam_sigmabar_bam913/likelihood.py"}
+output.test_result = {"type" = "file", "path" = "cases/jpsi_etalam_sigmabar_bam913/logs/verify.txt"}
+output.transcript = {"type" = "file", "path" = "gen_llm/llm_logs/generate_jpsi_etalam_sigmabar_bam913_transcript.json"}

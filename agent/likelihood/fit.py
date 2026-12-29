@@ -15,8 +15,9 @@ jax 0.11 上不会分片执行（实测没有 all-reduce），这就是契约要
 
 分片规则（`place_data`）
 -----------------------
-* 键前缀 `data_` / `mc_` / `truth_` 的数组是逐事例数组。同一前缀下所有数组
-  共有的那个轴长度就是该 role 的事例数，沿那一轴分片；
+* 缺省键前缀 `data_` / `mc_` / `truth_`（或由实现声明 `impl.ROLES`，如双道联合拟合
+  的 `("m1_data_", "m1_mc_", "m2_data_", "m2_mc_")`）标识逐事例数组。同一前缀下
+  所有数组共有的那个轴长度就是该 role 的事例数，沿那一轴分片；
 * 事例数不能被设备数整除时**整份复制**（只多占显存，数值不变）；
 * 其余键（归一化因子、先验）复制到每张卡。
 
@@ -92,10 +93,16 @@ def free_paths(case_dir, basis):
 
 
 # ------------------------------------------------------------------ 分片
-def role_sizes(data):
+def impl_roles(impl):
+    """取实现自定义的逐事例前缀元组 `impl.ROLES`（缺省回退到标准 `ROLES`）。"""
+    roles = getattr(impl, "ROLES", None)
+    return tuple(roles) if roles else ROLES
+
+
+def role_sizes(data, roles=ROLES):
     """每个 role 的事例数 = 同一前缀下所有数组**共有**的轴长度（取最大的那个）。"""
     sizes = {}
-    for role in ROLES:
+    for role in roles:
         shapes = [onp.shape(v) for k, v in data.items() if k.startswith(role)]
         if not shapes:
             continue
@@ -110,7 +117,7 @@ def role_sizes(data):
     return sizes
 
 
-def place_data(data, mesh):
+def place_data(data, mesh, roles=ROLES):
     """把 numpy 的 data dict 放到 mesh 上：逐事例数组沿事例轴分片，其余复制。
 
     返回 `(placed, plan)`；`plan[key]` 记录这一项是怎么放的（给日志与对拍用）。
@@ -119,11 +126,11 @@ def place_data(data, mesh):
     from jax.sharding import NamedSharding, PartitionSpec as P
 
     n_dev = mesh.devices.size
-    sizes = role_sizes(data)
+    sizes = role_sizes(data, roles=roles)
     placed, plan = {}, {}
     for key, value in data.items():
         arr = onp.asarray(value)
-        role = next((r for r in ROLES if key.startswith(r)), None)
+        role = max((r for r in roles if key.startswith(r)), key=len, default=None)
         spec = P()
         how = "replicated"
         if role is not None and n_dev > 1:
@@ -190,8 +197,9 @@ def shard_check(impl, data, x0, mesh, tol=1e-12):
     import jax
     from jax.sharding import NamedSharding, PartitionSpec as P
 
+    roles = impl_roles(impl)
     jit_l, jit_g, _ = make_objective(impl)
-    placed, plan = place_data(data, mesh)
+    placed, plan = place_data(data, mesh, roles=roles)
     single = jax.device_put(data, jax.devices()[0])
     rep = NamedSharding(mesh, P())
     rows = []
@@ -279,10 +287,11 @@ def main(argv=None):
     bad = [k for k, v in data.items() if not isinstance(v, onp.ndarray)]
     if bad:
         raise SystemExit("load_data 必须返回 numpy 数组（驱动负责放设备）：%s" % bad)
+    roles = impl_roles(impl)
     mesh = Mesh(jax.devices(), axis_names=("event",))
     log("processes=%d devices=%d %s  sizes=%s  n_free=%d"
         % (num_processes, len(jax.devices()), [str(d) for d in jax.devices()][:4],
-           role_sizes(data), x0.size))
+           role_sizes(data, roles=roles), x0.size))
 
     check = None
     if num_processes == 1 and len(jax.devices()) > 1 and not args.no_check_shard:
@@ -297,7 +306,7 @@ def main(argv=None):
             raise SystemExit("分片结果与单卡不一致，拒绝拟合")
 
     with jax.set_mesh(mesh) if hasattr(jax, "set_mesh") else _null():
-        placed, plan = place_data(data, mesh)
+        placed, plan = place_data(data, mesh, roles=roles)
         for k, v in plan.items():
             log("  %-28s %-16s %s" % (k, str(onp.shape(data[k])), v))
         jit_l, jit_g, jit_h = make_objective(impl)

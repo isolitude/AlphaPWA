@@ -1,0 +1,32 @@
+# BESIII BAM-00913 (Phys. Rev. D, DOI: 10.1103/njqp-5kg6, 2026-07-07)
+# J/psi(1--) -> eta(0-) Lambda(1/2+) Sigmabar0(1/2-) + c.c.
+# Nominal 2-resonance solution (PRD Table II / Memo Table 4):
+#   - Lambda(1670) (J^P = 1/2-): M = 1.6688 GeV, Gamma = 0.0527 GeV, BW (floating)
+#   - Lambda(1810) (J^P = 1/2+): M = 1.8815 GeV, Gamma = 0.0824 GeV, BW (floating)
+# Initial state: e+e- -> J/psi(1--) transverse polarization (m_Jpsi in {-1, +1}).
+# Open final-state baryon spins: Lambda(1/2+) x Sigmabar0(1/2-) -> K = 2 * 2 * 2 = 8.
+
+[case]
+name = "jpsi_etalam_sigmabar_bam913"
+title = "BESIII BAM-00913: J/psi -> eta Lambda Sigmabar0 (Lambda(1670), Lambda(1810))"
+polarization = "ee_transverse"
+n_events = 20000
+seed = 913
+coupling_init = "balanced"
+coupling_scale = 0.2
+
+[[family]]
+name = "lam1670"
+spec = "jpsi_lam1670"
+node = "lam1670"
+propagator = "BW"
+mass = 1.6688
+width = 0.0527
+
+[[family]]
+name = "lam1810"
+spec = "jpsi_lam1810"
+node = "lam1810"
+propagator = "BW"
+mass = 1.8815
+width = 0.0824

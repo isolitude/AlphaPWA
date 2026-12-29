@@ -73,7 +73,8 @@ pairing gives a factor ~30 in `I`; dropping the imaginary part changes `L` at th
 Do not edit the verifier, the baselines, the reference implementation, or
 anything under `agent/`. Do not weaken a check. Only your own file may change.
 
-Do not read `cases/<case>/baselines/*.json` (a static check fails you for it, and
-the comparison is on the whole gradient — hardcoding a scalar cannot pass).
+Do not read `cases/<case>/baselines/*.json`, `cases/<case>/tfpwa/*`, or any sibling
+`cases/<case>/likelihood_*.py` (static checks fail you for reading or copying them,
+and the comparison is on the whole gradient — hardcoding a scalar cannot pass).
 
 Non-interactive stage: `task.finish` ends the stage immediately, so self-check first.

@@ -1,0 +1,91 @@
+# Paper-literal tf-pwa@dev configuration for BESIII BAM-00913
+# J/psi -> eta Lambda Sigma0bar + c.c. (Phys. Rev. D, DOI: 10.1103/njqp-5kg6)
+#
+# Implements PRD Eqs. (1)-(4) / Memo Eqs. (2)-(3), (20) verbatim:
+#   - Orbital barrier factor: q^l * B'_l(q, q0, d) (`no_q0: false`, `barrier_factor_norm: false`)
+#     with d = 0.73 fm / (0.197321 GeV*fm) = 3.6995555465459834 GeV^-1
+#   - Propagator: constant-width relativistic Breit-Wigner 1 / (m0^2 - s - i m0 Gamma0)
+#   - Initial state: e+e- -> J/psi(1--) transverse polarization (`spins: [-1, 1]`)
+#   - Open final-state baryon spins aligned in `canonical_top_rest` basis.
+
+data:
+  dat_order: [Lam, Sigmabar, Eta]
+  data: [data.dat]
+  phsp: [phsp.dat]
+  nevt: 2000
+  center_mass: true
+  align_ref: center_mass
+  r_boost: true
+  random_z: false
+  cp_trans: false
+
+decay:
+  Jpsi:
+    - [lam1670_l1s0, Sigmabar, {ls_list: [[1, 0]], no_q0: false, barrier_factor_norm: false, add_covariant_term: false}]
+    - [lam1670_l1s1, Sigmabar, {ls_list: [[1, 1]], no_q0: false, barrier_factor_norm: false, add_covariant_term: false}]
+    - [lam1810_l0s1, Sigmabar, {ls_list: [[0, 1]], no_q0: false, barrier_factor_norm: false, add_covariant_term: false}]
+    - [lam1810_l2s1, Sigmabar, {ls_list: [[2, 1]], no_q0: false, barrier_factor_norm: false, add_covariant_term: false}]
+  lam1670_l1s0: [Lam, Eta, {ls_list: [[0, 0.5]], no_q0: false, barrier_factor_norm: false, add_covariant_term: false}]
+  lam1670_l1s1: [Lam, Eta, {ls_list: [[0, 0.5]], no_q0: false, barrier_factor_norm: false, add_covariant_term: false}]
+  lam1810_l0s1: [Lam, Eta, {ls_list: [[1, 0.5]], no_q0: false, barrier_factor_norm: false, add_covariant_term: false}]
+  lam1810_l2s1: [Lam, Eta, {ls_list: [[1, 0.5]], no_q0: false, barrier_factor_norm: false, add_covariant_term: false}]
+
+particle:
+  $top:
+    Jpsi:
+      J: 1
+      P: -1
+      spins: [-1, 1]
+      mass: 3.096900
+  $finals:
+    Lam:
+      J: 0.5
+      P: 1
+      mass: 1.115683
+    Sigmabar:
+      J: 0.5
+      P: -1
+      mass: 1.192642
+    Eta:
+      J: 0
+      P: -1
+      mass: 0.547862
+  lam1670_l1s0:
+    J: 0.5
+    P: -1
+    mass: 1.6688
+    width: 0.0527
+    model: BW
+    float: mg
+  lam1670_l1s1:
+    J: 0.5
+    P: -1
+    mass: 1.6688
+    width: 0.0527
+    model: BW
+    float: mg
+  lam1810_l0s1:
+    J: 0.5
+    P: 1
+    mass: 1.8815
+    width: 0.0824
+    model: BW
+    float: mg
+  lam1810_l2s1:
+    J: 0.5
+    P: 1
+    mass: 1.8815
+    width: 0.0824
+    model: BW
+    float: mg
+
+constrains:
+  decay:
+    fix_chain_idx: 0
+    fix_chain_val: 1.0
+    decay_d: 3.6995555465459834
+  var_equal:
+    - [lam1670_l1s0_mass, lam1670_l1s1_mass]
+    - [lam1670_l1s0_width, lam1670_l1s1_width]
+    - [lam1810_l0s1_mass, lam1810_l2s1_mass]
+    - [lam1810_l0s1_width, lam1810_l2s1_width]

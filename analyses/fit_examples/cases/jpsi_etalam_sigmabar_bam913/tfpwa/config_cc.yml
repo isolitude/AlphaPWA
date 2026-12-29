@@ -1,0 +1,102 @@
+# Charge-conjugate mode tf-pwa@dev configuration for BESIII BAM-00913
+# J/psi -> eta Lambar Sigma0 (charge conjugate of J/psi -> eta Lambda Sigmabar0)
+#
+# Used together with `config.yml` in `tf_pwa.config_loader.MultiConfig([config.yml, config_cc.yml], total_same=True)`
+# to perform the simultaneous (combined) fit described in PRD Sec. IV.A and Memo Sec. 3.5.2:
+#   -L_joint(theta) = -L_1(theta; data_1, mc_1) - L_2(theta; data_2, mc_2)
+# where all resonance masses/widths and partial-wave couplings are shared across both modes.
+#
+# Antifermion intrinsic parities are explicitly flipped relative to `config.yml`:
+#   - Lambar (J^P = 1/2-), Sigma (J^P = 1/2+), Eta (J^P = 0-)
+#   - lambar1670 (J^P = 1/2+): J/psi(1-) -> lambar1670(1/2+) + Sigma(1/2+) -> (L,S) = (1,0), (1,1)
+#                              lambar1670(1/2+) -> Lambar(1/2-) + Eta(0-)  -> (L,S) = (0,1/2)
+#   - lambar1810 (J^P = 1/2-): J/psi(1-) -> lambar1810(1/2-) + Sigma(1/2+) -> (L,S) = (0,1), (2,1)
+#                              lambar1810(1/2-) -> Lambar(1/2-) + Eta(0-)  -> (L,S) = (1,1/2)
+
+data:
+  dat_order: [Lambar, Sigma, Eta]
+  data: [data_cc.dat]
+  phsp: [phsp_cc.dat]
+  nevt: 2000
+  center_mass: true
+  align_ref: center_mass
+  r_boost: true
+  random_z: false
+  cp_trans: false
+
+decay:
+  Jpsi:
+    - [lambar1670_l1s0, Sigma, {ls_list: [[1, 0]], no_q0: true, barrier_factor_norm: false, add_covariant_term: false}]
+    - [lambar1670_l1s1, Sigma, {ls_list: [[1, 1]], no_q0: true, barrier_factor_norm: false, add_covariant_term: false}]
+    - [lambar1810_l0s1, Sigma, {ls_list: [[0, 1]], no_q0: true, barrier_factor_norm: false, add_covariant_term: false}]
+    - [lambar1810_l2s1, Sigma, {ls_list: [[2, 1]], no_q0: true, barrier_factor_norm: false, add_covariant_term: false}]
+  lambar1670_l1s0: [Lambar, Eta, {ls_list: [[0, 0.5]], no_q0: true, barrier_factor_norm: false, add_covariant_term: false}]
+  lambar1670_l1s1: [Lambar, Eta, {ls_list: [[0, 0.5]], no_q0: true, barrier_factor_norm: false, add_covariant_term: false}]
+  lambar1810_l0s1: [Lambar, Eta, {ls_list: [[1, 0.5]], no_q0: true, barrier_factor_norm: false, add_covariant_term: false}]
+  lambar1810_l2s1: [Lambar, Eta, {ls_list: [[1, 0.5]], no_q0: true, barrier_factor_norm: false, add_covariant_term: false}]
+
+particle:
+  $top:
+    Jpsi:
+      J: 1
+      P: -1
+      spins: [-1, 1]
+      mass: 3.096900
+  $finals:
+    Lambar:
+      J: 0.5
+      P: -1
+      mass: 1.115683
+    Sigma:
+      J: 0.5
+      P: 1
+      mass: 1.192642
+    Eta:
+      J: 0
+      P: -1
+      mass: 0.547862
+  lambar1670_l1s0:
+    J: 0.5
+    P: 1
+    mass: 1.6688
+    width: 0.0527
+    model: BW
+    float: mg
+  lambar1670_l1s1:
+    J: 0.5
+    P: 1
+    mass: 1.6688
+    width: 0.0527
+    model: BW
+    float: mg
+  lambar1810_l0s1:
+    J: 0.5
+    P: -1
+    mass: 1.8815
+    width: 0.0824
+    model: BW
+    float: mg
+  lambar1810_l2s1:
+    J: 0.5
+    P: -1
+    mass: 1.8815
+    width: 0.0824
+    model: BW
+    float: mg
+
+constrains:
+  decay:
+    fix_chain_idx: 0
+    fix_chain_val: 1.0
+    decay_d: 3.6995555465459834
+  var_equal:
+    - [lam1670_l1s0_mass, lambar1670_l1s0_mass, lambar1670_l1s1_mass]
+    - [lam1670_l1s0_width, lambar1670_l1s0_width, lambar1670_l1s1_width]
+    - [lam1810_l0s1_mass, lambar1810_l0s1_mass, lambar1810_l2s1_mass]
+    - [lam1810_l0s1_width, lambar1810_l0s1_width, lambar1810_l2s1_width]
+    - [Jpsi->lam1670_l1s1.Sigmabarlam1670_l1s1->Lam.Eta_total_0r, Jpsi->lambar1670_l1s1.Sigmalambar1670_l1s1->Lambar.Eta_total_0r]
+    - [Jpsi->lam1670_l1s1.Sigmabarlam1670_l1s1->Lam.Eta_total_0i, Jpsi->lambar1670_l1s1.Sigmalambar1670_l1s1->Lambar.Eta_total_0i]
+    - [Jpsi->lam1810_l0s1.Sigmabarlam1810_l0s1->Lam.Eta_total_0r, Jpsi->lambar1810_l0s1.Sigmalambar1810_l0s1->Lambar.Eta_total_0r]
+    - [Jpsi->lam1810_l0s1.Sigmabarlam1810_l0s1->Lam.Eta_total_0i, Jpsi->lambar1810_l0s1.Sigmalambar1810_l0s1->Lambar.Eta_total_0i]
+    - [Jpsi->lam1810_l2s1.Sigmabarlam1810_l2s1->Lam.Eta_total_0r, Jpsi->lambar1810_l2s1.Sigmalambar1810_l2s1->Lambar.Eta_total_0r]
+    - [Jpsi->lam1810_l2s1.Sigmabarlam1810_l2s1->Lam.Eta_total_0i, Jpsi->lambar1810_l2s1.Sigmalambar1810_l2s1->Lambar.Eta_total_0i]

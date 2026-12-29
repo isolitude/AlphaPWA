@@ -62,10 +62,12 @@ def main(argv=None):
 
     case_dir = _paths.case_dir_of(args.case, args.cases_root)
     path = args.impl or os.path.join(case_dir, "likelihood.py")
-    from agent.likelihood.fit import load_impl, role_sizes
+    from agent.likelihood.fit import impl_roles, load_impl, role_sizes
     impl = load_impl(path)
     raw = impl.load_data(case_dir, args.basis, args.n_data, args.n_mc)
-    sizes = role_sizes(raw)
+    sizes = role_sizes(raw, roles=impl_roles(impl))
+    n_d_tot = sizes.get("data_", sum(v for k, v in sizes.items() if "data_" in k))
+    n_m_tot = sizes.get("mc_", sum(v for k, v in sizes.items() if "mc_" in k))
     data = jax.device_put(raw)
     x0 = jnp.asarray(impl.initial_args(case_dir, args.basis))
     v = jnp.asarray(onp.random.default_rng(0).standard_normal(x0.size) * 1e-3)
@@ -81,8 +83,8 @@ def main(argv=None):
     t_h, _ = timeit(hp, (x0, data), args.reps)
     print("%-18s n_data=%-7d n_mc=%-8d n_free=%-3d L=%-20.10f "
           "L=%7.3f grad=%7.3f hessp=%7.3f step=%7.3f ms"
-          % (args.label or os.path.basename(path), sizes.get("data_", 0),
-             sizes.get("mc_", 0), x0.size, float(o), t_l, t_g, t_h, t_l + t_g + t_h))
+          % (args.label or os.path.basename(path), n_d_tot,
+             n_m_tot, x0.size, float(o), t_l, t_g, t_h, t_l + t_g + t_h))
     print("IMPL=%s" % path)
     return 0
 
